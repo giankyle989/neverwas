@@ -1,0 +1,5 @@
+{
+  "name": "Neverwas.Tests.PlayMode",
+  "references": ["Neverwas.Simulation", "Neverwas.Runtime", "Unity.InputSystem"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -1,0 +1,248 @@
+"""Local project checks and Unity test entry point. Python 3.11+."""
+import argparse
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import tomllib
+import xml.etree.ElementTree as ET
+
+import boundary
+import modeling
+import planning
+import scenario
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = "docs/planning/prototype-plan.md"
+SHEET = "docs/templates/prototype-worksheet.md"
+PROJECT = "NeverwasPrototype"
+
+
+def backlog(text):
+    tasks, exits = {}, {}
+    stage = None
+    for line in text.splitlines():
+        if match := re.match(r"### M(\d+) · (.*)", line):
+            stage = match[1]
+        elif match := re.match(r"- \[([ xX])\] \*\*(\d+\.\d+)\*\* (.+)", line):
+            mark, key, title = match.groups()
+            if key in tasks or key.split(".")[0] != stage:
+                raise ValueError(f"Duplicate or misplaced task {key}")
+            tasks[key] = (mark.lower() == "x", title)
+        elif line.startswith("**Exit** ") and stage is not None:
+            exits[stage] = line.removeprefix("**Exit** ")
+        elif re.match(r"- \[.\] \*\*\d", line):
+            raise ValueError(f"Malformed task: {line}")
+    for stage in map(str, range(9)):
+        if not exits.get(stage) or not any(k.startswith(stage + ".") for k in tasks):
+            raise ValueError(f"Missing tasks or exit check for M{stage}")
+    return tasks, exits
+
+
+def report(text, key=None):
+    tasks, exits = backlog(text)
+    pending = [k for k in tasks if not tasks[k][0]]
+    print(f"{len(tasks) - len(pending)}/{len(tasks)} numbered tasks complete")
+    if key is None:
+        if not pending:
+            print("All tasks checked. Review the milestone evidence and decision.")
+            return
+        key = pending[0]
+    if key not in tasks:
+        raise ValueError(f"Unknown task {key}. Use a number such as 0.1.")
+    done, title = tasks[key]
+    stage = key.split(".")[0]
+    print(f"M{stage} / {key} [{'x' if done else ' '}] {title}")
+    print(f"Milestone exit: {exits[stage]}")
+
+
+def plan(text, args):
+    delivery, extras = modeling.scope(args.model, args.delivery, args.stage)
+    exit_check = ""
+    if args.brief is not None:
+        if not args.brief.strip() or not args.area:
+            raise ValueError("A free-form plan needs a nonempty --brief and --area.")
+        if args.save is not None:
+            planning.check_slug(args.save)
+        key, objective = args.save, args.brief.strip()
+        groups = scenario.scope(None, args.area, args.scenario)
+    else:
+        if isinstance(args.save, str):
+            raise ValueError("Use plan <id> --save for a numbered task. Slugs require --brief.")
+        tasks, exits = backlog(text)
+        key = args.id
+        if key is None:
+            key = next((k for k, (done, _) in tasks.items() if not done), None)
+        if key is None:
+            return "All numbered tasks are checked. Review the milestone evidence."
+        if key not in tasks:
+            raise ValueError(f"Unknown task {key}. Use a number such as 0.1.")
+        objective = tasks[key][1]
+        groups = scenario.scope(key, args.area, args.scenario)
+        exit_check = exits[key.split(".")[0]]
+    proposal = planning.draft(objective, key=key if args.brief is None else None,
+                              area=args.area, small=args.small, model=args.model, groups=groups,
+                              delivery=delivery, extras=extras, exit_check=exit_check)
+    if groups:
+        proposal += "\n" + "\n".join(scenario.plan_lines(groups))
+    if args.model is not None:
+        proposal += "\n" + "\n".join(modeling.plan_lines(ROOT, delivery, extras))
+    if args.save is None:
+        return proposal
+    return planning.save_record(ROOT, key, objective, proposal, delivery=delivery, extras=extras, groups=groups)
+
+
+def local_links(doc):
+    text = doc.read_text(encoding="utf-8")
+    for link in re.findall(r"\]\(([^)\n]+)\)", text):
+        if re.match(r"[a-z]+:", link):
+            continue
+        path, _, anchor = link.partition("#")
+        target = doc.parent / path if path else doc
+        if not target.is_file():
+            raise ValueError(f"Broken link in {doc.name}: {link}")
+        if anchor:
+            headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M)
+            slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+            if anchor not in slugs:
+                raise ValueError(f"Missing heading in {doc.name}: {link}")
+
+
+def validate(root, *, model=None, scenario_task=None):
+    plan = (root / PLAN).read_text(encoding="utf-8")
+    tasks, _ = backlog(plan)
+    modeling.check_procedure(root)
+    sheet = (root / SHEET).read_text(encoding="utf-8")
+    scenario.check_procedure(root, sheet)
+    planning.check_records(root, tasks, model=model, scenario_task=scenario_task)
+    cases = re.findall(r"^\| (T\d+) \|", plan, re.M)
+    if not cases or len(cases) != len(set(cases)) or cases != re.findall(r"^\| (T\d+) \|", sheet, re.M):
+        raise ValueError("Check the verification IDs and order in the plan and worksheet")
+    skills = list((root / ".agents/skills").glob("*/SKILL.md"))
+    agents = list((root / ".codex/agents").glob("*.toml"))
+    if not skills or not agents:
+        raise ValueError("Missing project skills or agents")
+    for file in skills:
+        header = file.read_text(encoding="utf-8").split("---", 2)
+        if len(header) != 3 or header[0] or not header[2].strip():
+            raise ValueError(f"Invalid skill structure: {file}")
+        fields = dict(re.findall(r"^(name|description): (.+)$", header[1], re.M))
+        if fields.get("name") != file.parent.name or not fields.get("description", "").strip():
+            raise ValueError(f"Invalid skill metadata: {file}")
+    for file in agents:
+        data = tomllib.loads(file.read_text(encoding="utf-8"))
+        if data.get("name") != file.stem or not all(
+            isinstance(data.get(k), str) and data[k].strip()
+            for k in ("description", "developer_instructions")
+        ):
+            raise ValueError(f"Invalid agent metadata: {file}")
+    planning.check_profiles(tasks, {f.stem for f in agents}, {f.parent.name for f in skills})
+    docs = [*root.glob("*.md"), *(root / "docs").rglob("*.md"), *skills]
+    for doc in docs:
+        local_links(doc)
+    print(f"Checked {len(tasks)} tasks, {len(cases)} QA cases, {len(docs)} documents, "
+          f"{len(skills)} skills and {len(agents)} agent definitions.")
+    if model is not None:
+        print(f"Checked model evidence entries for {model}. Visual quality requires independent review.")
+    if scenario_task is not None:
+        print(f"Checked scenario evidence entries for {scenario_task}. Confirm the results independently.")
+    project = root / PROJECT
+    print(boundary.check_simulation(project))
+    if not project.exists():
+        if tasks.get("1.1", (False,))[0]:
+            raise ValueError("Task 1.1 marked done but Unity project is missing")
+        print("Pre-Unity phase. No Unity checks ran.")
+        return
+    for rel in ("Assets", "ProjectSettings/ProjectVersion.txt", "Packages/manifest.json"):
+        if not (project / rel).exists():
+            raise ValueError(f"Incomplete project: missing {rel}")
+    assets = project / "Assets/Neverwas"
+    if tasks.get("1.1", (False,))[0] and not (assets / "Scenes/Prototype.unity").is_file():
+        raise ValueError("Task 1.1 marked done but prototype entry scene is missing")
+    if assets.exists() != assets.with_suffix(".meta").exists():
+        raise ValueError("Check Assets/Neverwas and its folder metadata")
+    for path in assets.rglob("*"):
+        if any(part.startswith(".") or part.endswith("~") for part in path.relative_to(assets).parts):
+            continue
+        pair = path.with_suffix("") if path.suffix == ".meta" else Path(str(path) + ".meta")
+        if not pair.exists():
+            raise ValueError(f"Missing asset or metadata: {pair}")
+    print("Unity layout checked. Run the relevant editor tests separately.")
+
+
+def check_results(path):
+    suite = ET.parse(path).getroot()
+    if suite.tag != "test-run" or suite.get("result") != "Passed" or int(suite.get("passed", "0")) < 1:
+        raise ValueError(f"No successful test run: {path}")
+    if any(int(suite.get(key, "0")) for key in ("failed", "inconclusive", "skipped")):
+        raise ValueError(f"Tests failed or incomplete: {path}")
+    print(f"{suite.get('passed')} tests passed. {path}")
+
+
+def unity(root, mode):
+    project = root / PROJECT
+    version_file = project / "ProjectSettings/ProjectVersion.txt"
+    if not version_file.is_file():
+        raise ValueError("Unity project unavailable. Project creation belongs to M1.")
+    version = re.search(r"^m_EditorVersion: (\S+)", version_file.read_text(encoding="utf-8"), re.M)
+    if not version:
+        raise ValueError("Cannot identify the project's editor version")
+    default = Path("C:/Program Files/Unity/Hub/Editor") / version[1] / "Editor/Unity.exe"
+    editor = Path(os.getenv("UNITY_EDITOR", str(default)))
+    if not editor.is_file():
+        raise ValueError(f"Set UNITY_EDITOR to the executable for {version[1]}")
+    if (project / "Temp/UnityLockfile").exists():
+        raise ValueError("Project appears open. Use its Test Runner or close it first.")
+    base = root / "Artifacts"
+    base.mkdir(exist_ok=True)
+    out = Path(tempfile.mkdtemp(prefix=mode + "-", dir=base))
+    results = out / "results.xml"
+    print(f"Unity output: {out}", flush=True)
+    subprocess.run([str(editor), "-batchmode", "-projectPath", str(project),
+                    "-runTests", "-testPlatform", mode + "mode", "-testResults",
+                    str(results), "-logFile", str(out / "editor.log")], check=True)
+    check_results(results)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("status")
+    check = commands.add_parser("check")
+    check.add_argument("--model", metavar="TASK", help="Require complete model evidence in a task ID or slug.")
+    check.add_argument("--scenario", metavar="TASK", help="Require complete scenario evidence in a task ID or slug.")
+    commands.add_parser("task").add_argument("id")
+    planner = commands.add_parser("plan", help="Preview or save a task plan")
+    target = planner.add_mutually_exclusive_group()
+    target.add_argument("id", nargs="?", help="Task ID (default: next open item)")
+    target.add_argument("--brief", help="Describe unnumbered work. Also specify --area.")
+    planner.add_argument("--area", choices=planning.TEAMS)
+    planner.add_argument("--model", choices=planning.MODEL_SKILLS,
+                         help="Select a new model or refinement workflow with --area blender.")
+    planner.add_argument("--scenario", action="append", metavar="CHECKPOINT",
+                         help="Select scenario reviews G01-G08 (default G01-G06), layout G04 or rehearsal G06. Repeat as needed.")
+    planner.add_argument("--delivery", choices=modeling.REQUIRED, help="Model scope. Defaults to source for create or refinement for refine.")
+    planner.add_argument("--stage", action="append", default=[], metavar="ID",
+                         help="Additional or affected modeling stage 01-15. Repeat as needed.")
+    planner.add_argument("--small", action="store_true", help="Use two focused specialists")
+    planner.add_argument("--save", nargs="?", const=True, metavar="SLUG",
+                         help="Create or resume a task record. Supply a slug only with --brief.")
+    commands.add_parser("test").add_argument("mode", choices=("edit", "play"))
+    args = parser.parse_args()
+    if args.action == "check":
+        validate(ROOT, model=args.model, scenario_task=args.scenario)
+    elif args.action == "plan":
+        print(plan((ROOT / PLAN).read_text(encoding="utf-8"), args))
+    elif args.action == "test":
+        unity(ROOT, args.mode)
+    else:
+        report((ROOT / PLAN).read_text(encoding="utf-8"), getattr(args, "id", None))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, subprocess.CalledProcessError, ET.ParseError) as error:
+        sys.exit(f"ERROR: {error}")

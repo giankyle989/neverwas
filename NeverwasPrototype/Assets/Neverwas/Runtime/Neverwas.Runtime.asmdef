@@ -1,0 +1,4 @@
+{
+    "name": "Neverwas.Runtime",
+    "references": ["Neverwas.Simulation", "Unity.InputSystem"]
+}

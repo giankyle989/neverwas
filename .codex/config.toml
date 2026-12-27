@@ -1,0 +1,12 @@
+[mcp_servers.game-dictionary]
+url = "https://api.hypercho.com/mcp/game-dictionary"
+enabled_tools = ["search_terms", "get_term", "list_categories", "list_popular_terms"]
+
+[mcp_servers.blender]
+command = "uvx"
+args = ["mcp-for-blender@2.5.3", "--host", "127.0.0.1", "--port", "9876"]
+startup_timeout_sec = 45
+enabled_tools = ["get_addon_status", "get_scene_info", "look", "execute_blender_code"]
+
+[mcp_servers.blender.env]
+BLENDER_MCP_DISABLE_TELEMETRY = "1"

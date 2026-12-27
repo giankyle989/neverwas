@@ -10,6 +10,8 @@
 
 ## Plan
 
+**Complete the local repository** · The user subsequently requested all 246 remaining files. Add exactly those files on main and update this record. Keep ignored builds, caches and private data out. One lead owns the record, staging, isolated verification and local commit. Two read-only specialists work in parallel. Scope reviewer checks the additions for unwanted paths and harness engineer checks project dependencies. Use the same two skills and six tools as the initial commit. Compare staged paths to the input list, run checks from Git alone and verify the resulting tree and status. No push.
+
 **Local commit** · Save the 17 cutscene work files on main, including this record. This repository has no earlier commits. Keep unrelated files untracked and do not push. One lead owns staging and commit. Two parallel read-only specialists check the paths (scope reviewer) and planning behavior (harness engineer). Two skills, neverwas-plan for lead coordination and neverwas-evidence for scope review. Six tools, PowerShell and Git for inspection and commit, collaboration for dispatch, apply_patch for this record, nw.py and unittest for verification. Compare the staged and committed lists against the named files, excluding game assets, builds and private data.
 
 **Follow-up specification and plan** · The user clarified that the Phase 1 test needs no cutscene. Leave the London illustration on paper. The first production brief should use the selected Phase 2 chapter. Check for accidental prototype assignments in sample commands while preserving the general workflow and all five sequence types.
@@ -25,6 +27,8 @@
 **Order** · Research, planner tests and baseline challenge run together. Lead integrates a common revision, checks the skill, plan previews, repository and suite, then requests independent review and retests corrections. Record remaining limits and next action here.
 
 ## Evidence and handoff
+
+**Repository completion review** · The 246 additions matched the original untracked list. Two independent reviewers checked scope and dependencies. The index contained 263 paths, excluding local outputs and participant data. An isolated checkout from the index passed repository validation and all 64 Python tests. Existing whitespace in Unity metadata was preserved. No Unity editor run or remote push.
 
 **Local commit review** · The scope reviewer confirmed exactly 17 staged files. The harness engineer confirmed both planning previews. Repository checks and 64 tests passed in the full workspace. Git flagged six existing Markdown hard breaks, retained for formatting. This initial commit captures complete files for the cutscene work. The remaining project, including the planner entry point and its dependencies, is still untracked. A fresh checkout requires those files to run the checks.
 

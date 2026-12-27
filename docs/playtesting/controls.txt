@@ -1,0 +1,19 @@
+NEVERWAS  /  Windows controls
+
+Extract the entire folder. Open Neverwas.exe with the other files beside it.
+
+W A S D             Walk
+Hold Shift          Run while moving
+Mouse or arrows     Look around
+E                   Interact when a prompt appears
+T                   Wait up to 30 seconds
+R                   Open the decision when prompted
+Esc                 Go back or pause while exploring
+P                   Pause, including while reading
+
+Click a choice or use Up and Down, then Enter. In conversations you can
+also press the number beside a choice. Use Esc to back out before confirming.
+
+Settings lets you adjust text size, contrast, look sensitivity and sound.
+To quit while exploring or reading, press P and choose Quit.
+At a decision, press Esc until you return to the street first.

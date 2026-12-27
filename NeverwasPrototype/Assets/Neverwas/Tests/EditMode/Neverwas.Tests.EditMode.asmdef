@@ -1,0 +1,6 @@
+{
+  "name": "Neverwas.Tests.EditMode",
+  "references": ["Neverwas.Simulation","Neverwas.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
