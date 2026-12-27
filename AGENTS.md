@@ -1,0 +1,45 @@
+# Working on NEVERWAS
+
+Build small, playable changes. The deciding question is whether understanding a person changes what the player chooses to do next time.
+
+## Plan every task before editing
+
+The lead reads the request, inspects `git status --short`, runs `python tools/nw.py status` from the root, and checks the relevant files and [record](./docs/project-record.md). Follow the user’s scope even when it differs from the next checkbox.
+
+Before dispatch or implementation, save the **specification and plan for every task**, including small fixes, in one [task record](./docs/templates/task-record.md) under `docs/tasks/`. Run `python tools/nw.py plan <id> --save` for a backlog item or `python tools/nw.py plan --brief "..." --area docs --small --save <slug>` for a small documentation change. Choose the appropriate area and size. If a record exists, read and update it in place. For a user-requested read-only review, preview without `--save` and share the plan in chat.
+
+The lead owns the record. Write testable behavior and constraints in **Specification**, then replace the draft in **Plan** with the actual assignments below. Share a brief summary in the conversation and give specialists the record path. Keep small tasks concise.
+
+- **Outcome and proof.** State the intended change, what stays unchanged, acceptance criteria, and how to test a failure case.
+- **People and ownership.** Count the lead and subagents separately. Name each specialist, the question or deliverable they own, allowed files or read-only scope, and dependencies.
+- **Skills and tools.** List the distinct skills and tools by name, give a count for each category, and explain who needs each and why. Use zero when none apply.
+- **Order and handoff.** Identify work that starts together, dependent steps, checks, and the owner of the integrated result.
+
+## Work in parallel, even on small tasks
+
+The lead launches independent [specialists](./docs/engineering/development-guide.md#specialists) concurrently for every project task. Use two subagents for a small change and three for broader work. For a single-file fix, one specialist owns the edit while another independently checks affected references, failure cases, or acceptance criteria. Review the actual edit after it lands. Use further waves for additional fields or dependencies.
+
+Each subagent focuses on one field, stays within its assignment, and returns findings or changed paths, evidence, and remaining uncertainty to the lead. Only the lead delegates. Subagents do not recursively plan or spawn teams. Give each file one writer at a time. If the environment limits parallelism, state the constraint, use available slots, and cover remaining work in sequence. Report actual staffing and material changes to the plan.
+
+For [scenario and modeling work](./docs/engineering/development-guide.md#parallel-pipeline-work), dispatch each planned wave together. Give specialists their assigned skill, revision, input and expected result. Integrate and verify the shared revision at each handoff before downstream work. If inputs change, reopen affected checks and preserve a comparison that should stay unchanged.
+
+## Build, verify, and hand off
+
+1. **Build.** Reproduce a defect before fixing it where feasible. For simulation changes add a failing test, make it pass, then improve structure. For content rehearse the player’s decision and its consequences. Carry the change through its callers, assets, and tests.
+2. **Integrate and verify.** The lead reconciles specialist results, inspects the combined diff and new files, and runs `python tools/nw.py check` plus the relevant [checks](./docs/engineering/development-guide.md). A static check alone cannot establish playable behavior. Report what ran, failed, was skipped, or was blocked.
+3. **Hand off.** Update **Evidence and handoff** in the same task file with actual changes, checks, independent review, deviations, remaining gaps, and the next action. Link the task from the [project record](./docs/project-record.md) for a milestone exit, consequential decision, or unfinished handoff. Mark only verified items in [the backlog](./docs/planning/prototype-plan.md#5-build-backlog) and rerun `python tools/nw.py check` after changing it. Summarize results and limits to the user.
+
+## Design and engineering boundaries
+
+- The [concept](./docs/design/game-concept.md) owns player promises. The plan owns tasks, timing hypotheses, and T01–T14. [Architecture](./docs/engineering/architecture.md) owns code boundaries. Reconcile conflicts at their source. A provisional tuning value is adjustable.
+- Preserve first-attempt success, world-based navigation, and memory-led deduction. No clue gates, automatic journal, minimap, or forced failure. NPCs can require evidence that exists now.
+- For chapter work follow [scenario creation](./docs/design/scenario-creation.md) with [neverwas-scenario](./.agents/skills/neverwas-scenario/SKILL.md). Keep the working design in the chapter worksheet. For [checkpoint tasks](./docs/engineering/development-guide.md#scenario-reviews), record independent review in the task file and run `python tools/nw.py check --scenario <id-or-slug>` before closing.
+- For cutscenes use `--area cutscene` and [neverwas-cutscene](./.agents/skills/neverwas-cutscene/SKILL.md). Follow the [production stages](./docs/engineering/cutscenes.md) through the requested delivery. Keep changes to chapter rules with the scenario team. Compare watching and skipping from the same state.
+- For navigation, interaction, visual or sound cues, consult the [Hypercho dictionary workflow](./docs/engineering/development-guide.md#game-design-dictionary) when it helps answer a concrete design question. Use generic public terms only. Verify the proposed behavior in NEVERWAS.
+- For new models use `--area blender --model create` and [3d-model](./.agents/skills/3d-model/SKILL.md). For corrections use `--area blender --model refine` and [refine-model](./.agents/skills/refine-model/SKILL.md). Use plain `--area blender` for inspection or export.
+- Follow the [15 modeling stages and 10 checkpoints](./docs/engineering/3d-modeling.md). Set delivery and additional stages before dispatch. Keep one [checklist](./docs/templates/model-checklist.md) per model in the record. Independently review the blockout before detailing and the reopened result at delivery. Run `python tools/nw.py check --model <id-or-slug>` before reporting completion.
+- Assign one `blender_specialist` to operate [Blender MCP](./docs/engineering/development-guide.md#blender-mcp) and one `asset_reviewer` to check saved evidence independently. Verify the target scene before editing. The Unity integrator owns import settings and scene integration.
+- One clock and one attempt state own causality. Views present consequences. Retry restores the day. Only explicit acceptance records an outcome.
+- Use `NeverwasPrototype/` for Unity. Keep Unity metadata paired with assets. Keep raw participant data under ignored `Local/`. Leave generated files out of source control.
+- Keep scenes, prefabs, package changes, and project settings under one integrating owner. Run Unity against the same project sequentially.
+- Check scope before broad changes. Do not publish, contact participants, push, or overwrite unrelated changes as a side effect of a local task.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "NEVERWAS Cutscenes"
+  short_description: "Plan, stage and review branching in-engine cutscenes"
+  default_prompt: "Use $neverwas-cutscene to plan a skippable aftermath and check its return to first-person play."

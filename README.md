@@ -1,0 +1,43 @@
+# NEVERWAS
+
+A first-person historical mystery about learning enough in one lifetime to change the next.
+
+**First playable goal** · A stranger can recognize a danger, change someone’s fate, see why it happened, and choose whether to live through the day again.
+
+## Play the Windows prototype
+
+Open `Neverwas.exe` in the extracted `Builds/Play-0.1.1/` folder on the development PC. See the [controls](./docs/playtesting/controls.txt). The archive and extracted player are local outputs. For a fresh checkout follow the [Unity build instructions](./docs/engineering/development-guide.md).
+
+## Start here
+
+Open the **[project roadmap](./docs/planning/roadmap.md)** to find the current phase, the next deliverable, and the path from prototype to release and support.
+
+Run these from the repository root with Python 3.11+ and Git. The harness uses the Python standard library. It works before a Unity project exists.
+
+```powershell
+python tools/nw.py status
+python tools/nw.py plan --save
+python tools/nw.py check
+```
+
+`status` reads the [build backlog](./docs/planning/prototype-plan.md#5-build-backlog). It shows the first unfinished task and the milestone exit check. Use `python tools/nw.py task 2.1` or another ID to inspect a particular task. A direct user request can take priority over this suggested order.
+
+| Question | Start here |
+| --- | --- |
+| What experience are we building? | [Concept v0.3](./docs/design/game-concept.md) |
+| How do we plan and parallelize every task? | [Working agreement](./AGENTS.md) and [planning guide](./docs/engineering/development-guide.md#plan-before-dispatch) |
+| Which specialist and skill handle each stage? | [Parallel assignments](./docs/engineering/development-guide.md#parallel-pipeline-work), [scenario skills](./.agents/skills/neverwas-scenario/SKILL.md) and [modeling handoffs](./docs/engineering/3d-modeling.md#parallel-handoffs) |
+| Where do I find a task’s specification and plan? | `docs/tasks/<id-or-slug>.md` · [First task](./docs/tasks/0.1.md) · [Template](./docs/templates/task-record.md) |
+| How do I create or revise a scenario? | [Scenario stages and checkpoints](./docs/design/scenario-creation.md) and [review commands](./docs/engineering/development-guide.md#scenario-reviews) |
+| How do I plan a cutscene? | [Phase 2 plan](./docs/planning/phase-2.md), [production stages](./docs/engineering/cutscenes.md) and [cutscene team](./docs/engineering/development-guide.md#cutscene-work) |
+| How do I create or review a 3D asset? | [3D modeling procedure](./docs/engineering/3d-modeling.md) and [Blender MCP setup](./docs/engineering/development-guide.md#blender-mcp) |
+| What task comes next, and how do we test it? | [Development plan](./docs/planning/prototype-plan.md) and [prototype worksheet](./docs/templates/prototype-worksheet.md) |
+| Where does a change belong? | [Architecture and ownership](./docs/engineering/architecture.md) |
+| How do I run checks, build, or involve a specialist? | [Development guide](./docs/engineering/development-guide.md) |
+| What decisions and evidence should survive a handoff? | [Project record](./docs/project-record.md) |
+
+## How we work
+
+The lead shares the objective, acceptance checks, counts and names of the subagents, skills and tools, and a focused assignment for each specialist. Small tasks use two parallel specialists. Broader tasks use three in the first wave. The lead coordinates dependencies and integrates the result. An independent specialist reviews the saved change and rechecks corrections.
+
+The lead saves the specification and plan before dispatch, then records evidence and the next action in the same file. `plan --save` creates a draft or returns the path to the existing record without overwriting edits. Use `plan` alone for a read-only preview.
