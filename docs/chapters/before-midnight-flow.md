@@ -1,6 +1,6 @@
 # Before Midnight · The Reply
 
-**Design spoilers · [G01 r6 draft, pitch A](phase-2-first.md#a--the-reply).** Can you change a memory? Can you change a voyage? If the ship strikes ice, who can you still help?
+**Design spoilers · [G01 r7, pitch A](phase-2-first.md#a--the-reply).** Can you change a memory? Can you change a voyage? If the ship strikes ice, who can you still help?
 
 ## Six acts to a safe crossing
 
@@ -22,7 +22,7 @@ flowchart TD
     H --> I["Learn who survived · Decide what comes next"]
 ```
 
-**Where time runs out.** Only the glass, the seating list and the call to Marta get a visible countdown. Each gold line shows the time left to act. Try [8 seconds, 16 seconds or Unlimited](../planning/phase-2.md#decisions-and-countdowns). A highlighted choice alone does nothing. Looking away leaves a timed event running. Reading and dialogue pause it. With Unlimited, act, choose **Watch** or walk on to release the moment.
+**Six chances to interrupt what you see.** The numbers below identify moments, so you can encounter them out of order or miss some entirely. The [plan](../planning/phase-2.md#decisions-and-countdowns) gives each trigger and recovery. Standard times appear below. Extended doubles them. Unlimited waits for an action, **Watch** or walking on. One gold line shows the time left, even if you arrive late. A highlight alone does nothing. Looking away leaves the event running. Reading and conversation pause it.
 
 ## Act 1 · Something Is Wrong
 
@@ -32,7 +32,7 @@ flowchart TD
     F --> N["A ship sinks · TITANIC SINKS"]
     N --> M["Marta · Hello? Are you listening to me?"]
     F -->|Skip| M
-    M --> G{"Countdown 1 · The diner turns"}
+    M --> G{"1 · Wine glass · 5 s"}
     G -->|Zero or watch| W["Wine on the dress"]
     G -->|1 Move or 3 Stop| A["No spill"]
     G -->|2 Warn| C["Wine on the cloth"]
@@ -40,10 +40,10 @@ flowchart TD
     A --> D
     C --> D
     M -->|Leave now| S["Steward · Spare menu"]
-    D -->|Stay with Marta| R["Act 2 · Translate the message"]
+    D -->|Stay with Marta| R["Act 2 · A passenger mishears"]
     R -->|Visit the desk later| S
     D -->|Go to the desk| S
-    S --> L{"Countdown 2 · Hand reaches for the door"}
+    S --> L{"2 · Seating list · 5 s"}
     L -->|Zero or watch| B["The list blows away"]
     L -->|1 Hold or 2 Warn| P["The list stays put"]
     B --> Q["Explore, warn the crew or stay silent"]
@@ -51,15 +51,30 @@ flowchart TD
     S -->|Ask immediately| Q
 ```
 
-On the title screen, blank sheets rise into the light, dissolve into dust and form again. A gold line marks **New Game**. Choose it and the first memory shows the spill, then a sinking. At supper the woman beside you is still wearing white. The waiter is on his way.
+On the [title screen](../design/interface/README.md), blank sheets rise into the light, dissolve into dust and form again. A gold line marks **New Game**. Choose it and the first memory shows the spill, then a sinking. At supper the woman beside you is still wearing white. The waiter is on his way.
 
-**1 · At the table.** As the diner starts to turn, the gold line appears. Move the glass and his elbow meets empty air. Warn the woman and the wine stains the cloth. Stop the waiter and the diner settles back. “I remember it happening differently. What else can I change?” Let the line run out and his elbow strikes the glass. The woman stands, her dress stained just as you remember.
+**1 · Wine glass · 5 seconds.** As the diner starts to turn, [the gold line appears](../design/interface/choices.html). Move the glass and his elbow meets empty air. Warn the woman and the wine stains the cloth. Stop the waiter and the diner settles back. “I remember it happening differently. What else can I change?” Let the line run out and his elbow strikes the glass. The woman stands, her dress stained just as you remember.
 
-**2 · At the desk.** You can come straight here. You remember a door opening and a seating list blowing away. When a hand reaches for the door, hold the sheet down or warn the steward to catch it. At zero it skitters across the floor. A spare menu can bring the headline back after a skip. Speak to the steward whenever you’re ready, even while the list is still on the desk.
+**2 · Seating list · 5 seconds.** You can come straight here. You remember a door opening and a seating list blowing away. When a hand reaches for the door, hold the sheet down or warn the steward to catch it. At zero it skitters across the floor. A spare menu can bring the headline back after a skip. Speak to the steward whenever you’re ready, even while the list is still on the desk.
 
 ## Act 2 · A Ship Full of Lives
 
-Marta’s relative is late. Another passenger thinks she means *our* ship. Clearing up the misunderstanding brings the steward over. He can take a question to the watch. Leave without translating and Marta can ask about ice herself.
+**3 · Misunderstanding · 8 seconds.** Ice has delayed Marta’s relative. “How late will we be?” Another passenger turns to pass the news to the next table.
+
+```mermaid
+flowchart TD
+    P{"3 · Misunderstanding · 8 s"} -->|1 Translate with permission| M["Explain whose ship is late"]
+    P -->|2 Correct the passenger| C["The passenger turns back"]
+    P -->|3 Call the steward| S["The steward clears it up"]
+    P -->|Zero| R["The next table hears Titanic is delayed"]
+    R --> Q["Someone asks how late · You or Marta can correct it"]
+    Q --> A["Ask about ice or move on"]
+    M --> A
+    C --> A
+    S --> A
+```
+
+If you say nothing the rumour reaches the next table. You can correct it later without reading the wire aloud. Marta can also ask about ice herself. Either way the steward can carry a question to the watch.
 
 Tomas waves from the doorway. Lina takes her time answering, then bets she’ll be first to breakfast. A woman travelling alone talks about her new job in America. Meet her now and you’ll recognize someone Lina trusts if they need to leave together. You can still introduce them at the rail.
 
@@ -69,20 +84,30 @@ Marta lets you share the ice news and keeps the paper. Compare the reported posi
 
 ## Act 4 · Nobody Is Panicking
 
+**4 · Departing steward · 10 seconds.** Between conversations he turns to begin his rounds. If you’re already speaking, take your time. If he leaves, follow him or ask which way he went. The walk costs time. He still carries any request he has already taken.
+
 ```mermaid
 flowchart TD
-    S["Supper or straight to the steward"] -->|Predict the sinking| P["The watch already expects ice"]
-    S -->|Ask for a check| W["The officer checks ice reports against the course"]
-    S -->|No warning before impact| H["Collision · Keep playing"]
-    P -->|Revise the appeal| W
+    S["Reach the steward"] -->|Speak straight away| A["Make your case · No countdown"]
+    S -->|He turns to leave| D{"4 · Departing steward · 10 s"}
+    D -->|1 Stop him| A
+    D -->|2 Request an ice check| W["The watch checks the course against ice reports"]
+    D -->|3 Ask to see an officer| O["Introduction or relay through the steward"]
+    O --> A
+    D -->|Zero| R["He leaves on his rounds"]
+    R -->|Catch up| A
+    R -->|No effective order| H["Collision · Play the evacuation"]
+    A -->|Predict the sinking| P["The watch already expects ice"]
+    P -->|Revise while there is time| A
     P -->|Chance passes| H
+    A -->|Ask for a check| W
     W --> C{"Does the captain act in time?"}
-    C -->|Yes| V["Clear the iceberg · No evacuation"]
+    C -->|Yes| V["Clear the iceberg · Both evacuation prompts disappear"]
     C -->|No| H
-    V --> A["Breakfast → Confirm safe arrival → Keep or retry"]
+    V --> B["Breakfast → Confirm safe arrival → Keep or retry"]
 ```
 
-**No countdown for the warning.** On your first attempt you can go straight to the steward. If a prediction gets you nowhere, ask him to have the watch check incoming reports against the ship’s course. Send a request through the officer for the captain to slow down. Explain why the calm sea matters. You can make the whole case at once.
+**No countdown for persuasion.** Ask the watch to compare incoming reports with the course. Explain why calm water matters and ask the captain to slow down. A request for a check can lead into this conversation. On a first visit you can go straight to the steward and make the whole case immediately.
 
 ## Act 5 · The Longest Night
 
@@ -102,29 +127,40 @@ The berg disappears astern. At breakfast, Lina waves first. Tomas lets her wait.
 
 ```mermaid
 flowchart TD
-    I["23:40 · Impact"] --> J["Later at the boats · The crewman beckons"]
-    J --> T{"Countdown 3 · Marta turns back"}
-    T -->|E · Ask him to call again| C["Crewman can repeat the invitation"]
-    T -->|Zero or out of reach| D["Marta heads downstairs"]
-    C --> R{"Who can you help before launch?"}
-    D --> R
-    R -->|Marta| M["Relay a current invitation past the bend"]
-    R -->|Lina| L["Find someone willing to travel with her"]
-    M --> B["Watch who boards and who stays behind"]
-    L --> B
-    R -->|Neither| B
-    B -->|Another boat| R
+    I["23:40 · Impact"] --> J["Later at the boats · Help either group first"]
+    J --> T{"5 · Marta turns · 8 s"}
+    T -->|1 Call her back| C["Show her the current invitation"]
+    T -->|2 Ask him to repeat the call| C
+    T -->|3 Follow her| F["Stay close to the party"]
+    T -->|Zero| D["Marta leads families downstairs"]
+    D --> M["Find a neighbour to relay a fresh call"]
+    F --> M
+    J --> L{"6 · A gap opens by Lina · 10 s"}
+    L -->|1 Reach for Lina| P["Try to keep them together"]
+    L -->|2 Call her companion| P
+    L -->|3 Ask Tomas to intervene| P
+    L -->|Zero| S["Lina and Tomas lose sight of each other"]
+    S --> G["Regroup at the stair landing"]
+    G --> A["Find willing company · Leave time for goodbye"]
+    P --> A
+    C --> B["Watch who actually boards"]
+    M --> B
+    A --> B
+    J -->|No help| B
+    B -->|Another boat| R["Seek a fresh call or a companion"]
+    R --> B
     B -->|02:20 · Titanic sinks| E["Learn who survived"]
-    E -->|Unchanged first night| F["Go on · Marta calls again"]
+    E -->|Unchanged first night| U["Go on · Marta calls again"]
     E -->|Changed rescue| K["Keep the rescue or retry"]
 ```
 
-You feel the scrape. Carry on from where you stand. If you arranged company for Lina earlier, you can follow Marta while Lina has help. Try either effort first, both if time allows, or neither.
+You feel the scrape. Carry on from where you stand. The two moments below happen separately. You can help either group, both if time allows, or neither. If you follow Marta downstairs, you may never see the gap open beside Lina.
 
-- **3 · Before the bend.** Marta saw Tomas turned away and missed the next invitation. Her turn starts the countdown. Beside the crewman, press **E** to ask him to call again. Marta can check the invitation and bring several parties back. At the bend, or sooner if the crew withdraw the invitation, the prompt disappears. Without a new call she leads the retreat downstairs. Follow her and ask a neighbour to relay a current invitation. A stale one may lead to an empty rail.
-- **Stay with Lina.** She heard the call and fears going alone. Ask Tomas to introduce someone she knows who will go with her. Both must agree. While they decide, the retreat can reach the stairs. Other couples can make introductions in turn.
+**5 · Marta’s retreat · 8 seconds.** Marta saw Tomas turned away and missed the next invitation. As she turns back, call her to look again, ask the crewman to repeat his invitation or follow her. Once the crew withdraw the invitation they can no longer repeat it. At zero she rounds the bend and leads several families downstairs. A neighbour can relay a current invitation past the bend. A stale one may lead to an empty rail.
 
-**No countdown for a promise or a boat.** An open reply waits. Leaving makes no promise and preserves any help already agreed. As you move, the crew keep loading boats. Both groups share the same narrow approach. Either effort can help dozens more escape, but even a timely call guarantees nobody a seat. If the rail is empty, look for the next call. Without either effort or earlier arrangements, Marta’s group retreats and Lina waits with Tomas.
+**6 · Lina’s separation · 10 seconds.** The crowd starts to push between Lina and Tomas. Reach for her, call her companion if she agreed and can hear you, or ask Tomas to step in. At zero they lose sight of each other. Look for them at the stair landing. Someone who already agreed to stay with Lina stays beside her or seeks her out. If she still needs company, ask Tomas for an introduction. Both travellers must agree.
+
+**No countdown for a promise or a boat.** An open reply waits. Leaving makes no promise and preserves any help already agreed. Crew keep loading as you move. Both groups share the narrow approach. Either effort can help dozens more escape. Even a timely call guarantees nobody a seat. At an empty rail, look for the next call. With no intervention, the families retreat, Lina and Tomas are separated and their small party is lost.
 
 ## Which night would you keep?
 

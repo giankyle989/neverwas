@@ -4,6 +4,16 @@
 
 Use the [concept](./game-concept.md#3-design-pillars) for the player experience and the [prototype plan](../planning/prototype-plan.md#3-scenario-design) for the first chapter’s rules, cast, timing and scope. Later chapters can change those particulars. Keep the tests of human motivation, agency and consequences.
 
+## What can change?
+
+Use the [player promise](./game-concept.md#prevention-and-mitigation) for every pitch. Trace cause → event → harm to particular people. Mark the earliest link this character can change and the last moment an action could take effect. If the event can credibly be prevented, design that route alongside mitigation. If it has to happen, explain why and identify the most consequential loss that can still be avoided. Leave uncertain limits open for research.
+
+- **G01–G02** · Contrast life without the player’s help, partial help and the fullest credible change. Establish what the player knows at the start, how to discover cause and timing locally, and what someone with authority could verify then. Source the limits of action. Label the alternate history as conjecture.
+- **G03–G05** · Trace a direct action or a request through to the person who can act. Give that person an independent reason to agree or refuse. Separate early warning, verification, effective action and news of the result. Show how the player can recover after a refusal or use existing preparations to protect people after a miss.
+- **G06–G08** · Rehearse the alternatives from the same start. Follow a familiar person through each result, including an ordinary day after prevention. Compare who benefits and who loses an opportunity even when the totals match. In play, check whether the player understands why the event happened or why it never came.
+
+The numbered tasks, P/Q/R cast, A/B routes and four rescue combinations below belong to London. For later chapters retain the checks and substitute the chapter’s actual roles, commitments and reachable outcomes. Prevention can remove the need for rescue entirely.
+
 ## Where to start
 
 Copy sections 1–4 of the [worksheet](../templates/prototype-worksheet.md) into `docs/chapters/<chapter>.md`. Keep one working design. Put decisions, independent findings and links to the reviewed revision in the [task record](../engineering/development-guide.md#scenario-reviews). Keep solutions out of the build, raw participant notes in ignored `Local/` and anonymous round summaries separate from the chapter.
@@ -16,12 +26,12 @@ The lead uses [neverwas-scenario](../../.agents/skills/neverwas-scenario/SKILL.m
 
 | Checkpoint | Stages | Review at | Independent check before handoff |
 | --- | --- | --- | --- |
-| G01 | S01 S02 | 0.1 · Concept | Compare two pitches. Explain what someone could do differently out of care even when they already know the quickest route. |
-| G02 | S03 S04 S05 | 0.1 · Historical foundation | Remove the weakest historical premise behind each rescue. Check that an ordinary person still has the access, time and authority to act. |
+| G01 | S01 S02 | 0.1 · Concept | Compare two pitches. What can be prevented? What would someone do differently out of care even knowing the quickest route? |
+| G02 | S03 S04 S05 | 0.1 · Historical foundation | Challenge the limit on prevention as well as each proposed intervention. Check knowledge, authority, access and time without the weakest assumption. |
 | G03 | S06 S07 S08 | 0.3 · Narrative architecture | Explain each refusal and one relationship that matters without the player. Reconcile the named cast with the provisional day. |
 | G04 | S09 S10 S11 | 0.2 · Living world | Miss a meeting, follow the spoken directions from both approaches and trace how separated people could coordinate. |
 | G05 | S12 S13 S14 S15 | 0.4 · Interactive narrative | Reconstruct an intervention using only player-visible information after losing a source. Test a mistaken claim and an informed shortcut. |
-| G06 | S16 S17 S18 | 0.4 · Consequences | Recalculate commitments on the same clue and route revision. Account for four predicted aftermaths, exact cutoffs and one late recovery. |
+| G06 | S16 S17 S18 | 0.4 · Consequences | Recalculate commitments on the same clue and route revision. Account for each aftermath, exact cutoffs and a useful late recovery. |
 | G07 | S19 S20 | 7.3 · Production | Match the scoped work, measured routes and T01–T14 evidence to the frozen build. Resolve blockers before handing off the candidate. |
 | G08 | S21 S22 | 8.4 · Validation | Challenge the recommendation against unaided choices, eligible counts, build differences and a competing explanation. |
 
@@ -31,7 +41,7 @@ Use **Unverified** for missing evidence and **Rework** for a demonstrated proble
 
 ### S01. Scenario ideation
 
-Pitch at least two candidate days in worksheet §1. For each, describe an ordinary responsibility, a person at risk, a local warning and two interventions that solve different human problems. Note what cannot change. Flag a costly location, action or effect and a modest way to represent it. Shortlist the strongest two settings for research.
+Pitch at least two candidate days in worksheet §1. For each, describe an ordinary responsibility, a person at risk, a local warning and two interventions that solve different human problems. Identify what the player could prevent and what help remains if they act too late. Flag a costly location, action or effect and a modest way to represent it. Shortlist the strongest two settings for research.
 
 ### S02. Experience and emotional direction
 
@@ -49,7 +59,7 @@ Challenge the assumption that each rescue depends on most. If removing it breaks
 
 ### S05. Player identity and stakes
 
-Choose a defensible setting. Establish who the player is, whose trust they inherit and where their authority ends. Give them a reason to stay and the freedom to leave immediately. Describe the decision after the disaster and what would be lost by trying again. Reject a premise that requires naming the event to act.
+Choose a defensible setting. Establish who the player is, whose trust they inherit and where their authority ends. Give them a reason to stay and the freedom to leave immediately. Describe the decision after each outcome and what would be lost by trying again. Reject a premise that requires naming the event to act.
 
 ## Give people reasons to act
 
@@ -63,13 +73,13 @@ Turn the roles into named people with habits, fears and obligations. Separate **
 
 ### S08. Relationship mapping
 
-Draw who relies on whom, what each owes and what happens if a promise is broken. Include an exchange between Q and R that takes place if the player walks away. Explain how helping one person changes another’s options. Check that the [two plans](../planning/prototype-plan.md#two-interventions-and-four-outcomes) still work independently. Reconcile the relationships with S09–S11.
+Draw who relies on whom, what each owes and what happens if a promise is broken. Include an exchange between Q and R that takes place if the player walks away. Explain how helping one person changes another’s options. For London check that the [two plans](../planning/prototype-plan.md#two-interventions-and-four-outcomes) still work independently. Reconcile the relationships with S09–S11.
 
 ## Map the day before intervention
 
 ### S09. Baseline timeline
 
-Walk the day without the player. Place activities, meetings, movements and fates alongside changes in the environment. Distinguish local historical time from elapsed simulation time. For every movement identify its cause and the trace left behind. Repair any schedule that waits for a conversation to start the emergency.
+Walk the day without the player. Place activities, meetings, movements and fates alongside changes in the environment. Distinguish local historical time from elapsed simulation time. For every movement identify its cause and the trace left behind. Repair any schedule that waits for a conversation to start the emergency. On a second trace, remove an averted event and its dependent consequences. Carry unrelated routines and valid preparations forward.
 
 ### S10. NPC knowledge and routines
 
@@ -101,15 +111,17 @@ Write exchanges for an early request, an unsupported warning, a refusal and a re
 
 ### S16. Outcome and aftermath design
 
-In §3 compare neither rescue, A alone, B alone and both. Show who is present, why someone is missing, what the intervention cost and how a familiar detail has changed. An unchanged result offers retry. A changed result also offers explicit acceptance. Keep grades, rescue totals and internal route names out of the experience.
+In §3 compare the unaided day, partial intervention and fullest credible change. Include distinct costs and beneficiaries within each. For London retain neither rescue, A alone, B alone and both. Show how a familiar detail changed and why. An unchanged result offers retry. A changed result also offers explicit acceptance. Keep grades, rescue totals and internal route names out of the experience.
 
 ### S17. Edge cases and alternate solutions
 
-Attempt a plausible mistake, a shortcut and an unexpected action. For each, record whether it works, why, what the player can tell and what remains possible. Reverse prerequisites, try each proof route, repeat a commitment and interrupt an action at the disaster. Check for unexplained refusals, duplicate charges, stale proof and accidental dependencies between rescues.
+Attempt a plausible mistake, a shortcut and an unexpected action. For each, record whether it works, why, what the player can tell and what remains possible. Reverse prerequisites, try each proof route, repeat a commitment and interrupt an action at a deadline. Check for unexplained refusals, duplicate charges, stale proof and accidental dependencies between rescues.
 
 ### S18. Timing and paper rehearsal
 
-Use the [timing assumptions](../planning/prototype-plan.md#first-timing-pass). Rehearse all four outcomes at walking speed, including B then A uninterrupted, missed information and recovery from a late B to A. Test both the informed route on a blank profile and the complete path from a newcomer’s observations. Label paper results as predictions.
+Time each route on foot. Hold a timely action fixed and delay only the reply. The outcome should stand. Delay the action itself past the cutoff, then trace the remaining help from that position. Test both informed action on a blank profile and a newcomer’s path from the first observation. Label paper results as predictions.
+
+For London use the [timing assumptions](../planning/prototype-plan.md#first-timing-pass). Rehearse all four outcomes, including B then A uninterrupted, missed information and recovery from a late B to A.
 
 **Slack = cutoff − completion time.** Count travel, completed exchanges, physical tasks and waits once each. Exclude reading. At zero slack the action succeeds. One tick late it fails. Check each cutoff separately. If a fallback clue first appears at 05:45 and preparation still takes 60 seconds, even zero travel misses a 06:30 cutoff by 15 seconds. Revise availability, travel or the window and repeat the affected runs.
 
@@ -123,7 +135,7 @@ Before building, list the people, locations, props, animations, cues, interactio
 
 Start with a paper exchange or rough encounter. In M1–M6 measure walks, close the personal loop first, then add routines, evidence and the coordinated rescue. Compare §3 predictions with a fresh profile and retry. Record the first divergence and fix it at its [source](../engineering/architecture.md). Keep developer rehearsals and any authorized early player pilots separate from M8 results.
 
-At M7 link the exact build, clean profile procedure and [T01–T14 results](../planning/prototype-plan.md#6-verification). Verify the extracted candidate with all four results, muted audio, enlarged text, retry, acceptance and replay. Resolve blockers and repeat affected tests. A developer run establishes reachability. Understanding requires player observation.
+At M7 link the exact build, clean profile procedure and [T01–T14 results](../planning/prototype-plan.md#6-verification). Verify the extracted candidate with all reachable results (four for London), muted audio, enlarged text, retry, acceptance and replay. Resolve blockers and repeat affected tests. A developer run establishes reachability. Understanding requires player observation.
 
 ## Decide from player behavior
 

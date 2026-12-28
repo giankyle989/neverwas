@@ -26,15 +26,15 @@ def work(owner, skills, output):
 # Each row starts from the same input revision. Dependent checks follow integration.
 CHAPTER = {
     "G01": Wave("candidate ideas and the chapter question", (
-        work("narrative_designer", "scenario-pitch", "S01 contrasting pitches and playable choices"),
+        work("narrative_designer", "scenario-pitch", "S01 contrasting pitches with choices for prevention or mitigation"),
         work("project_writer", "scenario-emotion", "S02 emotional turns and a return decision per candidate"),
         work("playability_reviewer", "neverwas-evidence", "challenge one pitch with an indifferent player"),
     ), "playability_reviewer retests the chosen human problem without historical foreknowledge"),
     "G02": Wave("shortlisted pitches", (
-        work("historical_researcher", "scenario-research", "S03 claims, sources and disputed premises"),
+        work("historical_researcher", "scenario-research", "S03 sources and disputed claims about who can act and when"),
         work("scenario_reviewer", "scenario-authenticity", "S04 independent historical and ethical objections"),
         work("project_writer", "scenario-character", "S05 provisional identity, authority, limits and stakes"),
-    ), "scenario_reviewer checks the sourced identity and removes one premise per rescue"),
+    ), "scenario_reviewer checks the sourced identity and removes one premise per intervention"),
     "G03": Wave("accepted premise and available district sketch", (
         work("narrative_designer", "scenario-structure scenario-relationships", "S06 beats and S08 relationship dependencies"),
         work("project_writer", "scenario-character", "S07 motives, routines and refusal conditions"),
@@ -42,19 +42,24 @@ CHAPTER = {
     ), "scenario_reviewer checks each refusal against the relationship map and reopens affected G04 work"),
     "G04": Wave("approved setting, roles and time window", (
         work("level_designer", "scenario-layout", "S11 sketch with landmarks and walking times"),
-        work("systems_designer", "scenario-timeline", "S09 unchanged events and deadline constraints"),
+        work("systems_designer", "scenario-timeline", "S09 unaided timeline, fixed events and deadlines to prevent harm"),
         work("narrative_designer", "scenario-timeline", "S10 individual routines and dated knowledge sources"),
     ), "join the schedule and sketch before testing missing information"),
     "G05": Wave("people, timeline and routes", (
-        work("systems_designer", "scenario-intervention", "S12 conditions, costs and irreversible changes"),
-        work("level_designer", "scenario-clues", "S13 observable sources and alternatives by location"),
-        work("dialogue_writer", "scenario-dialogue", "S15 draft reactions, interruptions and repeat requests"),
+        work("systems_designer", "scenario-intervention",
+             "S12 first-visit conditions and costs for direct action or persuasion. "
+             "Record when the change becomes irreversible and when any delayed reply arrives"),
+        work("level_designer", "scenario-clues", "S13 local clues to cause and timing, with alternative sources"),
+        work("dialogue_writer", "scenario-dialogue",
+             "S15 responses to a prediction alone, current evidence, interruptions and repeat requests"),
     ), "merge provisional action, clue and dialogue drafts before testing S14"),
     "G06": Wave("integrated interventions, clues and responses", (
-        work("verification_engineer", "scenario-rehearsal", "S18 recalculate deadlines for each order"),
-        work("playability_reviewer", "scenario-rehearsal", "S17 unexpected actions, mistakes and recovery"),
-        work("project_writer", "scenario-outcomes", "S16 four visible aftermaths and eligible decisions"),
-    ), "verification_engineer and playability_reviewer replay the same missed clue through B then A and A alone"),
+        work("verification_engineer", "scenario-rehearsal",
+             "S18 test each cutoff in each order. Separate timely action with a delayed reply from late action"),
+        work("playability_reviewer", "scenario-rehearsal", "S17 unexpected actions, mistakes and a useful late fallback"),
+        work("project_writer", "scenario-outcomes",
+             "S16 visible consequences and eligible decisions for unaided, partial and fullest plausible outcomes"),
+    ), "verification_engineer and playability_reviewer replay a missed clue and test retry after the fullest intervention"),
     "G07": Wave("feasibility estimate, prototype and build evidence", (
         work("production_planner", "scenario-feasibility", "S19 reconcile costs, assets and dependencies"),
         work("unity_integrator", "neverwas-unity", "S20 compare measured prototype routes with predictions"),
@@ -218,6 +223,10 @@ def describe(objective, key, groups, mode, delivery, extras, small, lookup, proo
     if groups:
         writer = "project_writer" if "project_writer" in roles else "lead"
         lines.append(f"Chapter | {writer} alone integrates the worksheet. Other specialists return findings.")
+        lines.append(scenario.DESIGN)
+        if key == "0.4":
+            lines.append("London prototype | Rehearse all four outcomes. "
+                         "Replay the same missed clue through B then A and A alone.")
     if "blender_specialist" in roles:
         lines.append("Asset | Only blender_specialist writes the source. Advisors and asset_reviewer use saved evidence.")
     for number, wave in enumerate(waves, 1):

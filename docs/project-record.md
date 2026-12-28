@@ -2,9 +2,57 @@
 
 Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [development plan](./planning/prototype-plan.md#5-build-backlog) remains the task list.
 
+## Before Midnight · Phase 2 task list
+
+The [chapter checklist](./planning/phase-2-tasks.md) starts with the warning route. Continue development with reversible defaults and internal checks. Queue open design choices for [one user test of the completed chapter](./planning/phase-2-tasks.md#final-hands-on-test). Keep the separate private player free of debug tools. The [planning record](./tasks/phase-2-task-list.md) tracks this timing change and the earlier scope correction from the [opening study](./tasks/opening-concepts.md). No new build has been verified.
+
+## Art direction · Proposals for review
+
+The [Art Bible](./design/art-bible.md) connects the chosen title, HUD and Passage reference with proposed image, sound and performance targets. [Before Midnight](./chapters/before-midnight-art.md) applies them to r7, with its own storyboard beats and production list. The [review record](./tasks/art-direction.md) distinguishes text direction from production evidence. Check access, room geometry and gesture readability before commissioning assets.
+
+## Before Midnight · Six decisions
+
+The [r7 plan](./planning/phase-2.md#decisions-and-countdowns) and [flow](./chapters/before-midnight-flow.md) replace the three earlier countdowns with six. A missed chance changes who is nearby or what they believe. The warning itself stays untimed. Prevention removes both evacuation prompts. The [review](./tasks/six-countdowns.md) separates the proposed 5, 8 and 10 second windows from the older glass demonstration. Test reach, reading time and recovery in play.
+
 ## Before Midnight · Six acts to a safe crossing
 
 The [plan](./planning/phase-2.md#six-acts-to-a-safe-crossing) and [flow](./chapters/before-midnight-flow.md) target 35–45 minutes for a first successful exploration. The steward can still hear the full case immediately. The [r6 draft](./tasks/before-midnight-acts.md) awaits independent review and a timed playthrough.
+
+## Before Midnight · What happens if you wait
+
+The [r5 plan](./planning/phase-2.md#decisions-and-countdowns) proposes three countdowns. The [flow](./chapters/before-midnight-flow.md) follows the spilled wine, the lost list and Marta’s retreat through the choices still available. A timely order removes the evacuation. The [paper review](./tasks/before-midnight-countdowns.md) leaves the duration, visibility at the bend and crew access open for testing.
+
+## First-person HUD · A closing opportunity
+
+The [countdown preview](./design/interface/choices.html) gives the player eight seconds to interrupt the spill. If they wait, the wine lands on the dress, even when a response is highlighted. The [review](./tasks/hud-countdown.md) covers the deadline, extra time and unlimited reading. Test the duration against the waiter's approach with a newcomer before fixing the timing in play.
+
+## First-person HUD · Simultaneous choices
+
+The [three-choice study](./design/interface/choices.html) lets the player move the glass, warn the woman or stop the waiter with a single number key. One gold line and one ring show the focused action. The [review](./tasks/hud-choices.md) covers input and layout. In play, check that the diner’s turn feels like a natural moment to show the choices and that players know they can walk away.
+
+## First-person HUD · Supper
+
+The [HUD study](./design/interface/hud.html) carries the title’s ivory type and gold selection line into a single action. Looking away clears the action while speech continues. The [review](./tasks/supper-hud.md) compares all four combinations of speech and focus in the offline study. Test sight lines, longer dialogue and legibility under changing light in play.
+
+## Main menu · The Vanishing Record
+
+The user chose blank pages dissolving into dust and forming again. The [animated menu](./design/interface/README.md) replaces the thread study and keeps the first chapter secret. The [review](./tasks/vanishing-record.md) covers the 16-second loop, reduced motion and the return from supper. The offline study has no saved game. Check the effect and focus at the target settings when bringing it into Unity.
+
+## Before Midnight · The first memory and the interface
+
+One consciousness passes between lives. The [r4 opening](./chapters/before-midnight-flow.md) lets the player change a remembered accident at supper, recognize Titanic and go straight to the steward. A return reveals itself through Marta’s greeting and the restored table. Keeping a first success can bypass it entirely. The [menu and HUD study](./design/interface/README.md) precedes the scenario in the [plan](./planning/phase-2.md). The [review](./tasks/first-memory.md) covers the design and offline preview. Next, check the proposed room, service and crew access at G02 and test the opening with a newcomer when playable.
+
+## General chapter design · Prevention and mitigation
+
+The [chapter workflow](./engineering/workflow.md#planning-a-chapter) now asks how far a player can change the cause of a disaster as well as its consequences. Compare no effective help, partial help and the fullest credible change. Where the event is fixed, establish why and test what harm can still be averted. The [task record](./tasks/scenario-prevention.md) covers planning prompts and review guidance. London keeps its four cases. Existing chapters and runtime behavior are unchanged.
+
+## Phase 2 · Scenario one · Before Midnight
+
+The user reopened the collision itself. In the [revised plan](./planning/phase-2.md) you know Titanic will sink and can investigate why, get a warning to the captain and change the voyage. A failed appeal still leads to a playable mass evacuation. The [chapter](./chapters/phase-2-first.md) keeps the unaided loss of a small fictional party distinct from the ship's historical survivors. The [r3 review](./tasks/phase-2-replan.md) covers the concept. Next, test what information a passenger could get to the watch and whether it could change the captain's decision in time. Prevention remains speculative.
+
+## Phase 2 · Scenario one · Earlier evacuation design
+
+Benchmarking is closed. The user kept Titanic and asked for new gameplay and a new story where decisions change many lives. The [replan](./tasks/phase-2-replan.md) proposes [The Next Boat](./chapters/phase-2-first.md). A passenger can reverse a retreat or help households arrange companions. The [150-person example](./planning/phase-2.md) tests how these choices compete across departures. Its numbers are illustrative. M1–M5 and the standalone studies retain their own evidence. Next, check the deck, passenger access, languages and loading opportunities for both pitches before committing to the scenario.
 
 ## Phase 2 · Evacuation 01 · The last boats
 

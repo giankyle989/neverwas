@@ -1,6 +1,6 @@
 # NEVERWAS project roadmap
 
-**Now · Phase 2 local development** · Follow the [Titanic deliveries](./phase-2.md#production-order) and [session handoffs](../tasks/titanic-sessions.md). The user authorized this work while Phase 1 verification remains open.
+**Now · Phase 2, Before Midnight** · Start with [A01, the warning route](./phase-2-tasks.md#a--historical-foundation). Follow the [full chapter task list](./phase-2-tasks.md) using working defaults. Collect alternatives in the debug menu throughout development for [one hands-on test at the end](./phase-2-tasks.md#final-hands-on-test). Benchmarking has ended. The five Titanic deliveries in `nw.py status` describe the earlier candidate. Phase 1 verification remains open.
 
 **Phase 1, M7 · Verify the Windows prototype.** [What we owe](../chapters/first-playable.md#4-build-record--m6m8) is playable. The [technical matrix](../tasks/7.1.md) tracks the remaining release checks. Keep G07 open until the extracted candidate passes. [M8](../playtesting/sessions.md) needs authorized players and delayed returns.
 
@@ -8,7 +8,12 @@
 
 ## Pick up work
 
-From the repository root, run `python tools/nw.py status` for the first unfinished task and its milestone exit criteria. Run `python tools/nw.py plan --save` to create or locate its record in `docs/tasks/`. Read the specification, plan and latest handoff alongside the [project record](../project-record.md). Refine the assignments and checks in the saved file before [dispatching the team](../../AGENTS.md).
+From the repository root, run `python tools/nw.py status` for context. Read the [project record](../project-record.md) and choose the relevant list.
+
+- **Before Midnight** · Take the next authorized ID from the [Phase 2 checklist](./phase-2-tasks.md). Use a descriptive brief, area and slug. For A01 use `python tools/nw.py plan --brief "Trace the Before Midnight warning route" --area scenario --scenario G02 --save bm-a01-warning`.
+- **Phase 1** · Use `python tools/nw.py plan --save` for the first unfinished numbered prototype task.
+
+Read the specification, plan and latest handoff in the saved record under `docs/tasks/`. Refine the assignments and checks before [dispatching the team](../../AGENTS.md).
 
 **First milestone · M0 · Paper rehearsal**
 
@@ -24,7 +29,7 @@ Run the Windows player with the [controls](../playtesting/controls.txt). Finish 
 
 ## Project timeline
 
-The [first playable schedule](./prototype-plan.md#2-schedule) and [Titanic effort estimate](./phase-2.md#effort-and-scope) cover different phases. Titanic’s estimate is provisional and depends on reuse. Later phases describe a proposed path. Chapter count, distribution platform, price, and launch date remain open.
+Keep the [first playable schedule](./prototype-plan.md#2-schedule) separate from the [original Titanic estimate](./phase-2.md#effort-and-scope). Price the new proposal from its own rehearsed routes and cast. Later phases describe a proposed path. Chapter count, distribution platform, price, and launch date remain open.
 
 | Phase | Deliverable | Evidence needed to move on |
 | --- | --- | --- |
@@ -77,7 +82,7 @@ Use the [playtest criteria](./prototype-plan.md#decide-what-to-change) and recor
 
 ### Phase 2 · Finish one chapter
 
-Use the [Phase 2 plan](./phase-2.md). Settle the narrative rules and historical review. Test a familiar gesture across two outcomes before finishing performances. Build the opening, personal moments, disaster, branching aftermath and epilogue alongside the playable chapter. Compare watching and skipping each sequence, then measure the cost of the chapter and its variants before scoping Phase 3.
+Use the [Phase 2 plan](./phase-2.md) and [production checklist](./phase-2-tasks.md). Test a familiar gesture across breakfast and evacuation before finishing performances. Verify a first-attempt safe crossing and a useful rescue after a late warning. Compare watching and skipping each sequence, then measure the cost of the chapter and its variants before scoping Phase 3.
 
 ### Phase 3 · Establish production costs and tools
 
@@ -97,6 +102,6 @@ After release approval, publish the verified package and check a fresh install t
 
 ## Hand off the next task
 
-Run the [checks for the change](../engineering/development-guide.md#verification-by-change) and update the same task file with results and the next action. Keep completion in the [numbered backlog](./prototype-plan.md#5-build-backlog). Link the saved record from the [project record](../project-record.md) at milestone decisions and when work is interrupted.
+Run the [checks for the change](../engineering/development-guide.md#verification-by-change) and update the same task file with results and the next action. Record verified completion in the [Before Midnight task list](./phase-2-tasks.md) or the [Phase 1 numbered backlog](./prototype-plan.md#5-build-backlog) as appropriate. Link the saved record from the [project record](../project-record.md) at milestone decisions and when work is interrupted.
 
 When a milestone changes, update the opening summary with the next deliverable. When a new phase is approved, link its task plan here. The current `status` and `plan` commands read the prototype backlog through M8.

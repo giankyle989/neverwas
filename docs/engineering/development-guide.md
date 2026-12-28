@@ -84,6 +84,8 @@ python tools/nw.py plan 0.1 --save
 python tools/nw.py plan --brief "Move the meeting and recheck the walk and deadlines" --area scenario --scenario G04 --scenario G06 --save meeting-time
 ```
 
+For each affected row link the [evidence for what can change](../design/scenario-creation.md#what-can-change). A claim that the event is fixed needs a reason. For prevention, include the last effective action and what the player can still do if it fails. Report any timing that remains a prediction.
+
 Keep the generated **Scenario review** table under **Evidence and handoff**. Record the independent reviewer and a reference to evidence for every stage in the group. Keep raw observations local. When resuming an older six-checkpoint record, match the work by subject using the new procedure, update the declaration and rows together and mark uncovered work unverified. Older IDs have changed meaning.
 
 Run `python tools/nw.py check` during work. Before closing a review, run the strict check with the saved ID or slug.

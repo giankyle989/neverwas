@@ -4,7 +4,7 @@
 
 **Goal** · Give Before Midnight six acts and target 35–45 minutes for first-visit prevention
 
-**Scope** · Revise r5 pitch A at G01. Keep pitch B, the three physical countdowns, warning conditions, rescue rules, historical caveats, archived milestones and game code unchanged.
+**Scope** · Revise [r5](./before-midnight-countdowns.md) pitch A at G01. Keep pitch B, the three physical countdowns, warning conditions, rescue rules, historical caveats, archived milestones and game code unchanged.
 
 **Expected behavior** · Show six acts from New Game through the ordinary morning and confirmation of safe arrival. Target 35–45 real minutes on a first successful exploration. Leave the steward available immediately and let the player advance through waits. A timely order prevents impact even with a late reply. Late action leaves the boats playable. Without effective help the small party is lost.
 

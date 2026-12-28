@@ -3,6 +3,11 @@ import re
 
 
 PROCEDURE = "docs/design/scenario-creation.md"
+DESIGN = (
+    "Design | Is prevention of the initiating event plausible? Give evidence. "
+    "If the hazard is fixed or prevention fails, who can still benefit from mitigation? "
+    "Compare the unaided outcome, meaningful partial help and the fullest plausible intervention."
+)
 STAGES = {
     "S01": "Scenario ideation", "S02": "Experience and emotional direction",
     "S03": "Historical research", "S04": "Historical and ethical review",

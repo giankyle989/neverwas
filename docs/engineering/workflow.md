@@ -22,6 +22,25 @@ python tools/nw.py plan --brief "Correct one diagnostic" --area harness --scope 
 
 Append `--save <slug>` after checking the proposed scope. Previous records resume unchanged.
 
+## Planning a chapter
+
+Preview the [scenario workflow](../design/scenario-creation.md#what-can-change) before assigning work. For a new chapter use the whole paper plan. For a revision, select every affected checkpoint.
+
+```powershell
+python tools/nw.py plan --brief "Can the accident be prevented and who can still be helped after a miss?" --area scenario
+```
+
+Save with `--save <slug>` and give each specialist the same [worksheet](../templates/prototype-worksheet.md). Compare the unaided day, partial intervention and fullest credible outcome. Record why prevention is feasible, ruled out or still uncertain. Verify a first-visit route, a useful late response and the decision to keep an imperfect outcome. Follow the [review commands](./development-guide.md#scenario-reviews) before closing.
+
+**Example paper checks** · In these fictional pitches, keep the starting conditions identical across attempts.
+
+| Pitch | Without help | Partial help | Fullest credible change |
+| --- | --- | --- | --- |
+| A loose cart rolls toward the market | The driver calls out. A porter clears the lane but the cart strikes a stall. | Too late to stop the cart, the player gets the stallholder clear. | The driver acts on a warning in time to secure the cart. The stallholder opens for business. |
+| A storm reaches the coast | Some neighbours leave on their own. Others stay on the shore. | The player escorts a neighbour uphill. | The storm still arrives. A local organizer gets the exposed households to shelter in time. |
+
+In the first case, delay the driver’s reply without delaying the action. The stall should remain intact. Then delay the action itself and check that the player can still reach the stallholder. A test that only checks whether the warning was sent would miss the difference.
+
 ## Progress and measured usage
 
 ```powershell

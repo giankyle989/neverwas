@@ -298,6 +298,9 @@ class HarnessTests(unittest.TestCase):
                     for name in (gate, *stages.split()):
                         self.assertIn(name, preview)
                     self.assertIn(f"| {gate} | {stages} | Unverified | [fill] | [fill] |", evidence)
+        london = (records / "0.4.md").read_text(encoding="utf-8")
+        self.assertIn("B then A", london)
+        self.assertIn("four outcomes", london)
         self.run_cli("plan", "2.1", "--save")
         self.assertNotIn("### Scenario review", (records / "2.1.md").read_text(encoding="utf-8"))
 
@@ -318,6 +321,23 @@ class HarnessTests(unittest.TestCase):
                 record = path.read_text(encoding="utf-8")
                 self.assertEqual(re.findall(r"^\| (G\d+) \|", record, re.M), expected)
                 self.assert_resume_preserves_edits(path, *args)
+
+    def test_prevention_and_mitigation_follow_scenario_scope(self):
+        records = self.prepare_planner()
+        brief = ("plan", "--brief", "Review a chapter", "--area")
+        for slug, options in (("chapter", ()), ("rehearsal", ("--scenario", "G06"))):
+            with self.subTest(slug=slug):
+                args = (*brief, "scenario", *options)
+                preview = self.run_cli(*args)
+                self.run_cli(*args, "--save", slug)
+                saved = (records / f"{slug}.md").read_text(encoding="utf-8")
+                self.assertIn(preview.strip(), saved)
+                self.assertRegex(preview, r"(?im)^Design \| .*prevention.*mitigation")
+                self.assertRegex(preview, r"(?i)scenario-outcomes \| S16 .*unaided.*partial.*fullest")
+                self.assertRegex(preview, r"(?i)scenario-rehearsal \| S17 .*fallback")
+                self.assertRegex(preview, r"(?i)scenario-rehearsal \| S18 .*timely action.*delayed reply.*late action")
+                self.assertNotRegex(preview, r"(?i)B then A|four visible aftermaths")
+        self.assertNotRegex(self.run_cli(*brief, "docs"), r"(?i)prevention|mitigation")
 
     def test_numbered_review_cannot_drop_a_checkpoint_from_both_declaration_and_table(self):
         self.copy_project_docs()
@@ -363,6 +383,8 @@ class HarnessTests(unittest.TestCase):
         self.prepare_planner()
         brief = ("plan", "--brief", "Design a chapter", "--area", "scenario")
         paper = self.run_cli(*brief)
+        self.assertRegex(paper, r"(?i)scenario-pitch \| S01 .*prevention.*mitigation")
+        self.assertRegex(paper, r"(?i)scenario-intervention \| S12 .*direct action.*persuasion")
         for skill in ("pitch", "emotion", "research", "authenticity", "structure", "character",
                       "relationships", "timeline", "layout", "intervention", "clues", "deduction",
                       "dialogue", "outcomes", "rehearsal", "feasibility"):

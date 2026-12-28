@@ -16,15 +16,17 @@ Run these from the repository root with Python 3.11+ and Git. The harness uses t
 
 ```powershell
 python tools/nw.py status
-python tools/nw.py plan --save
 python tools/nw.py check
 ```
 
-`status` shows the first unfinished [Phase 1 task](./docs/planning/prototype-plan.md#5-build-backlog) and the five Titanic delivery records. Filter with `--phase 2`. Use `python tools/nw.py dashboard --html` for a local snapshot. The [workflow guide](./docs/engineering/workflow.md) covers staffing, measurements, visual regression and fresh handoffs. A direct user request can take priority over backlog order.
+`status` shows the first unfinished [Phase 1 task](./docs/planning/prototype-plan.md#5-build-backlog) and the five archived Titanic delivery records. Filter with `--phase 2` for that archive. Use the [roadmap instructions](./docs/planning/roadmap.md#pick-up-work) to plan Before Midnight by brief or resume Phase 1 by number. Use `python tools/nw.py dashboard --html` for a local snapshot. The [workflow guide](./docs/engineering/workflow.md) covers staffing, measurements, visual regression and fresh handoffs. A direct user request can take priority over backlog order.
 
 | Question | Start here |
 | --- | --- |
 | What experience are we building? | [Concept v0.3](./docs/design/game-concept.md) |
+| What is left for Phase 2? | [Before Midnight task list](./docs/planning/phase-2-tasks.md) and [debug menu for comparing choices](./docs/planning/phase-2-tasks.md#c--first-development-build-and-debug-menu) |
+| How should NEVERWAS look, sound and feel? | [Game-wide Art Bible](./docs/design/art-bible.md) and [Before Midnight art direction](./docs/chapters/before-midnight-art.md) |
+| Can the player prevent a disaster? | [Prevention and mitigation](./docs/design/game-concept.md#prevention-and-mitigation) and [how to plan the alternatives](./docs/engineering/workflow.md#planning-a-chapter) |
 | How do we plan and parallelize every task? | [Working agreement](./AGENTS.md) and [planning guide](./docs/engineering/development-guide.md#plan-before-dispatch) |
 | Which specialist and skill handle each stage? | [Parallel assignments](./docs/engineering/development-guide.md#parallel-pipeline-work), [scenario skills](./.agents/skills/neverwas-scenario/SKILL.md) and [modeling handoffs](./docs/engineering/3d-modeling.md#parallel-handoffs) |
 | Where do I find a task’s specification and plan? | `docs/tasks/<id-or-slug>.md` · [First task](./docs/tasks/0.1.md) · [Template](./docs/templates/task-record.md) |

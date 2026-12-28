@@ -2,7 +2,7 @@
 
 ## Where You Left Me
 
-**Phase 2 · Expanded design for one finished chapter.** The event is chosen. Title, characters, outcomes and timing are proposals. This worksheet contains spoilers. See the [Phase 2 plan](../planning/phase-2.md) and [review record](../tasks/phase-2-titanic.md).
+**Original Phase 2 worksheet · M1–M5.** This design and its [review record](../tasks/phase-2-titanic.md) belong to the earlier candidate. For the new proposal see the [Phase 2 plan](../planning/phase-2.md). Spoilers follow.
 
 *“If he asks, tell him I stayed where he left me.”*
 

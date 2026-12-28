@@ -39,7 +39,7 @@ An early encounter should mean something different once the player has lived thr
 
 ### Live with the result
 
-Some disasters will happen regardless of the player’s actions. The aftermath gives the player time to see whose circumstances changed, what their choices cost, and what remains uncertain. A rescue can feel worth keeping even when others were lost.
+Sometimes you can stop a disaster. Sometimes you can only change who is in its path. Afterward, you have time to see whose circumstances changed, what your choices cost, and what remains uncertain. A rescue can feel worth keeping even if you think you could have prevented the whole tragedy.
 
 ## 3. Design Pillars
 
@@ -133,23 +133,35 @@ Physical proof must exist in the current attempt if someone needs to inspect it.
 
 **Design test.** Give someone who understands a solution a fresh save. They should be able to execute it as soon as the world permits. If an unseen discovery flag blocks them, revise the interaction. If the fifth attempt still opens with the same errands as the first, revise the route.
 
+### Prevention and mitigation
+
+**How early in the chain of events can this person make a difference?** Start each chapter with that question. When a credible intervention could avert the disaster, let the player try. Begin early enough to investigate the cause, discover when it will matter and act before the last opportunity passes.
+
+The player may know the danger from the outset or remember it on a return. Let them act on that knowledge immediately. Someone asked to help has their own knowledge and responsibilities. What could they check today? Who can actually make the change? The player might act directly, persuade that person or arrange for someone else to reach them in time.
+
+A hazard can lie beyond anyone’s control while the resulting tragedy is preventable. A storm may still arrive after everyone has left the shore. An accident might be preventable in principle yet already inevitable by the time this person can intervene. Establish those limits for each chapter. If prevention fails, let the player use the time, allies and preparations they still have to protect people.
+
 ### 5.6 Outcomes and the decision to continue
 
 Under the proposed campaign rule, preventing a meaningful loss for even one person is enough to move on. Test this rule in the first build before committing to it across the campaign.
 
 | Outcome | What the player experiences | Available decision |
 | --- | --- | --- |
-| History repeats | The original chain of events plays out. The aftermath reveals why the intervention fell short. | Return with a new plan. |
-| A life changes | At least one person escapes a loss they would otherwise have suffered. Other losses may remain. | Keep this outcome and continue, or try again. |
-| Wider intervention | The player protects a broader group, possibly by interrupting a major cause of harm. There may still be costs. | Keep this outcome and continue, or try again. |
+| No effective intervention | People act on their own. Show who survives, who suffers and why, including the people who were already helping. | Return with a new plan. |
+| Partial intervention | The event goes ahead, but earlier preparation, a rescue or a coordinated response changes one or many lives. Some losses remain. | Keep this outcome and continue, or try again. |
+| Fullest credible intervention | The player prevents the event where possible. Where the hazard is fixed, they prevent the greatest harm within reach. Let them experience an ordinary moment that would have been lost. | Keep this outcome and continue, or try again. |
 
-These categories guide authors. Players see the aftermath itself, without grades, rescue totals, or an ending labeled perfect. Define each consequential change in observable terms before building the chapter. Show who benefited and who bore the cost, especially when two plans protect different people.
+These comparisons guide authors. A chapter can have many outcomes and a player can reach prevention on a first visit. Keep survivor counts specific to the setting. Show who benefited and who bore the cost, especially when two plans protect different people. Leave grades, rescue totals and perfect-ending labels out of play.
 
 Make the decision explicit. **Try again** starts the day over and gives up the current result. **Continue** records the outcome for the campaign. After acceptance, allow chapter replays without silently replacing the recorded result. The first build needs only to demonstrate the decision and its consequences within one chapter.
 
 ## 6. Narrative Structure and Future Chapters
 
 ### The mystery behind the loops
+
+**Writers’ premise.** One consciousness moves between ordinary lives at different historical tragedies. A fragment from a future the player remembers can surface before they know whose life they are living. Let recognition, intervention and the first return be separate discoveries. Keep the source of that knowledge a mystery.
+
+In [Before Midnight](../chapters/before-midnight-flow.md), remembering a wine spill gives the player a chance to change something small. The first return reveals itself through a familiar voice and the restored table. Keep it out of the title, opening and early HUD. Someone who keeps a first success can leave the chapter without seeing a return.
 
 The player begins without an explanation. The writing team needs a consistent account of the rules before scripting a polished chapter. Keep those answers private until the story earns each revelation.
 
@@ -172,6 +184,8 @@ The [first playable](../chapters/first-playable.md#1-chapter-choice--m0) tests a
 Separate documented events from fictional characters and speculative interventions. Review the social and practical limits of the era. Avoid implying that people who suffered a real tragedy could easily have prevented it with knowledge available to them at the time.
 
 ## 7. Art and Audio Direction
+
+The [Art Bible](./art-bible.md) separates the chosen title and HUD from proposed treatments across eras. [Before Midnight](../chapters/before-midnight-art.md) applies them to a single voyage.
 
 **Proposed visual direction.** Stylized historical realism with grounded proportions, atmospheric lighting, distinctive silhouettes, and restrained color. Use architecture, clothing, tools, and daily activity to convey social position and make places easy to recognize.
 
@@ -230,7 +244,7 @@ Proceed once the playtests in Section 10 show that players can reason independen
 
 Polish one chapter. Establish the narrative rules, complete historical review, refine character performances and accessible onboarding, and measure the work required to produce and test each intervention. Add characters or locations only when they introduce a meaningful decision.
 
-Use [in-engine cutscenes](../planning/phase-2.md) to make a relationship memorable. Let an ordinary gesture return, change or go unanswered after the disaster. Keep the day still while a scene holds control. Players can pause or skip from the first viewing, act on what they know and explore the aftermath themselves. Only a confirmed, saved choice leads to the chapter epilogue.
+Use [in-engine cutscenes](../planning/phase-2.md) to make a relationship memorable. Let an ordinary gesture return, change or go unanswered when the danger has passed. Keep the day still while a scene holds control. Players can pause or skip from the first viewing, act on what they know and explore the aftermath themselves. Only a confirmed, saved choice leads to the chapter epilogue.
 
 ### Phase 3 — Production foundation and further chapters
 

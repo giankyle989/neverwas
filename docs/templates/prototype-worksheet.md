@@ -3,6 +3,8 @@
 
 Follow the [scenario creation stages](../design/scenario-creation.md) alongside the [first playable plan](../planning/prototype-plan.md). Copy sections 1–4 into `docs/chapters/<chapter>.md`. Link evidence from the assigned task's checkpoint review. Keep section 5 in `Local/` and use section 6 for anonymous round summaries. Keep solutions and test notes out of the participant build.
 
+For later chapters follow [what can change](../design/scenario-creation.md#what-can-change). Adapt the London roles, A/B rows and timing columns to the chapter. Keep each distinct outcome, including prevention where credible. Leave unsupported claims open.
+
 ## 1. Chapter choice · M0
 
 ### G01 · S01 Scenario ideation
@@ -14,6 +16,9 @@ Draft short pitches, then compare the two strongest candidates.
 | Event, place, date, and local time window | | |
 | Player identity, social standing, and practical limits | | |
 | What can an ordinary person credibly change? | | |
+| What starts the danger and who suffers without intervention? | | |
+| Can the event be prevented in time? If fixed, which harm can still be prevented? | | |
+| What is known at the start and how can a newcomer discover the cause and timing? | | |
 | What could a newcomer observe without historical knowledge? | | |
 | Which decisions differ between the two interventions? | | |
 | Can the geography fit in one compact walking area? | | |
@@ -36,6 +41,7 @@ Repeat this source table for each candidate. Record disputed claims even when th
 | Historical claim | Source and page or link | Design consequence | Review needed |
 | --- | --- | --- | --- |
 | Event timing | | | |
+| Earliest change and last effective action, including any fixed limits | | |
 | Geography and access | | | |
 | Roles, authority, and technology | | | |
 
@@ -43,6 +49,7 @@ Repeat this source table for each candidate. Record disputed claims even when th
 
 | Proposed change | What a newcomer could notice and do | Fact that could rule it out | Alternative if disputed |
 | --- | --- | --- | --- |
+| Prevent the event or avert the main loss | | | |
 | Personal rescue | | | |
 | Coordinated rescue | | | |
 
@@ -58,7 +65,7 @@ Repeat this source table for each candidate. Record disputed claims even when th
 **Chosen setting and reason**  
 **Identity, authority and limits**  
 **Opening responsibility, who counts on it and what happens if the player walks away**  
-**Choice after the event and what the player risks giving up**
+**Choice after each outcome and what the player risks giving up**
 
 ## 2. People and clues · M0–M4
 
@@ -112,6 +119,8 @@ Use provisional roles before naming the cast. Add a row for each change that mat
 | Escalation | | | |
 | Event | | | |
 
+Trace the changed schedule alongside this baseline. Which events disappear after prevention? Which promises, preparations and routines continue if the attempt fails?
+
 ### G04 · S10 NPC knowledge and routines
 
 | Person and decision | Routine and location | What they learned, how and when | Plausible interpretation | Time and means to reach the next commitment |
@@ -132,6 +141,8 @@ Attach the loop sketch with the opening, meeting point, evidence source, shared 
 | --- | --- | --- | --- | --- |
 | A · Personal | | | | |
 | B · Coordinated | | | | |
+
+For each intervention record who can act, what they can verify now, what takes effect, when the player finds out and what remains possible after a refusal. Try the action with no previous discoveries.
 
 **Weakest causal link and how to test it**
 
@@ -172,6 +183,8 @@ Can the player walk away, act before hearing an answer and recover from a schedu
 
 ### G06 · S16 Outcome and aftermath design
 
+Compare the unaided day, partial help and fullest credible intervention. Use as many rows as needed. Include an ordinary moment after successful prevention or explain the fixed event. Track who benefits and who loses a chance, even with the same number of survivors. London uses the four rows below.
+
 | Outcome | Expected presence and changed routines | Evidence of cause or loss | Decision offered | Observed result and build ID |
 | --- | --- | --- | --- | --- |
 | Neither | | | | |
@@ -189,6 +202,8 @@ Which familiar detail changes, what does the rescue cost and what could the play
 | Unanticipated shortcut | | | | |
 | Repeated commitment | | | | |
 | Disaster during an action | | | | |
+| Timely action, late or missed reply | | | | |
+| Action too late, remaining help attempted | | | | |
 
 ### G06 · S18 Timing and paper rehearsal
 
@@ -207,7 +222,7 @@ Label each set of runs **paper prediction** or **observed in build** with the re
 | Miss the meeting, recover the clue and finish B | | | | | | | |
 | Each cutoff, just before / exactly / just after | | | | | | | |
 
-Compare each informed run with a newcomer’s route from the opening. Include time to reach the first clue, travel, exchanges and actions. Compare the last useful time from S14 with actual arrival. Record the first impossible step, correction and repeated result.
+Compare each informed run with a newcomer’s route from the opening. Include time to reach the first clue, travel, exchanges and actions. Compare the last useful time from S14 with actual arrival. Record the first impossible step, correction and repeated result. For prevention, record when the action takes effect separately from any request or reply. Check for consequences that should no longer occur.
 
 ## 4. Build record · M6–M8
 
@@ -243,7 +258,7 @@ Use [Section 6 of the plan](../planning/prototype-plan.md#6-verification) for th
 | T01 | Definitions and baseline | | |
 | T02 | Time advancement | | |
 | T03 | Cutoff boundaries | | |
-| T04 | Four outcomes | | |
+| T04 | All reachable outcomes (four for London) | | |
 | T05 | Alternate orders | | |
 | T06 | Event during a commitment | | |
 | T07 | Paused reading and focus | | |

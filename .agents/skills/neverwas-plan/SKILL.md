@@ -18,6 +18,8 @@ Open the saved [task record](../../../docs/templates/task-record.md) in `docs/ta
 
 Use [neverwas-scenario](../neverwas-scenario/SKILL.md) and the [review commands](../../../docs/engineering/development-guide.md#scenario-reviews). Tasks 0.1–0.4, 7.3 and 8.4 include their assigned review. For unnumbered design work use `--area scenario` and narrow a revision with `--scenario G03` or other affected paper checkpoints. Keep the review table when replacing the draft.
 
+Include [what can change](../../../docs/design/scenario-creation.md#what-can-change) in the specification. Name the unaided outcome, a useful partial intervention and the fullest plausible change. If the event is fixed, record why. Assign the late fallback and an unchanged control.
+
 Use the generated [parallel assignments](../../../docs/engineering/development-guide.md#parallel-pipeline-work) for the selected stages. Name one chapter writer and assign each [independent check](../../../docs/design/scenario-creation.md#quality-checkpoints). Recheck every stage in the group on the same revision before running `python tools/nw.py check --scenario <id-or-slug>`.
 
 ## Plan a model

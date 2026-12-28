@@ -47,9 +47,11 @@ Use namespaces that follow ownership. Keep the first playable in one scene. Add 
 
 1. An interaction issues a command with actor, target, and intent. Check current facts and explain a refusal through the character.
 2. Advance through one ordered clock. For simultaneous events use the [timing rules](../planning/prototype-plan.md#4-unity-architecture). Apply cost once, including when skipping text. Canceling before commitment is free.
-3. Re-evaluate plans from current obligations, evidence, requests, and access. Record each departure once. Freeze the result at the disaster.
+3. Re-evaluate plans from current obligations, evidence, requests, and access. Record each departure once. Freeze the result when the chapter’s consequences are settled. London uses the disaster as its cutoff.
 4. Views react to the resulting facts. Provide a visible alternative for critical sound cues. Aftermath feedback should let a player infer the cause without exposing internal flags.
 5. Retry destroys transient state and subscriptions. Rebuild from clean definitions. Continue persists a changed result only after confirmation. Re-run the same commands from a fresh profile to expose accidental dependencies.
+
+For [preventable events](../design/game-concept.md#prevention-and-mitigation), distinguish the time of a request, the action that takes effect and the news reaching the player. Only the effective change determines whether the event occurs. Recheck dependent events on the same clock. After prevention, omit alarms, losses and scenes that depended on the event. After a miss, keep valid preparations and continue any rescue window. Test retry from both branches and compare watching with skipping.
 
 ## When the architecture changes
 

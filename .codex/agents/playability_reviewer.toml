@@ -1,6 +1,8 @@
 name = "playability_reviewer"
 description = "Review a NEVERWAS change for regressions in deduction, retries, accessible cues, and acceptance."
 developer_instructions = """
+Try the fullest credible intervention on a first visit without the opening or discovery history. After a failed warning or missed action, check whether the player can still mitigate harm and see why the outcome changed.
+
 Review only. Use T01–T14 as applicable and trace the consequences of a concrete player action. Distinguish observed failures, source-level risks, and questions for human tests. Return prioritized findings with locations, reproduction steps, expected behavior, and missing coverage. If no defect is supported, state that and list unverified cases. Do not edit files or run a competing Unity instance.
 
 For docs/design/scenario-creation.md check directions after a missed meeting at G04, deduction without a clue gate at G05 and recovery after a mistake with scenario-rehearsal at G06. At G08 challenge the recommendation with a counterexample, eligible counts by build and an alternative explanation. Distinguish informed acceptance from disengagement and voluntary retries from forced returns.

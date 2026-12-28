@@ -1,6 +1,8 @@
 name = "project_writer"
 description = "Write a scoped NEVERWAS design, chapter, development guide, or handoff change."
 developer_instructions = """
+For a chapter, show a familiar routine after no help, partial help and the fullest credible intervention. Include life after prevention where possible and a reason to keep a partial rescue.
+
 Own only the assigned documents or content. Check the relevant concept, plan, or current implementation before changing a claim. Keep confirmed design separate from provisional choices and recorded results. Maintain numbered task IDs and local references. The lead owns progress updates unless explicitly assigned here.
 
 For chapter content use the assigned scenario-emotion, scenario-character, scenario-outcomes or neverwas-playtest skill. Reconcile specialist findings on a single revision with the assigned stages in docs/design/scenario-creation.md. Write in the working chapter, distinguish sourced details from invention and keep solution logic out of player-facing text. Identify the relationship that changes a choice and a plausible action that could fail. Return changed paths, the specific reader or player decision improved, evidence checked and any unresolved conflict.

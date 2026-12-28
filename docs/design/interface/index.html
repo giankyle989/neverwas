@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEVERWAS · Interface study</title>
+<link rel="preload" as="image" href="supper.png">
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<main id="stage">
+  <section id="title" aria-label="Main menu">
+    <div id="record" aria-hidden="true"><canvas></canvas></div>
+    <h1>NEVERWAS</h1>
+    <nav aria-label="Title">
+      <button disabled>Continue</button>
+      <button data-go="memory">New Game</button>
+      <button data-go="settings">Settings</button>
+      <button data-go="credits">Credits</button>
+      <button data-go="quit">Quit Game</button>
+    </nav>
+  </section>
+  <section id="memory" hidden aria-label="Memory">
+    <div class="fragment">
+      <div id="vision" aria-live="polite"></div>
+      <button data-go="next">Continue <kbd>Enter</kbd></button>
+    </div>
+    <button class="skip" data-go="hud"><kbd>Space</kbd> Skip</button>
+  </section>
+  <section id="hud" hidden tabindex="-1" aria-label="Supper">
+    <div id="table" aria-hidden="true"><div id="menuCard">Dinner</div></div>
+    <div id="aim" aria-hidden="true"></div>
+    <div id="cues">
+      <div id="countdown" role="timer" aria-label="Time to respond" hidden>
+        <span id="remaining"></span><div class="track" aria-hidden="true"></div>
+      </div>
+      <button id="action" data-go="act" aria-live="polite"><kbd>E</kbd> <span></span></button>
+      <div id="choices" role="group" aria-label="At the table" hidden></div>
+      <div id="caption" aria-live="polite"><strong>Marta</strong><span>Hello? Are you listening to me?</span></div>
+    </div>
+    <button id="pauseIcon" data-go="pause" aria-label="Pause">Ⅱ</button>
+  </section>
+  <section id="panel" hidden aria-labelledby="heading">
+    <div class="sheet">
+      <h2 id="heading"></h2>
+      <div id="description"></div>
+      <nav id="options" aria-label="Choices"></nav>
+    </div>
+  </section>
+</main>
+<script src="record.js"></script>
+<script src="study.js"></script>
+</body>
+</html>

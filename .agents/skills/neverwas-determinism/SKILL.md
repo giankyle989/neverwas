@@ -14,7 +14,7 @@ Run `python tools/nw.py check` for static checks. When the simulation assembly e
 Fix the chapter definition and ordered list of commands with their intended simulation ticks. Compare the following runs using the same initial conditions and costs. Coordinate any editor runs with the lead.
 
 1. Repeat the sequence on two fresh attempts. Compare one-tick advances with jumps to the same command boundaries. Keep scheduled events between those boundaries in the trace.
-2. Finish a commitment one tick early, exactly at its deadline, and one tick late. At equality, apply the finishing action and evaluate plans before closing the window. Resolve the catastrophe once. Unfinished actions cannot change a frozen outcome.
+2. Finish a commitment one tick early, exactly at its deadline, and one tick late. At equality, apply the finishing action and evaluate plans before closing the window. Resolve the event once if it still occurs. After prevention, check that its dependent alarms and losses never fire. Delay only the reply to a timely action and verify the same outcome. Unfinished actions cannot change a frozen outcome.
 3. Change reading duration, skip presentation, and interrupt focus. Confirm no automatic time passes while paused, cancellation before commitment is free, and a completed exchange is charged once.
 4. Change a fate, retry, and replay the baseline sequence. Compare proof location, actor routines, resources, queued work, and departures with a fresh profile. Confirm a recorded outcome survives replay and cannot influence a new attempt.
 
