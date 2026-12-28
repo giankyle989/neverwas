@@ -24,7 +24,7 @@ Leave faces, figures and readable clues off the paper. Save the wine glass for t
 | --- | --- |
 | First launch | **Continue** (disabled), **New Game**, **Settings**, **Credits**, **Quit Game**. Keep the chapter, the ship, the outcome and the possibility of a return secret. |
 | Before the first return | **Resume**, **Settings**, **Controls**, **Main menu** in pause. Offer an ordinary restart through session controls, with explicit warning about losing unsaved actions. Keep narrative explanations out of this control. Confirm leaving an active attempt. |
-| Resumable session | Enable **Continue** on the title only when a valid saved position exists. **Resume** in pause returns to the current session. |
+| Resumable session | Enable **Continue** only for a valid automatic recovery point. Restore any live decision with the remaining time intact. Recovery never accepts an outcome. **Resume** in pause returns to the current session. |
 | Accepted chapter | Offer **Replay chapter** with a clear guarantee that replay preserves the recorded result. A failed save stays at the decision with a retry option. |
 
 The first launch and pause views are in the study. Save-dependent screens, session restart and the exit warning for a live attempt are production notes. Apply existing input, sound and look settings in Unity. Keep caption options available before the first line.
@@ -43,7 +43,7 @@ Both earlier scripts are in `NeverwasPrototype/Assets/Neverwas/Runtime/World/`. 
 | Looking at the glass | A small point on the wine and **E  Move the glass** at lower left. | Turning to the woman replaces it with **Warn the woman**. Once the elbow passes, remove stale actions immediately. |
 | Marta speaking | Her name in spaced gold capitals above one centered ivory line. Speech stays readable when the player looks away. | Clear the earlier reply when the next one begins. Let players recall the line deliberately. Keep captions for relevant sounds, with direction when the source is off screen. |
 | Reading the menu | A close, legible *R.M.S. Titanic · Sunday, 14 April 1912* and a way to put it down. Reading pauses the world. | Remove interaction and caption layers while reading. Return focus to the same object if it still exists. |
-| Checking the time | Read a public clock or ask a crew member. Give a text equivalent on inspection. Offer an optional clock for players who need it. | Put waiting and its time cost in one deliberate control. Keep the collision deadline unknown. |
+| Checking the time | Read a public clock or ask a crew member. Give a text equivalent on inspection. Make the time accessible on demand and keep it off the permanent HUD. | Put waiting and its time cost in one deliberate control. Keep the collision deadline unknown. |
 | On deck | A visible raised palm, a second invitation, and attributed captions for the call. Focus selects one person. | Keep the two directions of travel visible. Omit route arrows, objective lists, population totals and success badges. |
 
 The standard view uses the title serif in sentence case. **Solid** adds opaque backing and plain sans serif speech. **Large** increases type size independently. Stack prompts and captions on narrow screens. Respect reduced motion when revealing cues. Test extended speech, contrast against moving light, prompts on stairs and crowd legibility in engine. In the concept still, the window view, crockery, table spacing and costume are illustrative. The final sea outside must read as unusually calm.

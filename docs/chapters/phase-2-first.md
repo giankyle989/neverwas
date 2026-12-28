@@ -4,6 +4,8 @@
 
 ## 1. Chapter choice
 
+[Decisions D01–D11](../planning/phase-2-decisions.md#story-and-people) select *The Reply* for development with *Alongside* as a fallback. Start with an ordinary multilingual second-class passenger. Verify the class, languages, service boundaries and route at G02.
+
 ### G01 · S01 Scenario ideation
 
 **Can you change what you remember?** One consciousness lives different lives across eras. Here you have someone else’s place at supper and a memory of a ship going down. You can warn someone immediately. The captain has good reason to ask what anyone aboard can verify. Persuade him in time and the whole ship can come through. If the ship strikes, you’re still there with people who need you.
@@ -122,7 +124,9 @@ Someone who knows there’s still a chance to convince the captain might keep th
 **Which night would you keep?** Resolve uncertain fates before the choice. If the passenger you inhabited died, their actions end there. A later account can still tell you who survived and carry Lina’s recollection if she made it. The same choices apply.
 
 - After an unchanged night, the only way forward is another attempt. On the first such night, **Go on** leads back to supper. Saving a dress or catching a sheet alone leaves this outcome unchanged.
-- After a changed rescue or a safe crossing, **Keep this outcome** records that result. **Try again** gives it up and starts the evening over. Explain that cost before commitment. Silence leaves the decision open. You can keep a first success without ever seeing a return. Replaying an accepted chapter preserves the recorded outcome.
+- Compare the final survivors with the unaided night. Saving someone who would have died counts even if another passenger loses a place and the total stays level. Show who was displaced. Reordering the same survivors changes no fate. After a changed rescue or a safe crossing, **Keep this outcome** records that result. **Try again** gives it up and starts the evening over. Explain that cost before commitment. Silence leaves the decision open. You can keep a first success without ever seeing a return. Replaying an accepted chapter preserves the recorded outcome.
+
+**Session recovery.** Continue restores the active attempt from an automatic recovery point. Keep its remaining time, pending actions and agreements. Retry discards that attempt and its recovery point. Protect accepted outcomes throughout.
 
 **The first return in A.** Keep the possibility of return out of the opening. Skip the montage. Let Marta’s “Hello? Are you listening to me?” be the first thing you hear or read. Her paper is folded. The full glass is back in its place. The woman’s dress is white. No one here remembers what you did. Clear the rumour, requests and arrangements. Restore each opportunity to its original conditions. The first countdown starts afresh when the diner turns.
 

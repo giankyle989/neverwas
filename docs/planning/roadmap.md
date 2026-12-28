@@ -1,6 +1,6 @@
 # NEVERWAS project roadmap
 
-**Now · Phase 2, Before Midnight** · Start with [A01, the warning route](./phase-2-tasks.md#a--historical-foundation). Follow the [full chapter task list](./phase-2-tasks.md) using working defaults. Collect alternatives in the debug menu throughout development for [one hands-on test at the end](./phase-2-tasks.md#final-hands-on-test). Benchmarking has ended. The five Titanic deliveries in `nw.py status` describe the earlier candidate. Phase 1 verification remains open.
+**Now · Phase 2, Before Midnight** · Start with [A01, the warning route](./phase-2-tasks.md#a--historical-foundation). Follow the [full chapter task list](./phase-2-tasks.md) using the [approved defaults](./phase-2-decisions.md). Collect alternatives in the debug menu throughout development for [one hands-on test at the end](./phase-2-tasks.md#final-hands-on-test). Benchmarking has ended. The five Titanic deliveries in `nw.py status` describe the earlier candidate. Phase 1 verification remains open.
 
 **Phase 1, M7 · Verify the Windows prototype.** [What we owe](../chapters/first-playable.md#4-build-record--m6m8) is playable. The [technical matrix](../tasks/7.1.md) tracks the remaining release checks. Keep G07 open until the extracted candidate passes. [M8](../playtesting/sessions.md) needs authorized players and delayed returns.
 
@@ -73,7 +73,7 @@ Follow the links to the numbered tasks. Effort is cumulative in focused person-d
 
 Use the [playtest criteria](./prototype-plan.md#decide-what-to-change) and record observations by build. A player who understands the trade-off and keeps an imperfect rescue has made a meaningful choice. Track that separately from voluntary retries.
 
-- **Continue Phase 2 with the current assumptions** when technical checks pass and players independently reason, care about specific people, and use memory to change their approach.
+- **Retain the working assumptions after testing** when technical checks pass and players independently reason, care about specific people, and use memory to change their approach.
 - **Revise and retest** if people care but cannot navigate, act on a reasonable idea, or explain the result. Return to the affected milestone, repeat its checks, then retest with new players.
 - **Gather more evidence** if too few players reached a decision or tried again to assess the behavior.
 - **Reconsider the premise** if players understand their options across both rounds yet consistently feel no reason to intervene or return. Pause expansion and identify the next experiment.

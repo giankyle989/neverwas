@@ -153,7 +153,7 @@ Under the proposed campaign rule, preventing a meaningful loss for even one pers
 
 These comparisons guide authors. A chapter can have many outcomes and a player can reach prevention on a first visit. Keep survivor counts specific to the setting. Show who benefited and who bore the cost, especially when two plans protect different people. Leave grades, rescue totals and perfect-ending labels out of play.
 
-Make the decision explicit. **Try again** starts the day over and gives up the current result. **Continue** records the outcome for the campaign. After acceptance, allow chapter replays without silently replacing the recorded result. The first build needs only to demonstrate the decision and its consequences within one chapter.
+Make the decision explicit. **Try again** starts the day over and gives up the current result. In the Phase 1 prototype, **Continue** opens the outcome confirmation. In Before Midnight, **Keep this outcome** confirms acceptance, **Continue** recovers a saved session from the title and **Resume** leaves pause. After acceptance, allow chapter replays without silently replacing the recorded result. The first build needs only to demonstrate the decision and its consequences within one chapter.
 
 ## 6. Narrative Structure and Future Chapters
 
@@ -240,7 +240,7 @@ Before inviting players, verify that both plans work from a clean save, that ess
 
 ### Phase 2 — Polished vertical slice
 
-Proceed once the playtests in Section 10 show that players can reason independently, care about the outcome, and use memory to change their approach. If players struggle, revise the interactions and retest in the blockout.
+[Decision D81](../planning/phase-2-decisions.md#development-and-handoff) allows internal work on Before Midnight to proceed while Phase 1 evidence is outstanding. Use the playtests in Section 10 to assess whether players reason independently, care about the outcome and use memory to change their approach. If players struggle, revise the interactions and retest in the blockout.
 
 Polish one chapter. Establish the narrative rules, complete historical review, refine character performances and accessible onboarding, and measure the work required to produce and test each intervention. Add characters or locations only when they introduce a meaningful decision.
 

@@ -2,6 +2,8 @@
 
 ## Scenario one · Before Midnight
 
+[Approved decisions D01–D88](./phase-2-decisions.md) · [Comparisons for the final review](./phase-2-decisions.md#final-review)
+
 [Full Phase 2 task list](./phase-2-tasks.md) · [First development build and debug menu](./phase-2-tasks.md#c--first-development-build-and-debug-menu) · [Private Windows checks](./phase-2-tasks.md#h--verification-and-private-windows-candidate)
 
 **Titanic, evening of 14 April 1912 · Design spoilers.** You remember a woman standing up with red wine down her white dress. A moment later you’re sitting beside her. The glass is still standing. Can you change what you remember?
@@ -36,7 +38,9 @@ Aim for **35–45 minutes** on a first visit that prevents the collision. Count 
 
 **Keep the route open.** The acts describe one player’s experience. Conversations can overlap or happen out of order. An informed passenger can leave supper for the steward, make the entire case at once and finish sooner on a fresh profile. Let them advance to the next event on the same clock. Process intervening actions normally and give control back at a reply, refusal, sighting or impact. No required errands, waiting periods or breakfast rounds. After impact follow [the evacuation](#if-the-ship-strikes-ice--the-next-boat) instead of the breakfast route. Its duration is separate.
 
-**Pacing test.** Time an unprompted first success alongside a direct appeal and a late one. Note where players chose to linger, what they learned and what they did differently because of it. Cut repeated walks or answers that change nothing. If the route feels short, check whether the player had a reason to return to someone before budgeting another scene. Keep the clock, act numbers and budgets off the HUD apart from the six local countdowns below.
+**Pacing test.** Time an unprompted first success alongside a direct appeal and a late one. Note where players chose to linger, what they learned and what they did differently because of it. Cut repeated walks or answers that change nothing. If the route feels short, check whether the player had a reason to return to someone before budgeting another scene. Keep act numbers, budgets and a permanent clock off the HUD. Provide an accessible reading of ship time on demand. Keep the deadline hidden.
+
+**Other timing targets.** Try 5–10 minutes for an informed direct appeal through arrival using waiting. Allow faster success. On the impact branch budget an additional 15–25 minutes for evacuation. Measure it separately from the approach to impact. Revisit both targets after walking the routes.
 
 ### Before the warning · From the title to the first choice
 

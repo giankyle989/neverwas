@@ -2,6 +2,10 @@
 
 Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [development plan](./planning/prototype-plan.md#5-build-backlog) remains the task list.
 
+## Before Midnight · Approved development direction
+
+The user approved [D01–D88](./planning/phase-2-decisions.md) for *The Reply*. Start with [A01](./planning/phase-2-tasks.md#a--historical-foundation) and verify the warning route. Phase 1 player evidence remains open. Preserve the [comparison groups](./planning/phase-2-decisions.md#final-review) and six timed starts for one review after H09. The [decision record](./tasks/phase-2-decisions.md) covers the documentation checks. Spending, outside sessions, distribution and release require separate approval.
+
 ## Before Midnight · Phase 2 task list
 
 The [chapter checklist](./planning/phase-2-tasks.md) starts with the warning route. Continue development with reversible defaults and internal checks. Queue open design choices for [one user test of the completed chapter](./planning/phase-2-tasks.md#final-hands-on-test). Keep the separate private player free of debug tools. The [planning record](./tasks/phase-2-task-list.md) tracks this timing change and the earlier scope correction from the [opening study](./tasks/opening-concepts.md). No new build has been verified.
