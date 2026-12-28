@@ -2,6 +2,110 @@
 
 Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [development plan](./planning/prototype-plan.md#5-build-backlog) remains the task list.
 
+## Phase 2 · Evacuation 01 · The last boats
+
+[The last boats](./tasks/evacuation-01.md) runs separately from the chapter and benchmarks. Opening starboard at 10 seconds saved 120 of the 150 fictional passengers. Waiting until 40 seconds saved 102. Opening at 62 seconds or leaving the door closed saved 60. Both native resolutions produced identical passenger records. The player can remember a person in the hall and find them in the manifest. Boarding is simulated beyond the doors. Passage 12 Native is the accepted visual baseline. The user closed the Iris Xe testing request and chose to continue gameplay development with local UHD 630 checks.
+
+## Phase 2 · Passage 12 · Sustained crowd rendering
+
+[Passage 12](./tasks/passage-12.md) keeps the 150 walking routes, meshes and one-launch report. F2 repeats 11 Native. F3 uses the new rendering path. The extracted player on UHD 630 AC averaged 37.72 FPS at Native 1080p and 65.03 at 720p over ten minutes each. Even at 720p, 7,192 of 39,033 frames exceeded 16.67 ms. Iris Xe 11 Auto measured 35.93 and 54.76 FPS respectively. Earlier NoBloom results can include fallback bloom. See the task for evidence and limitations.
+
+## Phase 2 · Automatic Passage tests
+
+[Passage 11 Auto](./tasks/passage-auto.md) starts the full battery test when Passage.exe opens. Future Passage performance builds keep that behavior. Leave the game in front for about 26 minutes and send only the data.csv shown at completion. The 1080p and 720p ten-minute Native runs come first, then the 1080p comparison and diagnostics. On GTX 1060 the extracted build produced one report and all 74 rows matched the log. The unplugged Iris Xe result is still open.
+
+## Phase 2 · Passage 11 · Reception hall rendering
+
+[Passage 11](./tasks/passage-11.md) preserves the 150 walking routes and camera meshes. F2 shows 10 Native and F3 defaults to 11 Native. On UHD 630 with AC, the short comparisons improved 28.11 → 36.15 FPS at 1080p and 48.38 → 60.40 at 720p. The ten-minute 720p run averaged 53.87 with 29,907 of 32,334 frames late. **Unplugged Iris Xe remains unverified for 11.** On battery, press 8 then F3 then T at 1080p. Repeat with 7 then F3 then T at 720p. Compare both stress CSVs with the 10 battery results.
+
+## Phase 2 · Passage 10 · Battery endurance
+
+[Passage 10](./tasks/passage-10.md) added ten-minute trials and power sampling. The [unplugged Iris Xe results](./tasks/passage-11.md) showed 31.66 FPS at Native 1080p and 47.55 at Native 720p. Every interval recorded 150 walkers on battery with saver off. Both missed sustained 60. One impossible GPU counter at 720p left the independent wall timings intact. Even the empty 1080p hall averaged only 48.45 FPS, motivating the 11 lighting work.
+
+## Phase 2 · Passage 09 · All 150 walking
+
+[Passage 09](./tasks/passage-09.md) uses four continuous circuits with queues at two doorway crossings and a central observation aisle. The 08 B mesh tiers remain unchanged. Native 1080p in the extracted build averaged 170.47 FPS with no misses on a GTX 1060 and 20.63 FPS with every frame late on UHD 630. The Iris Xe laptop reached 66.81 FPS Native at 1080p and 101.33 at 720p in short runs. The two-minute Native 1080p trial slowed sharply after 80 seconds, averaging 56.41 FPS overall with 1,129/6,774 late. Power state was unrecorded. This is a controlled crowd study with no changes to the chapter.
+
+## Phase 2 · Passage 08 · Native performance and GPU measurements
+
+[Passage 08](./tasks/passage-08.md) keeps the 150-guest route, precomputes fixed gallery lighting and uses four passenger distances. The less aggressive close and middle meshes in B fixed visible suit and hair defects. In the extracted ZIP, 1080p Native on **Intel UHD 630** averaged 21.23 FPS against 10.36 on F2 (07 Native). The later Iris Xe 20-second runs measured 105.64 FPS Native at 720p with no misses, 70.62 Native at 1080p with 4 of 1,413 late and 78.29 Balanced at 1080p with none late. Only six guests were walking. No chapter settings chosen.
+
+## Phase 2 · Passage 07 · Iris Xe performance study
+
+[Passage 07](./tasks/passage-07.md) keeps 150 active guests, upgrades close faces from Low and reduces distant detail. Extract `Builds/Neverwas-Passage-07.zip` and run Passage.exe. F2–F5 compare 06 Low, optimized native, Balanced and Speed. Balanced is the starting point. Speed softens eyes and clothing. The extracted package passed both benchmark runs on **Intel UHD 630**, reaching 30.33 FPS at 720p and 23.13 at 1080p on Speed with upscaling. All 125 Unity tests passed. The laptop results subsequently showed 65.47 FPS native at 720p with 178 missed frames and 37.74 at 1080p with all 755 missed. Only 720p Speed had no dips in the short test. 1080p Speed averaged 70.35 FPS with 19 misses at 960 × 540 internal.
+
+## Phase 2 · Passage 06 · Character comparison menu
+
+[The playable comparison](./tasks/passage-06.md) adds Compact and Low alongside Original and Light. Extract `Builds/Neverwas-Passage-06.zip`, run Passage.exe and press C to compare a held face or B in the live menu to benchmark all four presets. Compact starts the study at 150 guests and averaged 92.66 FPS on the GTX 1060 at 1080p. Verified both the extracted 720p CSV export and the 1080p route.
+
+The [Intel Iris Xe target](./tasks/iris-xe-target.md) is sustained **60+ FPS** at every resolution. On the user's laptop, Low was fastest with 150 guests at 41.30 FPS at 720p and 24.60 FPS at 1080p. Both fall short. Recheck both resolutions after optimization.
+
+## Phase 2 · Passage 05 · 150 passengers
+
+[The matched crowd comparison](./tasks/passage-05.md) keeps the close head and reduces body detail and the range of expression updates. In two short 1080p GTX 1060 walks per setting at 150 guests, Light averaged 85.08 fps versus 51.57 for Original. Only two Light frames exceeded 16.67 ms. Compare `Builds/Passage-05-comparison.mp4` or switch in place with Q in `Builds/Passage-05/Passage.exe`. Use Light as the starting point for further crowd studies. The shared male rig, six walkers and 144 stationary guests leave moving groups, distinct silhouettes and an evacuation untested. No chapter changes or successor launched.
+
+## Phase 2 · Passage 04 · The reception
+
+[The crowd study](./tasks/passage-04.md) keeps 36 active guests as the default. The standalone GTX 1060 test averaged 83.42 fps at 1080p. At 72 it averaged 61.78 fps and 36.2% of frames missed the 60 fps budget. Compare `Builds/Passage-04-comparison.jpg` and watch `Builds/Passage-04.mp4`. All 115 tests and the extracted player’s checks passed. One shared male rig and six walking paths at maximum density limit what this proves. Next test distinct people and groups merging at a doorway before budgeting an evacuation. No chapter changes or successor launched.
+
+## Phase 2 · Passage 03 · Corridor mix
+
+[The sound revision](./tasks/passage-03-sound.md) replaces the engine buzz with water moving along the hull, softens the shoes and gives the knocks the same corridor reflections. Watch Builds/Passage-03-Corridor.mp4 for the final fittings and sound, or Passage-03-Sound-comparison.mp4 for the same shots with both mixes. All 111 tests and the extracted player’s seven skips passed. Check speaker translation and physical focus loss before using the mix as a template.
+
+## Phase 2 · Passage 03 · Recognising the knock
+
+[Passage 03 C](./tasks/passage-03.md) improves the passenger’s eyes, listening posture and suit, with distinct wood knocks from C 32. Compare Builds/Passage-03-comparison.mp4. All 111 Unity tests passed and the extracted Windows build matched the watched return at seven skips. The [fresh session rule](../AGENTS.md#start-each-milestone-with-fresh-context) now covers milestones and specialists. A clean child session owned implementation when the remote project could not be targeted. Next check the quiet knock and held skip after a physical focus change. No successor started.
+
+## Phase 2 · Passage 02 · Passenger performance
+
+[Passage 02 B](./tasks/passage-02.md) revises the civilian passenger in the Unity URP study. Watch `Builds/Passage-02.mp4` and compare `Builds/Passage-02-comparison.jpg`. The player passed six skips and the suite passed 85 Edit Mode and 25 Play Mode tests. Review the collar, blink and expression before further art production. The separate projectless chat is superseded. Leave its pending approval untouched. Passage 01 and Titanic M5 archives remain intact.
+
+## Phase 2 · Passage 01 · URP visual study
+
+Keep Unity URP for the [standalone corridor demonstration](./tasks/titanic-urp.md). The 30-second cut leads into first-person exploration and an optional reply at C 32. Review `Builds/Passage-01.mp4` and `Builds/Passage/Passage.exe` before scaling the art direction. This fictional staging uses a stylized costume stand-in. M5, its outcomes and its open player review remain unchanged. Crowd costs and a larger rescue simulation remain open design work.
+
+## Phase 2 · Titanic M5 · Private Windows candidate
+
+The [verification record](./tasks/titanic-m5.md) identifies the frozen `Builds/Neverwas-Titanic-M5.zip` and its extraction. G07 passed automated technical review. The normal player reached eight adult outcomes, seven letter openings, ten alternating retries and the original letter after a failed write, recovery and opposite replay. Development m4c separately repeated 64 controlled comparisons. The saved title wraps Q and Quit separately at 1280 × 720. Hands-on controls, listening and sustained 1080p performance remain unmeasured.
+
+**Decision** · G08 unverified. Gather evidence only after separate authorization using the [private protocol](./playtesting/titanic.md). No conclusions about unaided understanding or motivation. Stop at M5. No outreach or successor.
+
+## Phase 2 · Titanic M4 · Finished chapter
+
+Play `Builds/Titanic-M4/Neverwas.exe`. The [performance record](./tasks/titanic-m4.md) covers five sequences, the two optional exchanges, cast and space changes, voiced calls, captions and fixed crossing views. m4c passed 85 Edit Mode and 22 Play Mode tests, both paths through all 32 outcomes and six isolated launches. The full frame shows Ivy’s grip at +210 and separation at +211. Ada’s two +110 arrivals still succeed. Repeat images have small pixel differences. Controlled comparisons cannot establish what a player understands.
+
+**Next** · [Delivery 5](./planning/phase-2.md#production-order) freezes the private Windows candidate. Check the extracted build on a fresh visit, including first movement after skip and the saved letter after an opposite replay. Keep G07 and G08 separate and use the [session handoff](./tasks/titanic-sessions.md). No outreach or publishing. Stop after M5.
+
+## Phase 2 · Titanic M3 · Everyone accounted for
+
+Play `Builds/Titanic-M3/Neverwas.exe`. The [rescue record](./tasks/titanic-m3.md) covers both doors, the two escorts, all three independent boardings, both relief paths, eight rooms and seven saved letters. m3d passed 85 Edit Mode and 18 Play Mode tests. In the Windows comparison 28 of 32 nights were eligible and four required retry. Six launches checked failed write recovery, an opposite replay and London isolation. The combined signal and personal escort took 40 seconds against 70 predicted. Check whether players still choose George’s calls before retuning.
+
+**Next** · [Delivery 4](./planning/phase-2.md#production-order) starts with the visible grip at +210 against Ivy’s miss at +211. Keep Ada’s two +110 controls and check the full frame including UI. These are silent blockouts. Physical controls, accessibility, unaided understanding and the extracted candidate remain open. Use the [fresh session handoff](./tasks/titanic-sessions.md).
+
+## Phase 2 · Titanic M2 · From stair to boat
+
+Play `Builds/Titanic-M2/Neverwas.exe`. The [route record](./tasks/titanic-m2.md) covers the three stair solutions, full deck time, witness recovery, interruption and retry at the foot. The corrected m2b passed 43 Edit Mode, 13 Play Mode and 16 Windows comparisons. Witness +50 and direct +80 both landed at +110. A second later missed. Controlled stair walks took 4.40 s each way. Check physical input, UI and unaided timing later. Camera stills varied between identical runs.
+
+**Next** · [Delivery 3](./planning/phase-2.md#rescue-checks) begins with Ivy at +150 versus +151. Preserve Ada’s controls, test all 32 combinations and isolate saves. Follow the [fresh session handoff](./tasks/titanic-sessions.md).
+
+## Phase 2 · Titanic M1 · Ada at the lamp
+
+Play `Builds/Titanic-M1/Neverwas.exe`. The [experiment record](./tasks/titanic-m1.md) covers 21 Edit Mode and 11 Play Mode passes, six controlled Windows comparisons and the corrected missed handover. This is a silent deck start with temporary figures. Camera captures exclude the interface. Check text, physical controls and pacing on desktop. London verification remains open.
+
+**Next** · [Delivery 2](./planning/phase-2.md#production-order) begins with a missed reunion. Test bringing the witness at +50 versus +51, then join the stair to the deck and restore the whole night on retry. Follow the [fresh session handoff](./tasks/titanic-sessions.md).
+
+## Phase 2 · Local production authorized
+
+The user requested continued development in [one session per milestone](./tasks/titanic-sessions.md). Start with [Ada at the lamp](./planning/phase-2.md#first-experiment) in the current checkout. This supersedes the earlier sequencing decision. Phase 1 release checks, recruitment authorization and player evidence remain open. Keep the London build and profiles separate.
+
+## Phase 2 development plan · Titanic
+
+The [development plan](./planning/phase-2.md#production-order) divides the proposed chapter into five playable deliveries. Start with [Ada’s crossing](./planning/phase-2.md#first-experiment). Compare arrival at +110 and +111 with Ivy and George’s fates held fixed. The [planning record](./tasks/titanic-development.md) covers reuse risks and the unmeasured estimate. Phase 1 verification and player evidence remain open.
+
+## Phase 2 chapter · Titanic
+
+The user chose Titanic for the first finished chapter. [Where You Left Me](./chapters/titanic.md) follows a second-class steward up the stair, through a playable evacuation and onto Carpathia. The player can change whether Ada, Ivy and George survive. The chapter names all five fates before acceptance. The [design record](./tasks/phase-2-titanic.md) separates the documented route from fictional timings and consequences. Verify the landing geometry, boarding calls, sightlines and three independent rescues, then revisit the design when Phase 1 evidence arrives. The [slice plan](./planning/phase-2.md) starts its performance test with Ada and Alf.
+
 ## Phase 2 planning · In-engine cutscenes
 
 The [vertical slice plan](./planning/phase-2.md) includes an opening, personal moments, disaster, branching aftermath and epilogue. Reserve cutscene production for the selected Phase 2 chapter. *What we owe* serves only as a paper example in the [workflow](./engineering/cutscenes.md). The [task record](./tasks/phase-2-cutscenes.md) tracks tooling and review. Phase 1 verification and the playtest decision remain open.

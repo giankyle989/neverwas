@@ -1,0 +1,17 @@
+WHERE YOU LEFT ME    /    PRIVATE WINDOWS PLAYTEST
+
+Enter begins. Q quits from the title, pause screen or end.
+P pauses or resumes. Esc backs out of a conversation or pauses in play.
+
+Walk with W A S D. Hold Shift to move faster.
+Look with the mouse or arrow keys. Press E to interact.
+Use W and S or the up and down arrows to choose. Enter confirms.
+T waits 10 seconds. Y waits 30 seconds.
+Space skips a scene or finishes an action in progress.
+Press E during a crossing or call to break off.
+
+F2 changes text size. F3 switches between moving and fixed crossing views.
+M toggles sound. Captions stay on.
+
+Follow the prompts for reading, retrying and replaying.
+You can stop at any time. Please keep this build private.

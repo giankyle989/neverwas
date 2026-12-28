@@ -15,6 +15,16 @@ The lead owns the record. Write testable behavior and constraints in **Specifica
 - **Skills and tools.** List the distinct skills and tools by name, give a count for each category, and explain who needs each and why. Use zero when none apply.
 - **Order and handoff.** Identify work that starts together, dependent steps, checks, and the owner of the integrated result.
 
+## Start each milestone with fresh context
+
+Use one fresh session per authorized milestone. Start a new thread in the correct NEVERWAS checkout. Never fork or resume the parent, attach its transcript or summary, or ask a child to read earlier chats. Always set `fork_turns="none"` for child agents, including reviewers. Give each session just its goal, checkout, task record and relevant paths, ownership, verified starting point, immediate risk, first check, acceptance criteria and stop condition.
+
+Before handing off, save evidence on disk, release writers and editors, and check for an existing owner in the task record and session list. Recheck after a timeout. Verify the new session's Git root and ownership before edits. If the app cannot start a thread in this checkout, use a fresh child session here with `fork_turns="none"` for the milestone implementation. Keep the parent to coordination and verification. Record the fallback and leave any superseded approval pending. Never change permissions, use a different checkout or launch a duplicate. If neither route works, record the blocker and recovery step.
+
+An active or uncertain successor blocks a second launch. Only supersede a blocked request after verifying it has done no work and recording that it has no write assignment. A delayed session must recheck ownership on startup and stop if superseded.
+
+Run milestones sequentially. Start only a successor the user has authorized. Within a milestone, dispatch the specialist waves below with separate briefs.
+
 ## Work in parallel, even on small tasks
 
 The lead launches independent [specialists](./docs/engineering/development-guide.md#specialists) concurrently for every project task. Use two subagents for a small change and three for broader work. For a single-file fix, one specialist owns the edit while another independently checks affected references, failure cases, or acceptance criteria. Review the actual edit after it lands. Use further waves for additional fields or dependencies.
@@ -24,6 +34,8 @@ Each subagent focuses on one field, stays within its assignment, and returns fin
 For [scenario and modeling work](./docs/engineering/development-guide.md#parallel-pipeline-work), dispatch each planned wave together. Give specialists their assigned skill, revision, input and expected result. Integrate and verify the shared revision at each handoff before downstream work. If inputs change, reopen affected checks and preserve a comparison that should stay unchanged.
 
 ## Build, verify, and hand off
+
+For every Passage performance build, opening `Passage.exe` must run the [automatic test](./docs/tasks/passage-auto.md) without key presses and produce one `data.csv` for the user to send. Keep manual controls available. Update the build identifier and stage descriptions with each release. Verify the extracted package and check that an interrupted run cannot publish partial results.
 
 1. **Build.** Reproduce a defect before fixing it where feasible. For simulation changes add a failing test, make it pass, then improve structure. For content rehearse the player’s decision and its consequences. Carry the change through its callers, assets, and tests.
 2. **Integrate and verify.** The lead reconciles specialist results, inspects the combined diff and new files, and runs `python tools/nw.py check` plus the relevant [checks](./docs/engineering/development-guide.md). A static check alone cannot establish playable behavior. Report what ran, failed, was skipped, or was blocked.

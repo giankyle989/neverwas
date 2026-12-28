@@ -1,0 +1,24 @@
+Passage 03 and 04 | Sources
+
+OpenAI Sound generated the background murmur of the reception for
+Passage 04. ReceptionRoom layers the filtered stereo recording with
+more distant voices from the same take and the earlier C32Hull loop.
+
+OpenAI Sound generated the wood knocks, soft shoe contacts and water
+along the hull for Passage 03. C32Hull is a filtered stereo loop with
+a four-second crossfade. C32Shoes holds three steps and two brushes.
+
+Grab3D Businessman, rigged FBX with embedded maps and walk
+https://grab3d.com/models/characters/businessman/
+https://grab3d.com/dl/businessman-rigged/businessman-rigged.fbx
+CC0. Walker.fbx is the original download. Face and FaceNormal are the embedded
+base colour and normal JPEGs extracted unchanged. The original rig remains unchanged on disk.
+The study adds in-engine performance shapes and a new costume shader.
+
+Poly Haven, CC0. 1K JPG, diffuse and OpenGL normal.
+https://polyhaven.com/a/wood_table_001
+https://polyhaven.com/a/rosewood_veneer_02
+https://polyhaven.com/a/white_plaster_02
+https://polyhaven.com/a/quatrefoil_jacquard_fabric
+https://polyhaven.com/license
+

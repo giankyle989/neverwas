@@ -1,6 +1,8 @@
 # NEVERWAS project roadmap
 
-**Now · Phase 1, M7 · Verify the Windows prototype.** [What we owe](../chapters/first-playable.md#4-build-record--m6m8) is playable. The [technical matrix](../tasks/7.1.md) tracks the remaining release checks. Keep G07 open until the extracted candidate passes. [M8](../playtesting/sessions.md) needs authorized players and delayed returns.
+**Now · Phase 2 local development** · Follow the [Titanic deliveries](./phase-2.md#production-order) and [session handoffs](../tasks/titanic-sessions.md). The user authorized this work while Phase 1 verification remains open.
+
+**Phase 1, M7 · Verify the Windows prototype.** [What we owe](../chapters/first-playable.md#4-build-record--m6m8) is playable. The [technical matrix](../tasks/7.1.md) tracks the remaining release checks. Keep G07 open until the extracted candidate passes. [M8](../playtesting/sessions.md) needs authorized players and delayed returns.
 
 [Pick up work](#pick-up-work) · [Project timeline](#project-timeline) · [Prototype milestones](#phase-1--first-playable-unity-prototype) · [After playtesting](#decide-after-playtesting) · [Production through support](#from-one-chapter-to-release-and-support)
 
@@ -22,12 +24,12 @@ Run the Windows player with the [controls](../playtesting/controls.txt). Finish 
 
 ## Project timeline
 
-Only the first playable has an [effort estimate](./prototype-plan.md#2-schedule). Later phases describe a proposed path. Chapter count, distribution platform, price, and launch date remain open.
+The [first playable schedule](./prototype-plan.md#2-schedule) and [Titanic effort estimate](./phase-2.md#effort-and-scope) cover different phases. Titanic’s estimate is provisional and depends on reuse. Later phases describe a proposed path. Chapter count, distribution platform, price, and launch date remain open.
 
 | Phase | Deliverable | Evidence needed to move on |
 | --- | --- | --- |
 | [0 · Earlier prototype and setup](#phase-0--review-the-browser-prototype-and-setup) | Browser experiment and project harness | Verify setup and assign each unanswered gameplay question to a first playable check. |
-| **1 · First playable** | A private Windows build of one historical day | Blind playtests show whether knowing someone changes what the player chooses to do. Use the [M8 decision](#decide-after-playtesting) before expanding scope. |
+| **1 · First playable** | A private Windows build of one historical day | Blind playtests show whether knowing someone changes what the player chooses to do. Use the [M8 decision](#decide-after-playtesting) to revisit the assumptions carried into Titanic. |
 | [2 · Vertical slice](#phase-2--finish-one-chapter) | One finished chapter with in-engine cutscenes | New players can finish unaided, including when skipping scenes. The team can cost another chapter and its variants. |
 | 3 · Production foundation | Reusable chapter systems and a scoped campaign | A second scenario can use those systems. The team has a costed chapter list and a tested way to carry outcomes forward. |
 | 4 · Campaign production | A complete playable campaign | A fresh profile can reach the ending. Earlier choices have the intended consequences across chapters. |
@@ -66,7 +68,7 @@ Follow the links to the numbered tasks. Effort is cumulative in focused person-d
 
 Use the [playtest criteria](./prototype-plan.md#decide-what-to-change) and record observations by build. A player who understands the trade-off and keeps an imperfect rescue has made a meaningful choice. Track that separately from voluntary retries.
 
-- **Proceed to Phase 2** when technical checks pass and players independently reason, care about specific people, and use memory to change their approach.
+- **Continue Phase 2 with the current assumptions** when technical checks pass and players independently reason, care about specific people, and use memory to change their approach.
 - **Revise and retest** if people care but cannot navigate, act on a reasonable idea, or explain the result. Return to the affected milestone, repeat its checks, then retest with new players.
 - **Gather more evidence** if too few players reached a decision or tried again to assess the behavior.
 - **Reconsider the premise** if players understand their options across both rounds yet consistently feel no reason to intervene or return. Pause expansion and identify the next experiment.
@@ -75,7 +77,7 @@ Use the [playtest criteria](./prototype-plan.md#decide-what-to-change) and recor
 
 ### Phase 2 · Finish one chapter
 
-Use the [Phase 2 plan](./phase-2.md) after the [playtest decision](#decide-after-playtesting). Settle the narrative rules and historical review. Test a familiar gesture across two outcomes before finishing performances. Build the opening, personal moments, disaster, branching aftermath and epilogue alongside the playable chapter. Compare watching and skipping each sequence, then measure the cost of the chapter and its variants before scoping Phase 3.
+Use the [Phase 2 plan](./phase-2.md). Settle the narrative rules and historical review. Test a familiar gesture across two outcomes before finishing performances. Build the opening, personal moments, disaster, branching aftermath and epilogue alongside the playable chapter. Compare watching and skipping each sequence, then measure the cost of the chapter and its variants before scoping Phase 3.
 
 ### Phase 3 · Establish production costs and tools
 

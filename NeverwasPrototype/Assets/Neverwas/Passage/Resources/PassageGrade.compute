@@ -1,0 +1,21 @@
+#pragma kernel Bake
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
+
+Texture2D<float4> _Original;
+SamplerState sampler_LinearClamp;
+RWTexture3D<float4> _Grade;
+float _Size, _SourceSizeLut;
+
+[numthreads(4,4,4)]
+void Bake(uint3 index : SV_DispatchThreadID)
+{
+    // Logarithmic spacing retains detail in the dark suits and carpet.
+    float3 code=index/(_Size-1);
+    float3 hdrColor=(exp2(code*8)-1)/16;
+    float3 mapped=saturate(AcesTonemap(unity_to_ACES(hdrColor)));
+    float n=_SourceSizeLut;
+    float3 grade=ApplyLut2D(TEXTURE2D_ARGS(_Original,sampler_LinearClamp),mapped,
+        float3(rcp(n*n),rcp(n),n-1));
+    _Grade[index]=float4(grade,1);
+}
