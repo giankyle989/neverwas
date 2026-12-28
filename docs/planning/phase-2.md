@@ -1,6 +1,155 @@
 # Phase 2 · One finished chapter
 
-**Selected chapter · RMS Titanic, 14–15 April 1912.** [Where You Left Me](../chapters/titanic.md) is the working design. Local development is authorized in [separate milestone sessions](../tasks/titanic-sessions.md). Treat the [paper predictions](../tasks/phase-2-titanic.md) as hypotheses until tested. *What we owe* remains a gameplay prototype, with no cutscenes planned for it.
+## Scenario one · Before Midnight
+
+**Titanic, evening of 14 April 1912 · Design spoilers.** You remember a woman standing up with red wine down her white dress. A moment later you’re sitting beside her. The glass is still standing. Can you change what you remember?
+
+[Follow the player flow](../chapters/before-midnight-flow.md) or review the main menu and HUD. One consciousness moves between lives across history. The player discovers what that means through ordinary encounters.
+
+The [working chapter](../chapters/phase-2-first.md) follows an ordinary passenger who can ask for a check, put a case to the captain through an officer, and still bring dozens more people to safety if the warning comes too late. The same people you might have watched go down with the ship could be complaining about a late breakfast tomorrow.
+
+| What the player changes | What happens | What the player can keep |
+| --- | --- | --- |
+| No effective intervention | Titanic strikes the iceberg and sinks. A minority survive across the ship. In the proposed fiction nobody in Lina and Tomas's small travelling party survives. | See how the night unfolded and try again. |
+| Partial intervention | Impact still happens. An early arrangement, a messenger who stays at the turn or help at the rail lets dozens more reach the boats. Outcomes vary by person. | Keep a changed rescue or give it up for another attempt at prevention. |
+| Complete intervention | The captain acts in time. The ship avoids the iceberg and completes the crossing. Everyone aboard survives this danger. | Walk the ship the next morning and explicitly accept the changed voyage or retry. |
+
+These are consequences of events. No rescue total unlocks prevention. A player can avert the collision on a first visit and never play an evacuation.
+
+### Six acts to a safe crossing
+
+Aim for **35–45 minutes** on a first visit that prevents the collision. Count real play from **New Game** until safe arrival is confirmed and the player can choose what to keep. Include the memory, reading and conversation. Exclude pauses away from play and time spent deciding whether to retry. These two example runs budget the same [six acts](../chapters/before-midnight-flow.md) at different paces. The ship’s clock never waits for an act to finish.
+
+| Act | Focused visit | Longer visit | What earns the time |
+| --- | ---: | ---: | --- |
+| 1 · Something Is Wrong | 3 min | 5 min | Test a memory at the table or the desk. Place yourself aboard Titanic on 14 April. |
+| 2 · A Ship Full of Lives | 7 min | 8 min | Help Marta answer her family. See why Lina expects a wave tomorrow and meet someone who might sit with her. |
+| 3 · How Does It Happen? | 7 min | 9 min | Compare the ice news with tonight’s run. On deck, ask what a lookout could see on a sea this still. |
+| 4 · Nobody Is Panicking | 7 min | 9 min | Find out why the watch expects to see ice in time. Decide what to share, what the officer should check and what to ask of the captain. |
+| 5 · The Longest Night | 6 min | 8 min | Decide what to tell Marta, arrange company for Lina or watch the wake for a change. See the berg pass. |
+| 6 · An Ordinary Morning | 5 min | 6 min | Return to familiar people at breakfast. See who answers the wave, then learn that the ship arrived safely. |
+| **Total** | **35 min** | **45 min** | **First successful exploration, subject to playtesting.** |
+
+**Keep the route open.** The acts describe one player’s experience. Conversations can overlap or happen out of order. An informed passenger can leave supper for the steward, make the entire case at once and finish sooner on a fresh profile. Let them advance to the next event on the same clock. Process intervening actions normally and give control back at a reply, refusal, sighting or impact. No required errands, waiting periods or breakfast rounds. After impact follow [the evacuation](#if-the-ship-strikes-ice--the-next-boat) instead of the breakfast route. Its duration is separate.
+
+**Pacing test.** Time an unprompted first success alongside a direct appeal and a late one. Note where players chose to linger, what they learned and what they did differently because of it. Cut repeated walks or answers that change nothing. If the route feels short, check whether the player had a reason to return to someone before budgeting another scene. Keep the clock, act numbers and budgets off the HUD apart from the three local countdowns below.
+
+### Before the warning · From the title to the first choice
+
+1. **New Game.** In *The Vanishing Record*, blank sheets lift, dissolve into dust and form again. With no save, **Continue** is disabled and a gold line marks **New Game**. Offer **Settings** before the first sound, including the option to turn off menu motion. Keep faces and figures off the title. Leave the chapter name, outcome and possibility of a return secret. The wine glass first appears in the memory.
+2. **Remember.** A waiter approaches. A diner turns to make room. His elbow knocks the glass. Wine spreads across a white dress and the woman stands. A ship goes down. A fictional headline reads *TITANIC SINKS*. No iceberg, exact time or explanation. Pause and skip work immediately. The evening clock starts at the same handoff either way.
+3. **Wake up.** “Hello? Are you listening to me?” Marta wants your help translating a message. The waiter is approaching. Watch and the incident repeats. Move the glass or stop the waiter and the spill never happens. Warn the woman and wine stains the cloth while her dress stays white. Let the changed detail land before the thought “I remember it happening differently.” Then “What else can I change?”
+4. **Place yourself.** The dinner menu identifies Titanic and the date. The headline comes back. Is the sinking close? Marta wants to know when her relative will arrive. You want to know where ice delayed him. Ask the crew what they expect tonight. Anyone can leave for the steward immediately.
+5. **Recover a missed discovery.** The steward has spare menus. Near his station, a brief memory shows a loose seating list blowing away. The door is about to open. Hold the paper, warn him or walk past. Keep the desk available in every case. A dry dress or a saved sheet changes no officer’s trust and earns no chapter outcome.
+
+**First return.** Resolve fates even if the player dies. After an unchanged first night, **Go on** leads into darkness. Marta’s question returns in sound and captions. Her note is folded again, the glass stands and the woman’s dress is clean. Restore the evening, including trust and unused opportunities. Skip the original montage. On a changed night make the cost of **Try again** explicit before giving up a rescue. **Keep this outcome** confirms the result instead. A player can finish on the first attempt without discovering a return. Replay cannot overwrite an accepted outcome.
+
+**Opening test.** Budget three to five minutes for an exploratory first visit. Someone in a hurry can leave at once. Compare watched and skipped openings with sound off and large type. Hold skip across handoff. No action should fire until a fresh input. Ask a newcomer what they expect to happen and what they would try next. Test the desk after a missed spill. Then bypass both incidents, reach the steward and make the full case on a fresh profile.
+
+### Decisions and countdowns
+
+**Three moments in The Reply.** A fine gold line and seconds show how long you can still interrupt a visible action. The supper preview demonstrates the first one. The other two are proposals for the [chapter flow](../chapters/before-midnight-flow.md). The player sees actions, never a forecast of who survives.
+
+| Countdown begins | What you can do before it ends | If you choose nothing | What remains possible |
+| --- | --- | --- | --- |
+| **Glass** · Control has returned, the waiter approaches and the diner starts to shift. | **1** Move the glass · **2** Warn the woman · **3** Stop the waiter. | His elbow hits the glass. Wine runs down the white dress. This is the same result as watching. | Leave at once or stay with Marta. The steward can hear the full warning either way. |
+| **List** · After the brief memory at the desk, a hand reaches for the door. | **1** Hold the list · **2** Warn the steward. | The door opens. The draught carries the sheet across the floor. | A spare dinner menu still identifies the ship. You can speak to the steward even before the sheet lands. |
+| **Marta at the bend** · After impact, Marta turns back while the crewman is still inviting passengers forward. | Beside the crewman, **E** Ask him to call again. He controls the invitation. | She rounds the bend and the people following her head downstairs. The direct call disappears when she passes out of reach or the invitation closes, whichever comes first. | Follow her, find a neighbour to relay a current call, or help the waiting households. If the boat has gone, look for the next invitation. |
+
+**Pace to test.** Try **8 seconds** for a full opportunity. Stage the movement to fit. A late arrival sees only what remains. At zero the world takes the next step, even with a choice highlighted. Accept a fresh input strictly before zero. A request can still fail if the crew cannot reach the party in time. Show one local countdown at most, retire unavailable actions and keep the others on their original keys. Walking past, looking away and coming back never restart an event. Outside the scene, let it unfold without a remote alert.
+
+With **16 seconds**, slow the same world clock while deciding. With **Unlimited**, hold it for the visible choice until the player acts, deliberately watches or moves on. Resume from the same instant and let an ignored event play out. Preserve the fraction left on a setting change. Pause, reading a document and considering a reply hold the clock. Charge normal exchange time on commitment. Keep the seconds legible with motion reduced. Rehearse these settings with the HUD rules before fixing durations.
+
+#### Decisions without a countdown
+
+| Moment | What waiting or walking away means |
+| --- | --- |
+| Memory, menu and dialogue | Watching and skipping reach the same start. An open reading or reply choice waits for input. Leave without translating and Marta keeps her wire. She can ask the steward herself. The ice check remains available. |
+| Warning and follow-up | Time passes as you explore. Without effective action by the captain, impact comes at 23:40. A bare prediction can be revised while there is time. Missing the steward’s reply never cancels a timely order. Keep the last safe moment unknown. |
+| Companions and the goodbye | Walking away before agreement leaves Lina without new company. An earlier agreement still stands. Silence makes no promise on Tomas’s behalf. No reply is chosen for the player. |
+| Relay and loading | Without a messenger the call may never reach the stairs. Crew continue loading and lowering boats. A place missed on one departure may be found on another. Check actual boarding before assigning any rescue. No separate clock for each boat. |
+| Aftermath | Learn what happened even after death. Waiting here leaves the decision open. Only explicit input advances **Go on**, confirms **Keep this outcome** or gives up a changed night with **Try again**. |
+
+**Comparison to rehearse.** Let all three opportunities pass with no other help. Then miss both opening prompts and secure a timely order. Remove the entire evacuation, including its countdown. Finally, delay the order, miss Marta at the bend and keep a companion arranged before impact. Compare an empty rail with an actual boarding on a later boat. Check for the same goodbye opportunity at each reading speed.
+
+Test the boundary twice. A new keypress at zero misses. Separately, test an action already underway that finishes exactly at its cutoff. Count that completion as on time, then check what the crew and passengers actually do.
+
+### What the captain knows
+
+The [British inquiry's account of the messages](https://titanicinquiry.org/BOTInq/BOTReport/botRepMessages.php) puts the *Mesaba* ice report at **21:40**, the collision at **23:40** and the sinking at **02:20** on 15 April. The officers already expected ice. The inquiry judged that this more specific report probably never reached the bridge. It also records discussion of the flat sea and the difficulty of spotting breaking water at the base of ice.
+
+The [inquiry's assessment of possible action](https://titanicinquiry.org/BOTInq/BOTReport/botRepAction.php) considered a much earlier change of course or a significant reduction in speed as night approached. It also describes the contemporary practice of relying on lookouts in clear weather. Give the captain a reason to question the player. The two hours between message and impact are a historical interval. They cannot establish a safe deadline for a different decision.
+
+Marta's private wire, the crew relay, the appeal and the successful avoidance are fiction. The report describes a region of ice. It gives nobody the coordinates of the particular iceberg. Research must test access, report handling and the time needed for a plausible change of voyage. Keep the precise last chance provisional.
+
+### First experiment · Can you change the captain's mind?
+
+Use the supper table, a stretch of open deck and a steward's station. Keep the same opportunity to act whether the wine spilled or stayed in the glass.
+
+1. **Find the danger.** Compare the time and place in Marta's private wire with what a crew member can say about the night's run. Ask permission to share the warning while keeping her family news private. Outside, a sailor points out the flat sea and explains what he'd usually look for around ice. A player who misses supper can still ask about the sea and request a check of incoming reports.
+2. **Test a prediction.** Tell the steward the ship will sink. He can take the concern seriously and still ask what the watch should check. Ask him to have the watch compare the latest ice traffic with the route. Ask early and an officer can arrange to receive the next report. Ask later and the officer can inquire about traffic already received. An informed player can do either immediately, even on a blank profile.
+3. **Make the case.** Through the officer, ask the captain to reconsider running at speed through the reported area on such a flat night. The player chooses what to report, what to check and what precaution to request. They can make the whole case in advance. If they only repeat a prediction, a reply explains what the watch already knows. No access to the bridge, secret phrase, persuasion meter or collected clue count is required. The crew can act independently on a serious report.
+4. **See the decision.** In the prevention branch the steward relays the captain's order to slow down and post an extra watch. The engine beat changes, the wake shortens and captions identify the new orders. A lookout later spots ice in time for the ship to clear it. Let the player stay awake until the familiar hour passes. At breakfast, Tomas makes Lina wait for his answering wave. Confirm safe arrival before acceptance.
+5. **Miss the chance.** If the warning reaches the captain too late to take effective action, the ship strikes the iceberg. Keep playing from the current position. Someone you asked to stay with Lina is still there. The steward who carried the warning now needs help getting people upstairs. A shaken passenger asks if there will be another boat.
+
+Make the sequence learnable. A public clock and the crew's returned answer establish when the message came in. After a loss, a witness places the scrape at 23:40 and a later account identifies what struck the ship. On another attempt a player can anticipate a report or arrange help before anyone asks. Memory changes the approach. Only this attempt's evidence can change the captain's assessment.
+
+**Paper comparison before building.** Run the same warning unsupported, corroborated early, and corroborated just too late. Keep the captain's timely order fixed and delay only the steward's return. Both voyages must clear the ice. Then delay the order itself beyond the last effective moment. Give the late run a genuine second chance at the boats. Compare it with the same delay and no rescue. On the early run, check that no impact, alarm, casualty record or launch survives from the original schedule. Retry from either ending restores the original voyage.
+
+### If the ship strikes ice · The Next Boat
+
+A man is turned away from a lifeboat. The crowd sees his face but misses the invitation that follows. Halfway down the stairs people are turning back. At the rail, several families understand the invitation perfectly and still refuse to go.
+
+1. **Find the crowd.** Follow people in lifebelts from the stair to the deck entrance. A departing boat, visible gestures, conflicting directions and attributed captions keep the problem readable with sound off.
+2. **Catch the retreat.** Follow Marta back to the bend. Bring her within sight of the invitation or get it repeated where she is. She can bring back people who see her turn. To reach the tail, find someone going that way who can repeat the call. A shout from the rail dies at the corner. If you arrive late you can still reach the next party.
+3. **Make it possible to leave someone behind.** At the rail, ask Tomas who could go with Lina. Introduce willing companions, then leave them to organize themselves or stay through the goodbye. Other households watch and make their own arrangements. A clear instruction alone leaves this group waiting. Time here gives the retreat on the stairs a head start.
+4. **Watch your plan collide with another.** Both streams compete for the next loading opportunity. See a party arrive as a boat lowers. Follow them to the next call or return to someone still waiting. A willing intermediary can keep working when you leave. Walking away before anyone agrees leaves the job undone. Crew control boarding throughout.
+5. **Recognize the survivors.** If you get away, walk among people you met. Find out who came on a later boat, who was separated and who is still looking. A later account resolves uncertain fates before the choice, including on a run where you died. An absence at pickup proves little. Keep a changed night explicitly or give it up to try again. An unchanged night offers retry. Replay preserves the accepted result.
+
+On a return, make the appeal early, bring potential companions together at supper or head for the bend before the retreat reaches it. A passenger who agrees to look out for Lina can find her after the jolt while you follow Marta. People need a current invitation or a willing companion. The player never needs a previous conversation on file. One clock owns walking, exchanges, the captain's order and departures. Reading pauses it. Let players wait until the next event while the world advances. Retry restores the evening, its relationships and every unused opportunity.
+
+### What the crowd needs to do
+
+Start with **150 fictional evacuees** as a design target. Keep each person's identity through the passage, landing, deck entrance, loading and recovery. Give several travelling parties faces, voices and routines the player can recognize from either direction. Some passengers follow the crew directly, some wait for someone they trust and others continue even when their neighbours turn. An invitation reaches only people who perceive it or receive it from someone else. Show the effect in successive turns, calls and gaps in the line. No overhead commands, progress meter, route markers or rescue score.
+
+[Passage 12](../tasks/passage-12.md) supplies the visual reference. [Evacuation 01](../tasks/evacuation-01.md) showed that acting earlier at one door could change the manifest. Keep the ability to follow anyone. Replace the single lever with decisions about who can help, what they know, where they can be heard and how long they stay. Benchmarking is closed. Neither study establishes that a crowd can make these decisions or that a player can read them.
+
+### Evacuation experiment · Who actually gets away?
+
+Use one bend, a short stair, a waiting area and a visible loading edge. Keep every passenger in the simulation even when out of sight. Show one boat leaving and the next call beginning while the player can still act. End with a walk among survivors and an account of the people the player came to know.
+
+**Paper example for designers only.** Test whether the idea can change survival at scale. Imagine 54 people who board unaided, 48 caught in the retreat and 48 waiting with companions. Give the exercise three departures with room for 36 from this population each. These round numbers are invented to expose competition. They predict neither historical loads nor game results.
+
+| Intervention | First | Second | Third | Total aboard | Net gain over unaided |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| None | 18 | 18 | 18 | 54 | 0 |
+| Reach Marta's stream | 36 | 30 | 18 | 84 | 30 |
+| Arrange companions | 18 | 30 | 36 | 84 | 30 |
+| Both in time | 36 | 36 | 36 | 108 | 54 |
+
+The two plans each bring 12 extra people to the second departure. Only 18 extra places remain. Suppose the original 18 board first and the six who miss this departure cannot reach the third. If Marta's party arrives first, six people from the waiting households miss out. Reverse the order and six from Marta's party miss out instead. **Twelve individual fates switch with the same total aboard.** Now give the six a chance to catch the third boat. Who gives up a place there? Let the player see the handoff they changed. Never script these totals as rewards.
+
+For the first playable test, compare the same 150 people across all four runs. Aim for **at least two dozen additional survivors from each intervention alone** and a larger combined result. Treat that threshold as a proposed scale check. For every difference record who newly survived, who lost a place, the final outcome and the last decision or delay that explains it. Count each person once. Verify that the arrival order, actual capacity and later chances produce the result.
+
+- **Failure control.** Move 50 people through a second exit that rejoins the same queue in the same order and time. The final manifest must stay identical. Sending a message after the last departure must also leave it unchanged. Faster clearance alone proves nothing about survival.
+- **Human control.** Hold boarding, travel time and rewards constant. Change only how Lina and Tomas part. A player who already knows both routes might still stop for an honest goodbye. Ask what they expected to change. A higher total or a compulsory retry cannot answer that question.
+
+**Historical limit.** The [British inquiry, answer 20](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepFindings.php) identifies underfilled boats and conflicting counts. It gives several explanations, including plans to take on more people elsewhere. Verify which opportunities a passenger could actually influence. Use fictional parties and composite departures. Never assign spare seats to a named boat from this arithmetic or suggest that passengers caused the loss of the ship.
+
+## Development order
+
+| Stage | Work and decision | Stop or revise when |
+| --- | --- | --- |
+| Before play · Menu and HUD | Review title, settings, memory handoff, supper interaction and quiet exploration in the interface study. Compare the [three countdowns](#decisions-and-countdowns) with large text, sound off and all reading speeds. | The interface discloses the return, obscures a cue, forces supper, commits a highlight or needs sound to explain an action. |
+| Ground the premise · G02 | Check both warning pitches against testimony, deck plans and watch duties. Test what would reach the captain, how long he would have to act and which loading opportunities remain after a late appeal. Remove the private wire and try again. | The player needs command authority or the intervention depends on impossible visibility or timing. Change the means of warning and retest. |
+| Rehearse the night · G03–G06 | Time the warning, verification, order and changed course on one clock. Test prevention at the last valid instant and one tick late. After impact walk neither rescue, each alone and both orders. Lose a clue with sound off. | A faster walk solves every problem, a condition depends on a previous attempt, or a loss cannot be explained in the world. Revise the cause and repeat the comparison. |
+| Prove the encounter · S19–S20 | Estimate the work from rehearsal. First build the captain's decision, an uneventful breakfast and a late warning that flows into one playable rescue. Then add the full crowd comparison. Measure actual walks and interruptions. | The player must sink once, or a late appeal makes rescue pointless. Correct the timing before expanding. |
+| Finish one chapter · G07 | Expand only the routes that change a decision. Join the playable evacuation to the aftermath. Verify the extracted build, every outcome, readable muted play, immediate retry, watch and skip parity, failed save recovery and replay after acceptance. | A view changes the clock or a replay overwrites the kept result. Retest the affected path and an unchanged outcome. |
+| Decide from play · G08 | With separate authorization, observe unaided choices. Separate voluntary returns from forced retries. Ask about the first changed action after play. Record costs and competing explanations before deciding whether to expand. | Speed or obedience explains every return. Revisit the relationship before adding scope. |
+
+## Original Titanic plan · M1–M5
+
+The rest of this page preserves [Where You Left Me](../chapters/titanic.md), its [paper assumptions](../tasks/phase-2-titanic.md) and the delivery table used by `nw.py status --phase 2`. These instructions and estimates applied to that candidate. [M5](../tasks/titanic-m5.md) ended that production sequence. Its technical checks and open player review remain separate from the new design.
 
 **Question for the slice** · Does seeing someone do something ordinary make a player remember them and choose differently on a return? Compare the reason for a decision with how the player describes the scene. Liking the film alone cannot answer that question.
 
@@ -10,7 +159,7 @@
 
 ## Production order
 
-**Current handoff** · The user has chosen to start Titanic while the [Phase 1 Windows checks](../tasks/7.2.md) and [player decision](../tasks/8.4.md) remain open. Revisit assumptions about navigation, attachment and retry as that evidence arrives. Recruitment requires separate authorization. The [worksheet](../chapters/titanic.md) owns rules, sources, dialogue and timings. Keep the Phase 1 numbered backlog intact.
+**Original handoff** · Titanic started while the [Phase 1 Windows checks](../tasks/7.2.md) and [player decision](../tasks/8.4.md) remained open. The [original worksheet](../chapters/titanic.md) owns the following deliveries' rules, sources, dialogue and timings. Keep the Phase 1 numbered backlog intact.
 
 This order supersedes the earlier instruction to wait for Phase 1 in worksheet S20. Each delivery ends with something the team can play. Create focused [task records](../../AGENTS.md) as work starts. Keep the first failing comparison and an unchanged control with each fix.
 

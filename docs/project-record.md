@@ -2,6 +2,10 @@
 
 Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [development plan](./planning/prototype-plan.md#5-build-backlog) remains the task list.
 
+## Before Midnight · Six acts to a safe crossing
+
+The [plan](./planning/phase-2.md#six-acts-to-a-safe-crossing) and [flow](./chapters/before-midnight-flow.md) target 35–45 minutes for a first successful exploration. The steward can still hear the full case immediately. The [r6 draft](./tasks/before-midnight-acts.md) awaits independent review and a timed playthrough.
+
 ## Phase 2 · Evacuation 01 · The last boats
 
 [The last boats](./tasks/evacuation-01.md) runs separately from the chapter and benchmarks. Opening starboard at 10 seconds saved 120 of the 150 fictional passengers. Waiting until 40 seconds saved 102. Opening at 62 seconds or leaving the door closed saved 60. Both native resolutions produced identical passenger records. The player can remember a person in the hall and find them in the manifest. Boarding is simulated beyond the doors. Passage 12 Native is the accepted visual baseline. The user closed the Iris Xe testing request and chose to continue gameplay development with local UHD 630 checks.
