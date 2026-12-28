@@ -20,7 +20,7 @@ python tools/nw.py plan --save
 python tools/nw.py check
 ```
 
-`status` reads the [build backlog](./docs/planning/prototype-plan.md#5-build-backlog). It shows the first unfinished task and the milestone exit check. Use `python tools/nw.py task 2.1` or another ID to inspect a particular task. A direct user request can take priority over this suggested order.
+`status` shows the first unfinished [Phase 1 task](./docs/planning/prototype-plan.md#5-build-backlog) and the five Titanic delivery records. Filter with `--phase 2`. Use `python tools/nw.py dashboard --html` for a local snapshot. The [workflow guide](./docs/engineering/workflow.md) covers staffing, measurements, visual regression and fresh handoffs. A direct user request can take priority over backlog order.
 
 | Question | Start here |
 | --- | --- |
@@ -38,6 +38,6 @@ python tools/nw.py check
 
 ## How we work
 
-The lead shares the objective, acceptance checks, counts and names of the subagents, skills and tools, and a focused assignment for each specialist. Small tasks use two parallel specialists. Broader tasks use three in the first wave. The lead coordinates dependencies and integrates the result. An independent specialist reviews the saved change and rechecks corrections.
+The lead shares the objective, acceptance checks, counts and names of the subagents, skills and tools, and a focused assignment for each specialist. Use [scope-based staffing](./docs/engineering/workflow.md#staffing) and review the saved change after integration.
 
 The lead saves the specification and plan before dispatch, then records evidence and the next action in the same file. `plan --save` creates a draft or returns the path to the existing record without overwriting edits. Use `plan` alone for a read-only preview.

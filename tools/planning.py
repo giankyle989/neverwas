@@ -178,12 +178,20 @@ def override_wave(area):
 
 
 def draft(objective, *, key=None, area=None, small=False, exit_check="", model=None,
-          groups=None, delivery=None, extras=()):
+          groups=None, delivery=None, extras=(), scope=None):
     if model is not None and area != "blender":
         raise ValueError("--model requires --area blender.")
     default, proof = PROBES.get(key, ("docs", "Compare the requested change with a failing or unaffected case."))
     if groups is None:
         groups = scenario.scope(key, area, None)
+    if scope:
+        eligible = {"trivial": {"docs"}, "isolated": {"docs", "harness", "world", "access", "dialogue"}}
+        if key or small or model or groups or area not in eligible.get(scope, set()):
+            raise ValueError("Reduced staffing requires an eligible unnumbered brief. Keep the regular review for this task.")
+        if scope == "trivial":
+            return (f"Goal | {objective}\n1 lead + 0 specialists. Wording or link only.\n"
+                    "Skills (1) | $neverwas-plan (lead)\nTools (2) | Git and nw.py (lead)\n"
+                    "Lead verifies the intended text or link, checks a nearby control and runs nw.py check.")
     if groups or model:
         extra_wave = None
         if key and groups and area and area != default and not model:
@@ -200,6 +208,12 @@ def draft(objective, *, key=None, area=None, small=False, exit_check="", model=N
         proof = ("Compare full playback and skip from the same state. Verify identical time, outcome, "
                  "player control and save data. Retry and check for stale cues.")
     owners = team.owners[:2] if small else team.owners
+    staffing = f"1 lead + {len(owners)} parallel specialists"
+    order = "Agree on inputs and one writer per file. Split independent work, then integrate."
+    if scope == "isolated":
+        owners = (team.owners[1],)
+        staffing = "1 lead + 1 independent reviewer"
+        order = "Lead implements the isolated fix. Reviewer prepares a counterexample and rechecks the final diff."
     skills = {f"neverwas-{s}": SKILLS[s] for s in ("plan", *team.skills, "evidence")}
     tools = ("Git (all inspect changes)", "nw.py (lead checks)", *team.tools)
     if key in DICTIONARY:
@@ -211,11 +225,11 @@ def draft(objective, *, key=None, area=None, small=False, exit_check="", model=N
     lines = [
         "Planning draft only. Confirm paths and capacity. For review-only requests all roles inspect without edits.",
         f"Goal {key or '(unlisted)'} | {objective}",
-        f"First wave | 1 lead + {len(owners)} parallel specialists",
+        f"First wave | {staffing}",
         *(f"  {role} | {roles[role]}" for role in owners),
         f"Skills ({len(skills)}) | " + ", ".join(f"${s} ({purpose})" for s, purpose in skills.items()),
         f"Tools ({len(tools)}) | " + ", ".join(tools),
-        "Order | Agree on inputs and one writer per file. Split independent work, then integrate.",
+        f"Order | {order}",
         f"Acceptance probe | {proof}",
         "Handoff | Lead runs nw.py check. Independent reviewer checks the integrated result again after fixes.",
     ]

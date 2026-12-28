@@ -9,7 +9,7 @@ Choose one command for the next open item, a specific numbered task, or a named 
 ```powershell
 python tools/nw.py plan --save
 python tools/nw.py plan 2.1 --save
-python tools/nw.py plan --brief "Repair the worksheet link" --area docs --small --save repair-worksheet-link
+python tools/nw.py plan --brief "Repair the worksheet link" --area docs --scope trivial --save repair-worksheet-link
 ```
 
 The command creates `docs/tasks/<id>.md` or `docs/tasks/<slug>.md`. For a brief, choose a unique lowercase name with hyphens. Repeating the command returns the existing path without modifying the file. **Read that file first.** Compare the saved scope, decisions and next action with the current request and worktree. Update a continuing task in place. Use a new slug for unrelated work.
@@ -25,18 +25,20 @@ Use [task 0.1](../tasks/0.1.md) as a worked specification. Keep completion in th
 | Before work begins | What the lead shares |
 | --- | --- |
 | Goal and boundaries | Observable result, affected files, current baseline, and what should remain unchanged |
-| Team | One lead plus two parallel specialists for small work or three for broader work. Name each owner, field, permitted files or read-only scope, and deliverable. |
+| Team | Follow [scope-based staffing](./workflow.md#staffing). Name each owner, field, permitted files or read-only scope, and deliverable. |
 | Resources | Separate counts of distinct skills and tools. Name each, who needs it, and why. Count a shared tool once. Adjust the draft for the actual environment. |
 | Sequence | Inputs to agree on first, independent assignments starting together, dependent work in later waves, and who owns integration |
-| Acceptance | Criterion, method, failure case, required evidence, and the independent reviewer who will challenge the combined result |
+| Acceptance | Criterion, method, failure case, required evidence and reviewer. For a trivial edit record the lead’s self-check. |
 
 ### A small task in practice
 
 For a broken worksheet link, the saved plan can fit in three lines.
 
-> **1 lead + 2 parallel specialists.** The project writer edits only the link in README.md. The verification engineer independently checks the destination and tests a missing anchor in a disposable fixture.  
-> **2 skills and 2 tools.** The lead uses neverwas-plan and Git for scope. The reviewer uses neverwas-evidence and nw.py for link checks.  
-> **Done when** the intended heading opens, the deliberately wrong anchor fails, and the reviewer has checked the final edit. The lead verifies the diff and reports both results.
+> **One lead and zero specialists.** The lead edits only the link in README.md.
+>
+> **One skill and two tools.** The lead uses neverwas-plan, Git and nw.py.
+>
+> **Done when** the target heading opens, a nearby link still works and the repository check passes. Record self-review.
 
 ### Integrate and challenge the result
 
@@ -44,7 +46,7 @@ The lead is responsible for actual delegation. Give each specialist one problem 
 
 Reserve one writer per asset, including its metadata. Coordinate shared interfaces first. The lead retains scenes, prefabs, package changes, project settings, and final integration unless explicitly assigning exclusive ownership. Run one Unity instance against a checkout at a time.
 
-Review evidence after integration. A specialist who did not author the result checks the saved artifact, including relevant new files. Correct confirmed issues, rerun affected checks and ask for another read-only pass on the revised result. If a disagreement remains, compare both claims with the acceptance criterion. Report what remains unverified. Leave failed and blocked work open.
+Review evidence after integration. Except for trivial self-checks, a specialist who did not author the result checks the saved artifact, including relevant new files. Correct confirmed issues, rerun affected checks and ask for another read-only pass on the revised result. If a disagreement remains, compare both claims with the acceptance criterion. Report what remains unverified. Leave failed and blocked work open.
 
 Before closing the task, replace all `[fill]` prompts with actual evidence. The static check requires all three sections in task files and a record without unfilled markers for each checked backlog item. The reviewer assesses the evidence itself. Link milestone decisions and unfinished handoffs from the [project record](../project-record.md). For scenario design, use sections 1–4 of the [prototype worksheet](../templates/prototype-worksheet.md) in `docs/chapters/`. Keep raw participant data in ignored `Local/`. Record architecture decisions with their alternatives, trade-offs, reversibility, and the evidence that would justify revisiting them.
 

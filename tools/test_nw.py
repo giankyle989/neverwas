@@ -799,6 +799,12 @@ class HarnessTests(unittest.TestCase):
         # The guide links to this file. Keep the fixture independent of live MCP settings.
         (self.root / ".codex/config.toml").touch()
         # These fixtures start before Unity creation, regardless of live backlog progress.
+        # Verify real source links first, then keep only their labels in the pre-Unity copy.
+        phase = Path("docs/planning/phase-2.md")
+        nw.local_links(nw.ROOT / phase)
+        copy = self.root / phase
+        copy.write_text(re.sub(r"\[([^\]]+)\]\(\.\./\.\./NeverwasPrototype/[^)]+\)", r"\1",
+                               copy.read_text(encoding="utf-8")), encoding="utf-8")
         plan = self.root / nw.PLAN
         text = plan.read_text(encoding="utf-8").replace("- [x]", "- [ ]").replace("- [X]", "- [ ]")
         plan.write_text(text, encoding="utf-8")

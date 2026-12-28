@@ -10,9 +10,12 @@ import tomllib
 import xml.etree.ElementTree as ET
 
 import boundary
+import delivery as milestones
+import metrics
 import modeling
 import planning
 import scenario
+import visual
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = "docs/planning/prototype-plan.md"
@@ -84,7 +87,7 @@ def plan(text, args):
         exit_check = exits[key.split(".")[0]]
     proposal = planning.draft(objective, key=key if args.brief is None else None,
                               area=args.area, small=args.small, model=args.model, groups=groups,
-                              delivery=delivery, extras=extras, exit_check=exit_check)
+                              delivery=delivery, extras=extras, exit_check=exit_check, scope=args.scope)
     if groups:
         proposal += "\n" + "\n".join(scenario.plan_lines(groups))
     if args.model is not None:
@@ -208,8 +211,30 @@ def unity(root, mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--track", metavar="TASK", help="Log elapsed seconds and result locally for this command.")
     commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("status")
+    status = commands.add_parser("status")
+    status.add_argument("--phase", choices=("1", "2", "all"), default="all")
+    board = commands.add_parser("dashboard", help="Show both phases and measured local usage.")
+    board.add_argument("--html", action="store_true", help="Write a private snapshot under Artifacts.")
+    usage = commands.add_parser("usage", help="Add a measured usage increment under Local/harness.")
+    usage.add_argument("task")
+    usage.add_argument("--tokens-in", type=int)
+    usage.add_argument("--tokens-out", type=int)
+    usage.add_argument("--seconds", type=float)
+    usage.add_argument("--usd", type=float)
+    handoff = commands.add_parser("handoff", help="Check Titanic evidence and print a fresh brief. Never dispatches.")
+    handoff.add_argument("milestone", type=int)
+    handoff.add_argument("revision", help="Revision prefix for the development build and both test reports, e.g. m1c.")
+    handoff.add_argument("--build", help="Titanic build folder under Builds containing the revision.")
+    handoff.add_argument("--reviewed", action="store_true", help="Independent review and revision match confirmed.")
+    handoff.add_argument("--released", action="store_true", help="All writers and editors have released the checkout.")
+    handoff.add_argument("--no-successor", action="store_true", help="Checked session metadata for duplicates.")
+    frames = commands.add_parser("visual", help="Compare Windows PNG captures or two matched folders.")
+    frames.add_argument("baseline", type=Path)
+    frames.add_argument("candidate", type=Path)
+    frames.add_argument("--tolerance", type=int, default=0, help="Maximum channel difference per pixel.")
+    frames.add_argument("--max-percent", type=float, default=0, help="Allowed percentage of changed pixels.")
     check = commands.add_parser("check")
     check.add_argument("--model", metavar="TASK", help="Require complete model evidence in a task ID or slug.")
     check.add_argument("--scenario", metavar="TASK", help="Require complete scenario evidence in a task ID or slug.")
@@ -226,11 +251,43 @@ def main():
     planner.add_argument("--delivery", choices=modeling.REQUIRED, help="Model scope. Defaults to source for create or refinement for refine.")
     planner.add_argument("--stage", action="append", default=[], metavar="ID",
                          help="Additional or affected modeling stage 01-15. Repeat as needed.")
-    planner.add_argument("--small", action="store_true", help="Use two focused specialists")
+    size = planner.add_mutually_exclusive_group()
+    size.add_argument("--small", action="store_true", help="Use two focused specialists")
+    size.add_argument("--scope", choices=("trivial", "isolated"), help="Reduce staffing for eligible low-risk briefs.")
     planner.add_argument("--save", nargs="?", const=True, metavar="SLUG",
                          help="Create or resume a task record. Supply a slug only with --brief.")
     commands.add_parser("test").add_argument("mode", choices=("edit", "play"))
     args = parser.parse_args()
+    if args.action == "usage" and args.track:
+        parser.error("Use usage or --track separately to avoid double counting.")
+    metrics.timed(ROOT, args.track, args.action, lambda: execute(args))
+
+
+def execute(args):
+    if args.action == "usage":
+        metrics.log(ROOT, args.task, tokens_in=args.tokens_in, tokens_out=args.tokens_out,
+                    seconds=args.seconds, usd=args.usd)
+        return
+    if args.action == "visual":
+        return visual.compare(args.baseline, args.candidate, args.tolerance, args.max_percent)
+    if args.action == "handoff":
+        print(milestones.handoff(ROOT, args.milestone, args.revision, reviewed=args.reviewed,
+                                 released=args.released, no_successor=args.no_successor, build_name=args.build))
+        return
+    if args.action == "dashboard":
+        tasks, _ = backlog((ROOT / PLAN).read_text(encoding="utf-8"))
+        count = sum(done for done, _ in tasks.values())
+        return metrics.dashboard(ROOT, f"Phase 1 / {count} of {len(tasks)} tasks complete",
+                                 milestones.status(ROOT), args.html)
+    if args.action == "status":
+        if args.phase != "2":
+            print("Phase 1 / What we owe")
+            report((ROOT / PLAN).read_text(encoding="utf-8"))
+        if args.phase != "1":
+            print("Phase 2 / Titanic")
+            for row in milestones.status(ROOT):
+                print(" | ".join(row))
+        return
     if args.action == "check":
         validate(ROOT, model=args.model, scenario_task=args.scenario)
     elif args.action == "plan":
@@ -244,5 +301,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError, subprocess.CalledProcessError, ET.ParseError) as error:
+    except (ValueError, OSError, subprocess.SubprocessError, ET.ParseError) as error:
         sys.exit(f"ERROR: {error}")

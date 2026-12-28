@@ -25,15 +25,17 @@ An active or uncertain successor blocks a second launch. Only supersede a blocke
 
 Run milestones sequentially. Start only a successor the user has authorized. Within a milestone, dispatch the specialist waves below with separate briefs.
 
-## Work in parallel, even on small tasks
+## Match staffing to the task
 
-The lead launches independent [specialists](./docs/engineering/development-guide.md#specialists) concurrently for every project task. Use two subagents for a small change and three for broader work. For a single-file fix, one specialist owns the edit while another independently checks affected references, failure cases, or acceptance criteria. Review the actual edit after it lands. Use further waves for additional fields or dependencies.
+For new unnumbered tasks use the [staffing options](./docs/engineering/workflow.md#staffing). A trivial wording or link edit can use `--scope trivial` with the lead alone. For a low-risk isolated fix use `--scope isolated` with the lead implementing and one independent [specialist](./docs/engineering/development-guide.md#specialists) reviewing. Otherwise launch two specialists in parallel for small work or three for broader work. Keep existing plans and specialist pipelines intact. Review the actual edit after it lands. Use further waves for additional fields or dependencies.
 
 Each subagent focuses on one field, stays within its assignment, and returns findings or changed paths, evidence, and remaining uncertainty to the lead. Only the lead delegates. Subagents do not recursively plan or spawn teams. Give each file one writer at a time. If the environment limits parallelism, state the constraint, use available slots, and cover remaining work in sequence. Report actual staffing and material changes to the plan.
 
 For [scenario and modeling work](./docs/engineering/development-guide.md#parallel-pipeline-work), dispatch each planned wave together. Give specialists their assigned skill, revision, input and expected result. Integrate and verify the shared revision at each handoff before downstream work. If inputs change, reopen affected checks and preserve a comparison that should stay unchanged.
 
 ## Build, verify, and hand off
+
+For new Titanic work see the [local workflow tools](./docs/engineering/workflow.md) for timed checks, captured frames and fresh handoff validation. Keep milestone sessions sequential and context limited to the task.
 
 For every Passage performance build, opening `Passage.exe` must run the [automatic test](./docs/tasks/passage-auto.md) without key presses and produce one `data.csv` for the user to send. Keep manual controls available. Update the build identifier and stage descriptions with each release. Verify the extracted package and check that an interrupted run cannot publish partial results.
 

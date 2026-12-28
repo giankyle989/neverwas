@@ -5,7 +5,7 @@ description: Plan and coordinate every lead-owned NEVERWAS task, including small
 
 # Plan the work before making changes
 
-Read the [working agreement](../../../AGENTS.md) and inspect the relevant files. From the root, run `python tools/nw.py plan <task-id> --save` for numbered work. For unnumbered work choose the area, size, and a unique short name, as in `python tools/nw.py plan --brief "Clarify retry behavior" --area docs --small --save clarify-retry`. Omit `--save` and its name for a read-only preview.
+Read the [working agreement](../../../AGENTS.md) and inspect the relevant files. From the root, run `python tools/nw.py plan <task-id> --save` for numbered work. For unnumbered work choose the area, size, and a unique short name, as in `python tools/nw.py plan --brief "Correct a heading" --area docs --scope trivial --save correct-heading`. Omit `--save` and its name for a read-only preview.
 
 Open the saved [task record](../../../docs/templates/task-record.md) in `docs/tasks/` before dispatch, including for small tasks. Resume an existing record from its evidence and next action. Check it against the current request and working tree. Write the specification and refine the plan below before any implementation. Record changes of scope and why. Share a concise summary and pass the path to each specialist. If the user requires read-only work, keep the plan in the response.
 
@@ -28,10 +28,10 @@ Use [specialist waves](../../../docs/engineering/development-guide.md#specialist
 
 ## Dispatch and integrate
 
-Launch two specialists concurrently for a small task and three for a standard one when available. For a one-file change, assign one editor and one independent reviewer to check related references or design a regression test while the edit proceeds. For a read-only request, divide the evidence by field. Give each specialist one focused brief and exclusive write ownership. Only the lead delegates.
+Use [scope-based staffing](../../../docs/engineering/workflow.md#staffing) for new tasks. A trivial wording or link edit gets a lead self-check. An isolated low-risk fix gets one independent reviewer alongside the lead. Otherwise launch two specialists concurrently for small work and three for standard work when available. For a read-only request, divide the evidence by field. Give each specialist one focused brief and exclusive write ownership. Only the lead delegates.
 
 Use later waves for dependent work or additional fields. If capacity is limited, use available slots, let the lead handle uncovered work, and disclose the actual staffing. Never count a proposed assignment as a completed review.
 
-Collect each specialist’s findings, changed paths, checks, and uncertainties. Inspect the combined changes and run the [relevant checks](../../../docs/engineering/development-guide.md#verification-by-change). Have a specialist who did not write the change [challenge the integrated result](../neverwas-evidence/SKILL.md) against the agreed failure case. A concurrent review of the baseline alone cannot verify the final edit.
+Collect each specialist’s findings, changed paths, checks, and uncertainties. Inspect the combined changes and run the [relevant checks](../../../docs/engineering/development-guide.md#verification-by-change). Except for trivial self-checks, have a specialist who did not write the change [challenge the integrated result](../neverwas-evidence/SKILL.md) against the agreed failure case. A concurrent review of the baseline alone cannot verify the final edit.
 
 Resolve disagreements against the request and observed evidence. After a correction, rerun affected checks and have the reviewer recheck the corrected result. If only self-review is possible, disclose it. In the same record, update **Evidence and handoff** with actual assignments, results, differences from the plan, unverified behavior, and the next concrete action. Link interrupted work from the [project record](../../../docs/project-record.md). Report the result to the user.
