@@ -2,6 +2,54 @@
 
 Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [development plan](./planning/prototype-plan.md#5-build-backlog) remains the task list.
 
+## Before Midnight · Visual quality 2 in progress
+
+[The supper spill](./tasks/bm-vq02-spill.md) restarted in the authorized standalone chat. Independent reviews passed clay reach, skirt visibility, tray support and the detour through C04 on 06d. Compare fine details at the approved Seat and close up next. Creator review of the posed source and screenshots is required before expansion.
+
+## Before Midnight · Visual quality 1 approved
+
+The creator approved [Marta and the saloon with the corrected grip](./tasks/bm-supper-thumb.md). Preserve [the posed source](../art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend) at `c152325e`. The [original R2 gallery](./tasks/bm-supper-r2.md) predates the correction. The [visual milestone plan](./planning/before-midnight-visual-milestones.md) and [handoff checks](./tasks/bm-visual-milestones.md) are ready. [Milestone 2](./planning/before-midnight-visual-milestones.md#milestone-2) proposes the supper spill in a fresh session. No production started on it. G and H09 remain open. H02 remains withdrawn.
+
+## Before Midnight · Marta and the dining saloon · R1 comparison
+
+[Marta and the saloon](./tasks/bm-visual-supper.md) supersede the previous visual handoff. H02 is archived for regression only at `Builds/Withdrawn/BeforeMidnight-h02`. Older paths below describe the original runs. Reopen G and the final H09 handoff. Retain [the first posed source](../art/blender/bm-visual-supper/Marta-Saloon-R1-14.blend) and the 1080p approval views in `Artifacts/bm-visual-supper/14/`. No scene changes in Unity. This host has a GTX 1060 6 GB and UHD 630. H08 deliberately targeted Intel under D76. Those figures do not measure NVIDIA performance.
+
+## Before Midnight · I · Historical review handoff
+
+[I01 and I05](./tasks/bm-i01-review.md) prepared the facilitator procedure and recorded a hold for evidence. Both H02 builds are now archived for regression. The internal design pass awaits a replacement pair. No outside sessions or release. Zero eligible observations leave G08 unverified. Production audio and player testing remain open.
+
+## Before Midnight · H · Windows pair verified for internal testing
+
+[H01–H09 and G07](./tasks/bm-h01-verify.md) passed on ac72981c with bmh02 and dev-bmh02 under Builds/BeforeMidnight-h02. 258 Edit and 122 Play tests passed. Five evacuation cases and 100 measured resets, successful interrupted Continue, failed write and Keep replay, clean extractions and backup. Prefer Low 720p on UHD 630. Expect transition stalls. The 15 questions belong to that historical build. No release or outside play authorized.
+
+## Before Midnight · G · Internal art, performance and review
+
+[G01–08](./tasks/bm-g01-finish.md) and [passenger rig](./tasks/bm-g03-passenger.md) reached dev-bmg06. 164 Edit and 56 Play passed. Identical saved passenger records against F, 15 comparison groups, all six timed starts, original chamber cues and 131 temporary spoken takes. Keep G-06 casting, French and listening review open. D85 applies to temporary art and voices. H verifies actual packages and performance.
+
+## Before Midnight · a place in the boat
+
+[F01–F10](./tasks/bm-f01-boat.md) joins the two calls, crew service, 150 named neighbours, arrival, death and protected acceptance. The Windows player reproduced 54, 84, 84, 108 and 108 boarded. Twelve fates change with the same total. dev-bmf03 passed 134 Edit and 50 Play tests and resumed two remaining seconds after a forced process interruption. The trackable group is fictional and excludes the separate player. G carries provisional art, audio, UI and comparisons. H retains final private verification.
+
+## Before Midnight · Passing the warning
+
+[E01–E07](./tasks/bm-e01-appeal.md) separates a prediction, traffic check, visibility concern and precaution. dev-bme03 passed 71 Edit and 32 Play tests plus a Windows command replay. Keep the actual position and agreements through impact as F adds the manifest.
+
+## Before Midnight · Supper and the working ship
+
+[D01–D08](./tasks/bm-d01-supper.md) reached the rail and both branches in dev-bmd02. All 59 Edit and 24 Play Mode tests passed. Hidden-window frames omit the interface. Preserve exact access at the desk as E adds the appeal.
+
+## Before Midnight · First player
+
+[C01–C09](./tasks/bm-c01-playable.md) has a playable glass, steward, breakfast and late rescue. The dev-bmc05 Windows scene capture follows 30 Edit and 10 Play Mode passes. C09 still needs package parity at H09. Keep five seconds active and preferences empty through D.
+
+## Before Midnight · Paper rehearsal and scope
+
+[B01–B10](./tasks/bm-b01-rehearsal.md) tested a 48-second passenger route on paper. Two messages can reach different families. Twelve identities switch at the same combined count. The [board](./chapters/before-midnight-board.html) and [estimate](./chapters/before-midnight-cost.md) guide C. Test actual reach and contact before polishing.
+
+## Before Midnight · Historical foundation
+
+[A01–A06](./tasks/bm-a01-warning.md) retain The Reply for rehearsal. An ordinary second-class passenger can ask for a check without Marta’s paper. The captain’s change of mind, staff availability and 22:55 confirmation remain provisional. B must time the route and check crew discretion, local invitations and recovery.
+
 ## Before Midnight · Approved development direction
 
 The user approved [D01–D88](./planning/phase-2-decisions.md) for *The Reply*. Start with [A01](./planning/phase-2-tasks.md#a--historical-foundation) and verify the warning route. Phase 1 player evidence remains open. Preserve the [comparison groups](./planning/phase-2-decisions.md#final-review) and six timed starts for one review after H09. The [decision record](./tasks/phase-2-decisions.md) covers the documentation checks. Spending, outside sessions, distribution and release require separate approval.

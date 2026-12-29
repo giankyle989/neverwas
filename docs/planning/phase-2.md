@@ -93,7 +93,59 @@ The [British inquiry's account of the messages](https://titanicinquiry.org/BOTIn
 
 The [inquiry's assessment of possible action](https://titanicinquiry.org/BOTInq/BOTReport/botRepAction.php) considered a much earlier change of course or a significant reduction in speed as night approached. It also describes the contemporary practice of relying on lookouts in clear weather. Give the captain a reason to question the player. The two hours between message and impact are a historical interval. They cannot establish a safe deadline for a different decision.
 
-Marta's private wire, the crew relay, the appeal and the successful avoidance are fiction. The report describes a region of ice. It gives nobody the coordinates of the particular iceberg. Research must test access, report handling and the time needed for a plausible change of voyage. Keep the precise last chance provisional.
+Marta's private wire, the crew relay, the appeal and the successful avoidance are fiction. The report describes a region of ice. It gives nobody the coordinates of the particular iceberg. The [research record](../tasks/bm-a01-warning.md) separates crew duties from the proposed handoffs.
+
+#### A02 · A provisional clock for the warning
+
+Use ship minutes below. These are trial costs for [The Reply](../chapters/phase-2-first.md#a--the-reply). No inquiry witness timed this chain. Start at the completion of a substantive request. A prediction alone starts no check. The steward repeats the request (1 minute), reaches his chief (+3), passes it through the purser (+3) and a junior officer (+4) to the watch (+1). The watch asks wireless (+3). A pending request survives relief on watch.
+
+Take the later of that inquiry and 21:40. Allow 3 minutes for retrieval and delivery, 3 to compare the course and sea, 2 for summons and decision. When in doubt the watch summons the commander immediately. In danger it acts at once as well. In the trial a check alone leaves the crew confident in the lookout. The passenger can question this separately. Retain completed checks and compare the new concern with the verified traffic. The crew can raise the doubt independently.
+
+In the favourable branch allow 10 minutes for preparation and final confirmation. Only then can the conditional order change the ship’s run. News can return 12 minutes after the decision or much later. If final confirmation misses the trial window, the captain instead maintains course and speed in reliance on the lookout. No slowdown takes effect on that branch.
+
+| Complete case sent | Crew comparison complete | Decision | Precaution effective | Normal news | Test result |
+| --- | --- | --- | --- | --- | --- |
+| 19:00 | 21:46 | 21:48 | 21:58 | 22:00 | Clear even if news is delayed beyond the sighting |
+| 22:00 | 22:21 | 22:23 | 22:33 | 22:35 | Retrieve the message already received |
+| 22:22 | 22:43 | 22:45 | 22:55 | 22:57 | Last qualifying completion in this trial |
+| 22:22 plus one tick | One tick later | One tick later | Confirmation too late, speed holds | One tick later | Impact at 23:40, keep earlier arrangements |
+
+The hidden **22:55** boundary leaves 45 minutes before the historical collision to distinguish a material change in the ship's run from a last-second alarm. This design margin makes no claim about stopping distance. Move it during rehearsal if necessary. Never backdate an order from a successful request. A missing handoff or a captain who maintains speed still leads to the rescue branch. Test absence of the family message and refusal of an introduction on both sides of the boundary.
+
+#### B02 · One night on paper
+
+**Trial from [r9](../chapters/phase-2-first.md#2-people-and-clues).** Begin at 19:00 on 14 April after watch or skip. Count ship milliseconds across midnight. Six seconds of ordinary play advance one ship minute. Walk 1.5 m/s or 2.4 m/s per second of ordinary play. During an offered Extended choice halve the rate for everyone including the walker. Unlimited and reading hold the same instant. Resume with the same remainder. Clock costs include committed speech. Finish work due on a tick, close expiring opportunities, then take fresh input. Elapsed times below are Standard minutes and seconds before holds or waiting. Only the report, collision and sinking use historical anchors here.
+
+| Ship time | Elapsed | Left alone and what changes |
+| --- | --- | --- |
+| 19:00:30–19:01:20 | 00:03–00:08 | D, waiter approaches. Elbow tips the glass. The dress stays stained unless spared. |
+| 19:02–19:02:50 | 00:12–00:17 | D, hand reaches for door. Loose list blows away. Hold ship time for the three-second memory on approach while still timely. Spare menus remain. |
+| 19:05–19:06:20 | 00:30–00:38 | A diner repeats Marta’s news as a delay to this ship. The question travels unless corrected. |
+| 19:10, 19:15–19:40 | 01:00, 01:30–04:00 | Tomas waves. Lina answers and turns a chair for Cécile. Breakfast stands. An emergency agreement needs two assents. |
+| 19:45–19:46:40 | 04:30–04:40 | If free at D, Ellis gathers supplies, leaves for rounds and reaches C at 19:48:20. If busy, finish the exchange first. Omit the turn if already away. Ask the waiter about relief by the library, staffed from the start. |
+| 21:40, 22:00 | 16:00, 18:00 | Wireless logs ice. Without a handoff the watch still relies on sight. Pass pending work at relief. A crew reply can date the report later. |
+| 22:55 | 23:30 | Last effective precaution. No alert. With speed unchanged Hugh still watches for white water. |
+| 23:40 | 28:00 | Jolt and scrape. Witnesses can date it. Ellis helps people upstairs. By 00:30 follow lifebelts to the crowd. |
+| 00:39, 00:40–00:41:20 | 33:54, 34:00–34:08 | An earlier boat drops outside the comparison. Will stops Tomas and beckons others. Marta rounds the corner 6.22 seconds into the turn, reaches the screen at 8 and the landing at 00:42:50. Drop blocked calls earlier. Keep pursuit possible. |
+| 00:43–00:44:40 | 34:18–34:28 | The gap opens if the pair can part. Lina goes to the landing by 00:47:40. Tomas follows. Will clears overflow at 00:45. Cécile waits below 00:48–01:12, then follows people back and can board at 01:20. Mere proximity supplies no agreement. |
+| 00:40–01:00, 01:10–01:30, 01:40–02:00 | 34:00–36:00, 37:00–39:00, 40:00–42:00 | Three trial loading windows. Each fresh beckon ends at withdrawal or capacity. Watch the rail clear between drops. Only completed boarding counts. |
+| 02:20 | 44:00 | Ship lost. Unaided, Lina and Tomas are lost too. Resolve individuals through recovery and the later account. |
+
+Use the [individual routines and local witnesses](../chapters/phase-2-first.md#b02b03--g04--s10-who-heard-what) to place the people between these events. In particular, stay at the empty desk past impact and check the route upstairs without hearing distant orders.
+
+**Remove the cause.** After a timely change keep service, the report, the bet and pending replies. Shorter wake and slower beat precede a trial sighting at 23:35 (27:30), then clearance at 23:40. Remove the scrape, alarm, crowd, loading calls, losses and rescue account. Advance to playable breakfast at 08:00 (78:00). Lina waves first. Confirm arrival before the choice.
+
+**Separate the answers.** A02’s 19:00 is an arithmetic origin. From control walk 9 m to the station and allow one ship minute per short committed exchange. A complete case finishes at 19:02 (fast 19:01:37.5). Readback ends 19:03 on the ordinary route. The precaution takes effect at 21:58 with 342 Standard seconds to spare. News at decision +12 repeats the conditional order. Allow a further return from execution +12 for the actual result, here 22:10. Delay both replies past clearance and the run still changes. A bare prediction can get a local refusal in one exchange. Correct it immediately or return to C.
+
+**Change the order.** Send the visibility concern first and retain it with the watch. A fresh check still needs the full chain. Send only the check early and let the watch compare at 21:46 but retain speed. A later concern reuses that verified traffic. Allow 12 to reach the watch, 3 to reconsider, 2 to decide and 10 to execute. Finish asking by 22:28 instead of 22:22. Both give 22:55 exactly. Add one ship millisecond to either handoff and speed holds. Keep useful agreements through impact. Retry clears all of them and the check.
+
+**Try both orders.** On the landing at 00:48 allow three short exchanges for introduction and both assents, one to ask a neighbour to check for Marta. Either order takes 24 Standard seconds, leaving 120 before Cécile moves. Even two ordinary return walks to the rail (4 × 14 seconds, fast 4 × 8.75) fit with 64 seconds left at ordinary pace. But that longer route ends at 01:01:20, eight seconds after the first closure. Check the next invitation. Agreement gives nobody a place.
+
+**Wait and measure.** Process unseen work in order. Return control for an available choice, local meeting, refusal, delivered reply, perceptible change of run, sighting, impact or nearby departure. Skip invisible checks and the hidden cutoff as stops. Missing a reply leaves the result available by asking. No automatic trip to a speaker.
+
+- Exploratory, acts 1–5. Play 1, 3, 5, 6 and 5 minutes live. The first four end at 19:10, 19:40, 20:30 and 21:30. Advance through eight minutes’ equivalent in stages during Act 5. Add 2, 4, 2, 1 and 1 minutes for memory, reading and deliberation, then 5 for breakfast through arrival. That gives 35 minutes. Longer inspection adds 2, 1, 2, 2, 2 and 1 across six acts for 45.
+- Informed. Allow 1 minute live including the direct walk and appeal, advance through 27 minutes’ equivalent to clearance, spend 2 reading and hearing back across the route and 3 at breakfast through arrival. Six minutes total. Skip freely.
+- From impact. Sixteen minutes live to loss plus four for decisions gives 20. Count recovery separately. These are paper allowances at Standard. Log pauses, advances and live travel separately in play before judging the targets.
 
 ### First experiment · Can you change the captain's mind?
 

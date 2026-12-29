@@ -1,0 +1,30 @@
+{
+  "L": {
+    "untouched": 1510,
+    "changed": 179,
+    "max_nail_distance_change_mm": 4.435353227805194e-06,
+    "tip_shift_mm": [
+      6.999992370605469,
+      -7.724761962890625e-05,
+      -2.6226043701171875e-05
+    ],
+    "wrist_unchanged": true,
+    "pivot_unchanged": true,
+    "protected_support_unchanged": true,
+    "triangles": 13464
+  },
+  "R": {
+    "untouched": 1510,
+    "changed": 179,
+    "max_nail_distance_change_mm": 7.544865065156614e-06,
+    "tip_shift_mm": [
+      -6.9999847412109375,
+      0.00010251998901367188,
+      8.821487426757812e-05
+    ],
+    "wrist_unchanged": true,
+    "pivot_unchanged": true,
+    "protected_support_unchanged": true,
+    "triangles": 13464
+  }
+}

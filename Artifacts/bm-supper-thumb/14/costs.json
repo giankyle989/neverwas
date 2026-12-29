@@ -1,0 +1,128 @@
+{
+  "accents": {
+    "objects": 5,
+    "triangles": 43636,
+    "slots": 27
+  },
+  "dispatch": {
+    "objects": 3,
+    "triangles": 8200,
+    "slots": 3
+  },
+  "face": {
+    "objects": 45,
+    "triangles": 1833372,
+    "slots": 45
+  },
+  "hands": {
+    "objects": 3,
+    "triangles": 34320,
+    "slots": 5
+  },
+  "room": {
+    "objects": 162,
+    "triangles": 859324,
+    "slots": 673
+  },
+  "studio": {
+    "objects": 59,
+    "triangles": 273480,
+    "slots": 59
+  },
+  "tableware": {
+    "objects": 153,
+    "triangles": 734464,
+    "slots": 291
+  },
+  "material_names": [
+    "Cruet | Cut glass.003",
+    "Cruet | EPNS.003",
+    "Cruet | Pepper.003",
+    "Cruet | Petal blush.003",
+    "Cruet | Petal cream.003",
+    "Cruet | Petal rose.003",
+    "Cruet | Piercing.003",
+    "Cruet | Pollen.003",
+    "Cruet | Salt.003",
+    "Cruet | Stem.003",
+    "Cut velvet.001",
+    "Fire gilt.001",
+    "Inverness blue broadcloth.001",
+    "Marta R2 | Braided silk",
+    "Marta R2 | Cut velvet",
+    "Marta R2 | Ecru thread",
+    "Marta R2 | Inverness blue broadcloth",
+    "Marta R2 | Old ivory",
+    "Marta R2 | Shantung",
+    "Marta | brow.001",
+    "Marta | chestnut.001",
+    "Marta | copper.001",
+    "Marta | fold",
+    "Marta | glint.001",
+    "Marta | gold.001",
+    "Marta | iris.001",
+    "Marta | lash.001",
+    "Marta | light.001",
+    "Marta | nut.001",
+    "Marta | pearl.001",
+    "Marta | rim.001",
+    "Marta | roots.001",
+    "Marta | skin.001",
+    "Marta | wave",
+    "Marta | white.001",
+    "Marta \u2022 fingers.001",
+    "Marta \u2022 unpolished nails.001",
+    "Nacre.001",
+    "Saloon | Antique brass.007",
+    "Saloon | Atlantic.007",
+    "Saloon | Bronze.007",
+    "Saloon | Cord.007",
+    "Saloon | Deck X.007",
+    "Saloon | Folded russet",
+    "Saloon | Gilt brass.007",
+    "Saloon | Heartwood X.007",
+    "Saloon | Heartwood Z.007",
+    "Saloon | Merlot.007",
+    "Saloon | Oak X.007",
+    "Saloon | Oak Z.007",
+    "Saloon | Oatmeal.007",
+    "Saloon | Opaline.007",
+    "Saloon | Pearwood.007",
+    "Saloon | Plaster.007",
+    "Saloon | Smoked russet",
+    "Service | Claret.007",
+    "Service | Crumb",
+    "Service | Crust",
+    "Service | Flint.007",
+    "Service | Gilt.007",
+    "Service | Hem.007",
+    "Service | Huckaback.007",
+    "Service | Madder.007",
+    "Service | Plate silver.007",
+    "Service | Pressed linen.007",
+    "Service | Ruby reflection",
+    "Service | Sprig.007",
+    "Service | Steel.007",
+    "Service | Still water",
+    "Service | Vitreous china.007",
+    "Wire | fold.001",
+    "Wire | oxide rule.001",
+    "Wire \u2022 cream rag stock.007"
+  ],
+  "maps": [],
+  "shared_data": {
+    "instances": 430,
+    "source_datablocks": 170,
+    "unique_triangles": 2668474,
+    "saved_instances": 260
+  },
+  "comparison": {
+    "14": {
+      "viewport": 3786796,
+      "render": 3786796,
+      "slots": 1103,
+      "surfaces": 73,
+      "geometry_objects": 430
+    }
+  }
+}

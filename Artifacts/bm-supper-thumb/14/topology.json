@@ -1,0 +1,3188 @@
+{
+  "Marta | Listening.007": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 139568,
+    "subdivision": {
+      "Portrait smoothing": [
+        2,
+        2
+      ]
+    },
+    "visibility_mismatch": []
+  },
+  "Marta | Globe.014": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3356,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Hazel.012": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2876,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Catchlight.012": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 164,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Catchlight.013": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 164,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Globe.015": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3356,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Hazel.013": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2876,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Catchlight.014": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 164,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Catchlight.015": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 164,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Foundation.007": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12480,
+    "subdivision": {
+      "Portrait smoothing": [
+        1,
+        1
+      ]
+    },
+    "visibility_mismatch": []
+  },
+  "Marta | Coil.007": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Marcel wave": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 23976,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Marcel wave.001": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 23976,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Pin curl": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1244,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Pin curl.001": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1724,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Pin curl.002": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1244,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Pin curl.003": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1244,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Pin curl.004": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1724,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Pin curl.005": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1244,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear stud.012": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Seed pearl.012": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear bead.012": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear cap.012": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Pear drop.012": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear link.018": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 284,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear link.019": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 284,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear link.020": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 284,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear stud.013": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Seed pearl.013": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear bead.013": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear cap.013": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Pear drop.013": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1212,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear link.021": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 284,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear link.022": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 284,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | Ear link.023": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 284,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Marta | lash.003": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 15728,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | rim.003": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 1816,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | brow.006": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 41728,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | fold": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 880,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | nut.003": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 394504,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | roots.003": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 427128,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | copper.003": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 296516,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | glint.003": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 230096,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | chestnut.003": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 187492,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta | gold.006": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 904,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      1,
+      0
+    ]
+  },
+  "Marta \u2022 hand.L": {
+    "type": "MESH",
+    "revised": true,
+    "tri": 13464,
+    "subdivision": {
+      "Palm and knuckle contours": [
+        1,
+        1
+      ]
+    },
+    "visibility_mismatch": [],
+    "vertices": 1689,
+    "edges": 3366,
+    "faces": 1679,
+    "boundary": 0,
+    "inconsistent": 0,
+    "wire": 0,
+    "multi": 0,
+    "tiny": 0,
+    "isolated": 0,
+    "coincident": 0,
+    "signed_volume": 0.00024668427063882434,
+    "smooth": 1679,
+    "custom_normals": false,
+    "crossing_pairs": 0,
+    "witnesses": [],
+    "tiny_eval": 0
+  },
+  "Marta \u2022 hand.R": {
+    "type": "MESH",
+    "revised": true,
+    "tri": 13464,
+    "subdivision": {
+      "Palm and knuckle contours": [
+        1,
+        1
+      ]
+    },
+    "visibility_mismatch": [],
+    "vertices": 1689,
+    "edges": 3366,
+    "faces": 1679,
+    "boundary": 0,
+    "inconsistent": 0,
+    "wire": 0,
+    "multi": 0,
+    "tiny": 0,
+    "isolated": 0,
+    "coincident": 0,
+    "signed_volume": 0.0002465386292267136,
+    "smooth": 1679,
+    "custom_normals": false,
+    "crossing_pairs": 0,
+    "witnesses": [],
+    "tiny_eval": 0
+  },
+  "Marta \u2022 folded wire": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 7392,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Darts.010": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 18236,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Gored skirt.010": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 9676,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Guimpe.010": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 5040,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Leg of mutton.020": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 24380,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Turnback cuff.020": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4224,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Scallop.016": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6720,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Cuff braid.016": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 1536,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Covered stud.048": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Covered stud.049": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Covered stud.050": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Frogging.008": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 4160,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Picot.008": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 5376,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Boot.020": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2084,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Leg of mutton.021": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 24380,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Turnback cuff.021": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4224,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Scallop.017": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6720,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Cuff braid.017": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 1536,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Covered stud.051": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Covered stud.052": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Covered stud.053": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Frogging.009": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 4160,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Picot.009": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 5376,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Boot.021": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2084,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Pin tucked silk.008": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4400,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Jabot.008": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2880,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Rolled lapel.016": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1624,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Soutache.016": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 1800,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Shoulder tucks.016": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 2700,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Rolled lapel.017": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1624,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Soutache.017": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 1800,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Shoulder tucks.017": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 2700,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Collar piped edges.008": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 3936,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Belt.008": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2940,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Gilt oval.008": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Baroque pearl.008": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.056": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.057": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.058": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.059": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.060": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.061": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.062": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.063": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.064": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.065": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.066": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.067": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.068": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Seed pearl.069": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 836,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Tailoring | Bezel.004": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 2304,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Bobbin lace.008": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 46848,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Gimp.008": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 11532,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Bobbin lace.009": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 13664,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Gimp.009": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 3372,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Lapel embroidery.008": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 4488,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Lockstitch.008": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 1800,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Lapel embroidery.009": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 4488,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Lockstitch.009": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 1800,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Tailoring | Pin tucks.004": {
+    "type": "CURVE",
+    "revised": false,
+    "tri": 8476,
+    "subdivision": {},
+    "visibility_mismatch": [],
+    "resolution": [
+      12,
+      0
+    ]
+  },
+  "Saloon | Mess table 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6096,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Mess table 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6096,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Mess table 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6096,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 08": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 15": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 16": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 17": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 18": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 19": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 20": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 21": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 22": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 23": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 24": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 25": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 26": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 27": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 28": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 29": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Revolving chair 30": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11620,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Oak bay 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 10652,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Oak bay 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 10652,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Oak bay 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 10652,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Oak bay 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 10652,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Oak bay 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 10652,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Oak bay 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 10652,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Oak bay 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 10652,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Night glass 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Night glass 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Night glass 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Night glass 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Night glass 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Night glass 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Night glass 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | End Oak bay": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 8968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | End Night glass": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 12,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Clustered jamb 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2516,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Clustered jamb 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2516,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Clustered jamb 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2516,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Clustered jamb 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2516,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Clustered jamb 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2516,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Clustered jamb 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2516,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Clustered jamb 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2516,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Clustered jamb 08": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2516,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Window stop": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3020,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | End bulkhead 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 34160,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | End bulkhead 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 34160,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Port forward": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 18460,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Port aft": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 24896,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Passage casing": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1772,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Passage lining": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 18520,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Lined deck and overhead": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 20280,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 08": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 15": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 16": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 17": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 18": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 19": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 20": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 21": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 22": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 23": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 24": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 25": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 26": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 27": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 28": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 29": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 30": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 31": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 32": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 33": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 34": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 35": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 36": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 37": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 38": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 39": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 40": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 41": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 42": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 43": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 44": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 45": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 46": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 47": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Coffer 48": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2120,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 08": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Scroll sconce 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 3630,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 08": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Sconce opal 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 700,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Four arm pendant 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 9084,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Four arm pendant 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 9084,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Four arm pendant 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 9084,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Pendant opal 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2000,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Pendant opal 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2000,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Pendant opal 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 2000,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pressed cloth 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 73968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pressed cloth 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 44490,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pressed cloth 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 44490,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Hero glass": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 21312,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Wine": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6624,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 24312,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 08": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 15": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 16": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 18": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 19": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Serviette 20": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4524,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 08": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 15": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 16": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 17": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 18": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 19": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Water goblet 20": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4736,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 08": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 15": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 16": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 17": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 18": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 19": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 20": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 21": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 22": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 23": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Distant 24": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 4704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 15": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 16": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 17": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 18": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 19": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 20": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 21": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 22": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 23": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Distant 24": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 968,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 15": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 16": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 17": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 18": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 19": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 20": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 21": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 22": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 23": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Distant 24": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 672,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 07": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 10": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 12": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 13": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 15": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Distant 16": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 936,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Close 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 28224,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Close 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 28224,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Close 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 28224,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Close 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 28224,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Close 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 28224,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Plate Close 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 28224,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Close 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1680,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Close 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1680,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Close 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1680,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Close 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1680,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Close 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1680,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Fork Close 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1680,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Close 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1344,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Close 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1344,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Close 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1344,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Close 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1344,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Close 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1344,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Knife Close 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1344,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Close 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1872,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Spoon Close 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1872,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Cruet | Table cruet": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6956,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Cruet | Table cruet.001": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6956,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Cruet | Table cruet.002": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6956,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Cruet | Posy blush": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11384,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Cruet | Posy ivory": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 11384,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Wire | Closing flap.001": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 7816,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Wire | Rule.001": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 192,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Wire | Hairline.001": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 192,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Roll Close 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1904,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Roll Distant 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1904,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Drop 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6360,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Rail 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 756,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Drop 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6360,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Rail 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 756,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Drop 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6360,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Rail 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 756,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Drop 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6360,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Rail 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 756,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Drop 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 6360,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Rail 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 756,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pour 01": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 896,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pour 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pour 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1024,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pour 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 960,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pour 09": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 832,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pour 11": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 704,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pour 14": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 1024,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Service | Pour 18": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 832,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Band 02": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 440,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Band 03": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 440,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Band 04": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 440,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Band 05": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 440,
+    "subdivision": {},
+    "visibility_mismatch": []
+  },
+  "Saloon | Band 06": {
+    "type": "MESH",
+    "revised": false,
+    "tri": 440,
+    "subdivision": {},
+    "visibility_mismatch": []
+  }
+}

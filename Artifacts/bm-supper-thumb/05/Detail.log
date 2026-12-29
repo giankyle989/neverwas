@@ -1,0 +1,13 @@
+00:02.094  blend            | Read blend: "D:\GameDev\neverwas\art\blender\bm-supper-thumb\Marta-Saloon-Thumb-05.blend"
+verified 45848 D:\GameDev\neverwas\art\blender\bm-supper-thumb\Marta-Saloon-Thumb-05.blend Supper Thumb 05 False
+render Grip 39.497398376464844 6
+00:16.110  render           | Saved: 'D:\GameDev\neverwas\Artifacts\bm-supper-thumb\05\Detail-Grip.png'
+finished D:\GameDev\neverwas\Artifacts\bm-supper-thumb\05\Detail-Grip.png 13.479642000049353
+saved D:\GameDev\neverwas\Artifacts\bm-supper-thumb\05\gray-Detail-Grip.png
+render Seat 23.458057403564453 6
+00:20.969  render           | Saved: 'D:\GameDev\neverwas\Artifacts\bm-supper-thumb\05\Detail-Seat.png'
+finished D:\GameDev\neverwas\Artifacts\bm-supper-thumb\05\Detail-Seat.png 4.8051818999229
+saved D:\GameDev\neverwas\Artifacts\bm-supper-thumb\05\gray-Detail-Seat.png
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

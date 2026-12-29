@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before Midnight · Marta’s grip</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#100f0e;color:#fbefdc;font:15px/1.4 system-ui,sans-serif;max-width:1820px;width:94%}
+header,nav,footer,.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,nav,footer{justify-content:space-between}
+header{margin:1.5rem 0 .9rem}h1{font:normal clamp(1.5em,3vw,2.5em)/1.2 Georgia,serif;margin:0}small{font-size:.8em;letter-spacing:.21em;color:#d6b380;text-transform:uppercase}
+button,a{background:none;border:1px solid #56483b;color:#f5e5ce;border-radius:5px;padding:9px 13px;cursor:pointer;text-decoration:none;font:inherit}
+button:hover,a:hover{background:#37312a}button[aria-pressed=true]{background:#f4d5a3;color:#211b14;border-color:#f4d5a3}
+:focus-visible{outline:3px solid #78cce5;outline-offset:3px}
+main{position:relative;width:min(100%,calc((100dvh - 252px)*16/9));min-width:min(100%,550px);margin:16px auto;aspect-ratio:16/9;overflow:hidden;background:#090807}
+main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#split{position:absolute;inset:0;cursor:ew-resize;touch-action:pan-y;user-select:none}
+#split:before{content:"";position:absolute;left:var(--pos);height:100%;border-left:2px solid white;box-shadow:0 0 4px #000}
+#split:after{content:"↔";font-size:22px;position:absolute;left:var(--pos);top:84%;transform:translate(-50%,-50%);color:#2a211b;background:white;width:42px;line-height:42px;border-radius:50%;text-align:center}
+#split:focus-visible{outline-offset:-4px}
+aside{position:absolute;top:10px;background:#000a;padding:4px 10px;border-radius:3px;letter-spacing:.1em}aside:first-child{left:10px}aside+aside{right:10px}
+footer{margin-bottom:20px;color:#c9bfb1}#actions{margin-left:auto}
+@media(max-width:750px){body{font-size:13px}button,a{padding:8px 10px}#actions{margin:0}}
+</style>
+<header><div><small>Neverwas &nbsp; / &nbsp; Before Midnight</small><h1>Marta’s grip</h1></div><span>Blender Cycles &nbsp;·&nbsp; CPU &nbsp;·&nbsp; 1920 × 1080</span></header>
+<nav aria-label="Review controls"><div class="group" id="shots"></div><div class="group" id="actions"></div></nav>
+<main id="stage"><img id="now" alt=""><img id="old" alt="" hidden><div id="split" role="slider" aria-label="Amount of R2 visible" aria-valuemin="0" aria-valuemax="100" tabindex="0" hidden><aside>R2</aside><aside>Revised</aside></div></main>
+<footer><span id="hint" aria-live="polite"></span><a id="full" target="_blank" rel="noopener">Full resolution ↗</a></footer>
+<script>
+const frames=[["Grip", "../../bm-supper-r2/14/Final-Grip.png", "../14/Final-Grip.png"], ["Listener", "../../bm-supper-r2/14/Final-Listener.png", "../14/Final-Listener.png"], ["Seated view", "../../bm-supper-r2/14/Final-Seat.png", "../14/Final-Seat.png"]];
+const $=s=>document.getElementById(s);
+let shot=0,mode=2,position=50;
+function choices(id,labels,action){
+  return labels.map((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{action(i);show()};$(id).append(b);return b})
+}
+const views=choices('shots',frames.map(f=>f[0]),i=>{shot=i;});
+const modes=choices('actions',['R2','Compare','Revised'],i=>{mode=i});
+function slide(p){
+  position=Math.min(100,Math.max(0,p));$('stage').style.setProperty('--pos',position+'%');$('split').setAttribute('aria-valuenow',Math.round(position))
+}
+function show(){
+  const [name,a,b]=frames[shot], compare=mode===1;
+  views.forEach((v,i)=>v.setAttribute('aria-pressed',i===shot));
+  modes.forEach((m,i)=>{m.setAttribute('aria-pressed',i===mode);m.hidden=i===0&&!a;if(i===1)m.textContent=a?'Compare':'Compare seated view'});
+  $('now').src=$('full').href=mode===0?a:b;
+  $('now').alt=name+(mode===0?' R2':' Revised');
+  $('old').hidden=$('split').hidden=!compare;
+  if(compare){$('old').src=a;$('old').alt=name+' R2';slide(position)}
+  $('hint').textContent=compare?'Drag the divider or focus it and use the arrow keys. Full resolution opens the revised frame.':name+' · '+(mode===0?'R2':'Revised')+' · '+(a?'Matched camera':'Additional view')+' · Use 1 for R2 and 2 for the revised grip';
+}
+const divider=$('split');
+const move=e=>slide((e.clientX-divider.getBoundingClientRect().left)/divider.clientWidth*100);
+divider.onpointerdown=e=>{divider.setPointerCapture(e.pointerId);move(e)};
+divider.onpointermove=e=>{if(divider.hasPointerCapture(e.pointerId))move(e)};
+divider.onkeydown=e=>{const p={ArrowLeft:position-2,ArrowRight:position+2,Home:0,End:100}[e.key];if(p!==undefined){e.preventDefault();slide(p)}};
+window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  if(e.key==='1'||e.key==='2'){mode=e.key==='1'?0:2;show()}
+});
+for(const [,a,b] of frames){for(const url of [a,b]){const image=new Image();image.src=url}}
+show();
+</script></html>

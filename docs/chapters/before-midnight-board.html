@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before Midnight • Sightlines</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#252e33;background:#e3ded3;font:16px/1.42 Georgia,serif}
+nav,section{max-width:1380px;margin:auto;padding:1em 3vw}
+nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+nav{background:#192831;color:#fff8e8}
+a{color:inherit;text-underline-offset:4px}
+b,nav,small,button{font:600 .79rem/1.3 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.1em}
+button{padding:.6em;color:inherit;border:1px solid currentColor;background:transparent;cursor:pointer}
+button[aria-pressed=true]{background:white;color:#111}
+section{margin-bottom:1em;background:#f9f6ee;padding-block:2em}
+header{border-top:3px double #785233;padding-top:1em}
+h1,h2{margin:.25em 0 .35em;font-weight:400;font-size:clamp(2em,4vw,3.7em);line-height:1.1}
+b,small{color:#824031}
+article{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
+figure{margin:0 0 1.2em}
+figure svg{display:block;width:100%;background:#1e2a34}
+figcaption{padding-top:.45em}
+figcaption b{margin-right:.65em}
+footer{border-top:1px solid #9c977e;padding-top:.85em;color:#465359}
+.mono figure svg{filter:grayscale(1)}
+@media(max-width:760px){article{grid-template-columns:1fr;gap:0}}
+@page{size:A4 portrait;margin:11mm}
+@media print{
+ body{background:white;font-size:9pt;print-color-adjust:exact}
+ nav{display:none}
+ section{break-before:page;margin:0;padding:0;background:white}
+ section:first-child{break-before:auto}
+ article{grid-template-columns:1fr 1fr;gap:3mm}
+ h1,h2{font-size:22pt}
+ b,small{font-size:8pt}
+}
+</style>
+<nav aria-label="Sheet index">
+<strong>NEVERWAS &nbsp; / &nbsp; Before Midnight</strong>
+<a href="#seat">Supper</a><a href="#aisle">Doorway</a><a href="#watch">Deck</a>
+<a href="#loss">Afterwards</a><a href="#scale">Detail</a>
+<button type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed',document.body.classList.toggle('mono'))">Grayscale</button>
+</nav>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<linearGradient id="saloon" x2="0" y2="1"><stop stop-color="#402920"/><stop offset=".48" stop-color="#c28c5b"/><stop offset="1" stop-color="#2b2221"/></linearGradient>
+<linearGradient id="pale" x2=".8" y2=".25"><stop stop-color="#ab886a"/><stop offset=".4" stop-color="#fff2d6"/><stop offset=".75" stop-color="#e7cfaa"/><stop offset="1" stop-color="#b38a6d"/></linearGradient>
+<linearGradient id="sun" x2=".75" y2=".5"><stop stop-color="#fffedf"/><stop offset="1" stop-color="#8ba2a4"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#080f1c"/><stop offset=".44" stop-color="#435965"/><stop offset=".45" stop-color="#172733"/><stop offset="1" stop-color="#09131c"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#fffac9"/><stop offset=".22" stop-color="#ffcd75" stop-opacity=".7"/><stop offset="1" stop-color="#ffb85a" stop-opacity="0"/></radialGradient>
+<radialGradient id="edge" r=".72"><stop offset=".6" stop-color="#120f18" stop-opacity="0"/><stop offset="1" stop-color="#100f1a" stop-opacity=".45"/></radialGradient>
+</defs></svg>
+<main></main>
+<noscript>Enable JavaScript to draw these inline vector studies.</noscript>
+<script>
+const pale='url(#pale)',ink='#15212c',milk='#f4e5c9',skin='#e5ac79',hair='#362320',gold='#d3a467',wine='#712f38'
+const path=(d,c,s='none',w=1)=>`<path d="${d}" fill="${c}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`
+const line=(d,c=ink,w=2)=>path(d,'none',c,w)
+const box=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`
+const oval=(x,y,rx,ry,c,s='none',w=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${s}" stroke-width="${w}"/>`
+const group=(x,y,k,d,t='')=>`<g transform="translate(${x} ${y}) scale(${k}) ${t}">${d}</g>`
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const lamp=(x,y)=>oval(x,y,74,74,'url(#lamp)')+line(`M${x} 0V${y-10}`,hair,3)+oval(x,y,19,11,'#fff7cb','#9c6d40',2)+oval(x,y+12,3,3,gold)
+function saloon(day=false){
+ return box(0,0,640,360,day?'url(#sun)':'url(#saloon)')+
+ repeat(9,i=>group(i*83-18,0,1,
+ box(0,46,70,156,day?'#c4b298':'#785036')+box(5,52,60,141,day?'#ece0c5':'#a97650')+
+ (i<2||i>=6?box(9,64,52,115,day?'#fcffee':'#263642')+line('M35 64V179M9 118H61','#72513b',4):'')+
+ box(71,36,10,196,day?'#faf2d9':'#cb9b6e')+box(67,38,19,10,gold)+line('M76 39L120 0','#6d513d',4)))+
+ box(0,27,640,6,'#986642')+box(0,37,640,2,gold)+
+ path('M210 206H392L730 360H-170Z',day?'#86715d':'#50372f')+
+ repeat(11,i=>group(12+i*62,137+i%3*7,1,oval(0,0,12,15,'#49332a')+path('M-24 60L-20 22L0 9L20 22L29 60Z',i%3?'#3c3430':'#836751')))+
+ box(0,193,640,12,day?'#fff8dc':pale)+lamp(286,45)+lamp(551,69)+lamp(124,61)
+}
+// Each figure is anchored at the crown. The same pose, hair mass and outline survive the detail switch.
+function face(role,look=0,fine=false){
+ const short=['diner','Tomas','Ellis','Will','waiter'].includes(role),h=role==='Lina'?'#623221':hair
+ const style=short?'M-18 25Q-26 -9 0 2Q21 -3 18 24L12 12Q5 16 -12 11Z':
+ role==='Lina'?'M-18 32Q-34 21 -20 7Q-12 -9 5 -4Q31 -7 22 28L13 13Q-2 21 -11 12Z':
+ 'M-19 31Q-31 23 -20 5Q-13 -5 3 0Q23 -5 22 30Q16 14 9 10Q0 19 -15 15Z'
+ return (short?'':oval(role==='Cécile'?19:9,role==='Cécile'?32:7,13,12,h))+
+ box(-10,34,20,20,'#be8058')+oval(0,23,18,23,skin)+
+ path('M-16 14Q-13 41 8 44Q-13 54 -18 22Z','#b87050')+path(style,h)+
+ group(look*6,0,1,line('M-11 23l6 1M4 24l6 -1','#33241e',2.5)+
+ path('M0 24l-3 8h5','#ae694c')+line('M-4 36H4','#84402e',1.6)+
+ (role==='diner'?path('M-11 36Q-4 29 0 34Q6 29 11 36L0 35Z',hair):'')+
+ (fine?line('M-12 20l8 -2M3 18l8 1M-4 38h6','#703a2d',1)+oval(-7,24,1,1,milk)+oval(7,24,1,1,milk):''))+
+ (fine?line('M-16 9Q-10 2 -4 5M1 9Q9 3 14 8','#9b6440',1.4):'')+
+ (role==='Will'?oval(0,5,28,9,ink)+box(-20,6,40,6,milk)+oval(0,14,20,4,ink):'')
+}
+const palm=path('M-6 3L-11 -8L-16 -15Q-19 -22 -11 -17L-7 -12L-10 -28Q-9 -33 -6 -30L-3 -17L-3 -34Q0 -39 2 -33L2 -17L5 -31Q9 -35 9 -29L7 -14L12 -25Q16 -28 15 -21L11 -7L6 3Z',skin,'#693e2a',1)
+function person(role,x,y,k,{pose='',look=0,belt=false,fine=false,flip=false,coat=false,retreat=false}={}){
+ const lina=role==='Lina',cec=role==='Cécile',marta=role==='Marta',white=role==='white'
+ const c=white?pale:lina?(coat?'#754134':'#9c513b'):cec?'#66725e':marta?'#344e63':role==='Ellis'?'#473c36':ink
+ const shoulder=lina||white?'Q-47 40 -27 49':'L-47 58'
+ const shape='M-44 102L-48 78'+shoulder+'L-13 46L15 46L46 58L49 78L36 141L'+(lina?'41 153':'51 199')+'H-49L-35 142Z'
+ const arm=pose==='beckon'?'M-33 71L-64 104L-91 72':'M-33 71L-65 91L-77 29'
+ return group(x,y,k,
+ path('M-35 136H35L44 282H8L0 196L-4 282H-43Z',ink)+
+ (lina||cec||white||marta?path('M-34 113L36 113L66 279H-64Z',white?pale:'#433b3e'):'')+
+ path(shape,c,'#968574',1.5)+line((pose||retreat||role==='diner'?'':'M-31 71L-38 112L-42 163')+'M34 70L41 108L47 162',c,21)+
+ path(cec?'M-41 54L-14 43L0 65L14 43L42 54L0 91Z':marta?'M-17 41H17L15 58L0 69L-16 58Z':'M-18 48L0 54L18 48L0 82Z',milk)+
+ line('M-27 56L0 92L24 56M0 92V146',white?'#af926d':'#948067',1.5)+
+ (fine?repeat(4,i=>oval(5,95+i*13,2,2,gold))+line('M-34 66L-26 126M23 78L23 133M-24 136L-11 139','#b19b80',1.5):'')+
+ (cec?line('M-27 66L26 142',hair,6)+box(10,131,44,38,hair)+box(26,142,10,6,gold):'')+
+ (belt?path('M-41 56L-17 53L-9 118H10L18 53L41 56L35 143H-34Z','#d9c9ad','#948574',2)+line('M-38 92H37M-36 126H35','#735f4f',5):'')+
+ (retreat?box(-12,32,24,14,skin)+oval(-3,24,23,23,hair)+oval(13,22,14,14,hair)+
+ line('M-22 68L-37 122L-64 135',c,20)+oval(-70,137,11,8,skin):face(role,look,fine))+
+ (pose?line(arm,'#aa9277',24)+line(arm,c,21)+
+ (pose==='beckon'?path('M-96 78L-110 68L-118 68Q-124 61 -113 60L-92 58L-101 51Q-105 43 -98 45L-80 55L-83 68Z',skin):
+ group(-77,27,1,box(-11,-4,22,10,milk)+(fine&&lina?line('M-11 1l5 -4l6 5l5 -5l6 4',hair):'')+palm,pose==='wave'?'rotate(-24)':'')):''),flip?'scale(-1 1)':'')
+}
+function waiter(close){
+ return group(close?59:83,close?27:91,close?1:.52,
+ path('M-23 114H24L16 186L-12 255H-32L-12 172Z',ink)+path('M-22 115H18L7 175L32 228L12 238L-19 180Z','#2c2a2c')+
+ oval(-27,255,16,8,ink)+oval(26,234,16,7,ink)+
+ path('M-14 46L-40 59L-52 156L-38 160L-25 91L-30 148L0 135L28 147L30 100L46 126L74 92L55 84L48 96L36 61L14 46Z',pale,hair)+
+ face('waiter')+path('M-13 48L13 57V48L-13 57Z',ink)+oval(62,87,14,6,skin)+
+ oval(66,51,4,5,gold)+path('M28 81Q31 55 66 55Q101 55 104 81Z','url(#sun)',hair,2)+line('M46 73Q48 63 60 62','white',4)+oval(66,82,52,4,ink,gold,2))
+}
+function glass(x,rotation=0,y=258){
+ return group(x,y,1,
+ oval(0,0,15,3,'#9b8064',milk,2)+line('M0 -1V-30',hair,5)+line('M0 -1V-30',milk,3)+
+ path('M-15 -73Q-20 -39 0 -29Q20 -39 15 -73Z','#fff4de44','#765039',3)+
+ path(rotation===-84?'M-14 -71L-9 -71L-8 -39Q-16 -46 -14 -71Z':rotation?'M-15 -64L15 -51Q13 -36 0 -32Q-16 -41 -15 -63Z':'M-15 -58H15Q14 -38 0 -32Q-14 -40 -15 -58Z',wine)+
+ oval(0,-73,15,3,'#fff5db55',milk,2)+line('M-12 -69L-12 -55M13 -66L12 -48',milk,2),'rotate('+rotation+')')
+}
+function seat(state){
+ const reset=state==='return',turn=!reset&&state!=='step',wet=state==='spill',move=state==='move'
+ return saloon()+waiter(!reset)+
+ person('white',222,wet?58:86,1.26,{look:-1})+
+ path('M70 360Q96 218 179 212Q228 215 275 276L274 360Z',pale,'#a88160',2)+
+ line('M186 216Q145 275 145 360','#85694d',2)+
+ path('M124 360Q134 265 174 221Q116 264 96 360Z','#8b644533')+
+ person('diner',409,68,1.46,{look:turn?-1:1,fine:true})+
+ person('Marta',552,47,1.64,{look:reset?0:-1,fine:true})+
+ group(548,186,1,box(-40,-21,80,43,'#ebce9e')+line('M0 -21V22M-40 -21L0 4L40 -21','#9f744e',1)+oval(-41,6,16,14,skin)+oval(41,6,16,14,skin))+
+ path('M184 360Q212 174 672 224V360Z','#dfd1b4','#927450',3)+
+ oval(302,352,82,44,pale,gold,4)+oval(302,352,68,32,'#f6ead5','#a98a58',1.5)+
+ line('M204 360L232 306M227 303L237 286M232 306L242 289M237 309L247 292M227 303L237 309M410 353L398 286','#6b5b4a',3)+
+ (turn?path('M366 150Q318 162 318 205Q318 218 340 224L395 210L388 178L356 187L385 161Z','#333139','#c79465',2)+line('M390 182L395 208',milk,9)+oval(420,191,27,12,skin):
+ line('M365 169L358 207L398 214','#282834',28)+line('M398 202L395 226',milk,8)+oval(423,217,23,11,skin))+
+ (wet?path('M237 270Q213 265 198 287L179 317L175 305L159 344L163 296L156 288L176 281Q200 253 237 264Z',wine)+oval(145,311,5,10,wine)+oval(153,273,5,5,wine):'')+
+ glass(move?359:302,wet?-84:state==='tip'?-24:0,move?295:258)
+}
+function desk(open){
+ return saloon()+box(34,42,182,235,'#382921')+box(44,51,162,221,open?'#dabc89':'#865734')+
+ (open?path('M44 51L129 81V227L44 272Z','#75482c')+oval(118,147,6,6,gold):box(53,65,144,65,'#523624')+oval(187,155,6,6,gold))+
+ person('Ellis',461,49,1.38)+lamp(339,58)+
+ path('M166 190H583L694 346H52Z','#452b21',gold,4)+box(51,346,589,14,hair)+
+ group(430,214,1,box(0,0,106,66,'#976548')+box(0,-5,106,65,milk)+line('M29 11H74M14 22H92M14 30H92M14 38H92',hair,2))+
+ group(open?288:223,open?126:223,1,path('M0 0H109L125 70H-13Z',pale)+repeat(6,i=>box(11,10+8*i,85,2,'#846245')),open?'rotate(-24)':'')
+}
+function wave(day,answer=false,fine=false){
+ return saloon(day)+box(345,53,144,170,hair)+box(356,62,122,161,day?'#635950':'#775337')+
+ person('Tomas',420,121,.33,{pose:!day||answer?'wave':'',look:-1,fine})+
+ path('M0 224L187 199L295 360H0Z',day?'url(#sun)':pale)+
+ person('Lina',145,88,1.22,{pose:day||answer?'wave':'',flip:true,look:-1,fine})+
+ person('Cécile',581,102,1.06,{look:-1,fine})+
+ path('M0 290Q168 230 341 330L354 360H0Z',day?'#edead5':'#e5c9a1')+
+ oval(115,300,71,22,milk,gold,3)+oval(115,300,52,14,'#d5b995')
+}
+function night(){
+ return box(0,0,640,360,'url(#sky)')+
+ repeat(62,i=>oval(i*173%640,i*i*47%133,1,.7,'#edf3f280'))+
+ repeat(25,i=>box(i*147%640,173+i*41%181,26+i%18,1,'#a5cad026'))
+}
+function wake(slow){
+ return night()+path('M0 100L270 168L0 338Z','#131b24')+
+ path('M0 326L265 169L0 355Z','#7c9eaa')+
+ group(246,181,slow?.45:1,
+ path('M-1 0Q127 20 357 -13Q258 12 73 25L106 28L-50 48Z','#8da9ad')+
+ line('M-42 31L74 14L51 10L241 0M84 20L210 9','#d3e4df',3))+
+ line('M0 14L268 165M0 73L268 169M64 52V264M148 98V211M215 138V187','#816d57',6)+
+ line('M0 14L268 165','#f3c784',2)
+}
+function rail(){
+ return night()+path('M0 263H640V360H0Z','#43505a')+
+ line('M0 227H640M0 264H640M48 227V285M596 227V285','#a9aa99',5)+
+ line('M65 263V74Q65 16 120 16H150M575 263V74Q575 16 520 16H496','#868d88',12)+
+ line('M144 19V269M500 19V269','#d6bf9c',3)
+}
+function opening(mode,fine=false){
+ const stop=mode==='stop',gone=mode==='gone'
+ return rail()+(gone?'':path('M89 171Q300 192 537 166L501 243H136Z','#bd9868','#f6e4c2',5)+line('M106 199Q320 220 526 195','#705540',3))+
+ (gone?'':person('Will',379,91,.96,{pose:stop?'stop':'beckon',look:-1,flip:stop,fine}))+
+ person('Tomas',551,98,1.32,{look:-1,belt:true,fine})+
+ person('Marta',stop?146:103,84,1.3,{look:1,belt:true,fine,retreat:!stop})+
+ person('guest',4,111,1.16,{belt:true})
+}
+function crowd(split,fine=false){
+ return night()+box(0,60,640,195,'#53616a')+box(0,255,640,105,'#35424d')+
+ repeat(9,i=>box(20+i*76,60,2,193,'#879593'))+box(209,163,243,63,'#745644')+
+ repeat(4,i=>box(210,171+i*14,240,3,'#bf9464'))+
+ person('Lina',split?103:237,87,1.2,{look:1,belt:true,coat:true,fine})+
+ person('Tomas',split?534:379,69,1.27,{look:-1,belt:true,pose:split?'wave':'',fine})+
+ repeat(3,i=>person('guest',split?209+i*82:[4,566,641][i],113-i%2*22,1.43,{look:i%2?1:-1,belt:true}))
+}
+function arrivals(search){
+ return saloon(true)+box(259,55,186,251,'#544a40')+box(270,67,164,230,'#d9ded5')+
+ repeat(3,i=>person('guest',295+42*i,124+i*4,.5,{coat:true,look:-1}))+
+ person('Lina',174,72,1.23,{look:1,coat:true,pose:search?'':'wave',flip:!search})+
+ person('Cécile',519,79,1.22,{look:-1})
+}
+function landing(reunited){
+ return night()+box(0,12,350,242,'#35434b')+
+ repeat(17,i=>box(0,17+13*i,338,5,'#67737a'))+box(0,251,640,109,'#50443c')+
+ repeat(5,i=>box(350,193+i*13,290,14,i%2?'#594539':'#998772'))+
+ repeat(3,i=>box(337+141*i,165,12,156,'#332c28')+oval(343+141*i,164,11,11,gold))+
+ (reunited?person('Lina',435,97,1,{belt:true,coat:true,look:1})+person('Tomas',550,80,1.02,{belt:true,look:-1}):'')+
+ person('Cécile',196,94,1.04,{belt:true,look:1})
+}
+function sheet(id,title,number,note,rows){
+ const heading=id==='seat'?'h1':'h2'
+ document.querySelector('main').insertAdjacentHTML('beforeend',
+ '<section id="'+id+'"><header><small>Before Midnight &nbsp; / &nbsp; The Reply · r12</small><small>'+number+'</small></header>'+
+ '<'+heading+'>'+title+'</'+heading+'>'+
+ rows.map(([a,b,c,d],i)=>'<article>'+[[a,b],[c,d]].map(([label,drawing],j)=>
+ '<figure><svg viewBox="0 0 640 360" aria-hidden="true">'+drawing+
+ box(0,0,640,360,'url(#edge)')+'</svg><figcaption><b>0'+(i+1)+(j?'b':'a')+'</b>'+label+'</figcaption></figure>').join('')+'</article>').join('')+
+ '<footer>'+note+'</footer></section>')
+}
+sheet('seat','The turn at supper','B07 &nbsp; / &nbsp; 01 of 05',
+ 'Seated study · The tray ends at x 177. The bowl starts near x 286 and the sleeve reaches x 318 on the 640-unit drawing. Test the depth in blockout with a 16 cm glass, a tray about four bowls across and a reach under 0.8 m. Keep captions clear of the spill.',
+ [
+ ['The waiter steps through the left aisle. The diner sits behind the full glass.',seat('step'),
+ 'Hold before the tip. The diner turns left. His elbow meets the right side of the bowl. The tray stays high and clear.',seat('touch')],
+ ['The glass tips toward the seam. Follow the foot above the plate.',seat('tip'),
+ 'The woman rises. Wine runs onto the folded skirt beyond the linen edge.',seat('spill')],
+ ['Watch or skip to this seat. Marta looks up over her wire. The skirt is clean and the live turn has yet to start.',seat('return'),
+ 'Move the glass toward you. The same elbow passes behind it. The skirt stays dry.',seat('move')]
+ ])
+sheet('aisle','What travels down the aisle','B08 &nbsp; / &nbsp; 02 of 05',
+ 'T to S · Trial a 75° horizontal view over 9 m. Keep the doorway clear of the service turn. Repeat the view in daylight on sheet 04. At R keep the sky and exposure fixed. The captain stays offscreen. Ask the steward for the order if you miss the change.',
+ [
+ ['At the desk the door is shut. A loose list lies to the left of the spare menu.',desk(false),
+ 'A draught catches the list as the door opens. The spare stays under the lamp.',desk(true)],
+ ['At supper Tomas raises his hand in the far doorway. Lina looks over and waits.',wave(false),
+ 'Lina raises her cuff to answer. Cécile sees the exchange from the right.',wave(false,true)],
+ ['Aft from the port rail. Only the ship breaks the surface. The long wake persists while speed holds.',wake(false),
+ 'After a timely order takes effect the wake draws in. A delayed report back to you leaves this view unchanged.',wake(true)]
+ ])
+sheet('watch','Who saw the invitation?','B08 &nbsp; / &nbsp; 03 of 05',
+ 'W to R · Trial 3 m to Will. Keep his palm against the water and apart from the falls. At the bend follow the posts. Once the screen cuts contact, ask the family downstairs what they saw. Check the next opening in person.',
+ [
+ ['00:40 · Will stops Tomas with an upright palm. Marta sees the stop.',opening('stop'),
+ 'Will crooks his arm to invite others. Marta has turned away and the families follow her left.',opening('call')],
+ ['00:43 · Lina and Tomas can still reach each other by the bench.',crowd(false),
+ '00:44:40 · A stream of coats divides them. Tomas signals toward the wall.',crowd(true)],
+ ['A current call. Bring the party back while the boat is alongside and check admission.',opening('call'),
+ 'Too late for this boat. The empty space between the falls shows what an old invitation costs.',opening('gone')]
+ ])
+sheet('loss','The people who come back','B08 &nbsp; / &nbsp; 04 of 05',
+ 'Alternative outcomes · At reception the player survived. If the player dies, the later account carries the news. The setting and timing of reception are provisional. Breakfast follows prevention alone. The player can leave before the reply.',
+ [
+ ['On the landing Cécile waits by the brass caps. The screen hides the rail.',landing(false),
+ 'Once they meet, Tomas can introduce them. Ask both women before assuming company.',landing(true)],
+ ['Honest goodbye. Lina shows Cécile how long she made him wait.',arrivals(false),
+ 'False promise. Lina scans the arrivals for Tomas. In both accounts the women boarded together and Tomas died.',arrivals(true)],
+ ['Safe crossing. Lina reached breakfast first. This time she waves and Tomas lets her wait.',wave(true),
+ 'Tomas finally answers from the same doorway. Nobody has had to board a boat.',wave(true,true)]
+ ])
+sheet('scale','How much detail carries?','B09 &nbsp; / &nbsp; 05 of 05',
+ 'Tentative · Keep the high collar, coat length and hand outlines at distance. Try finer eyes and seams close up. Repeat muted and in grayscale at 720p and 1080p with captions, turning bodies and partial occlusion. These drawings establish staging only. Leave the live R05 comparison open.',
+ [
+ ['Warm · Lina’s short jacket and lifted cuff face Tomas’s square shoulders. Cécile has a low knot and a wide collar.',wave(false,true),
+ 'Same supper pose. Added eyelids, hair lines, seams and cuff pattern. Check the distant answer before keeping the trim.',wave(false,true,true)],
+ ['Cold · Marta’s high collar and pinned hair rise above the belt. Keep Will’s hand clear of the rope.',opening('stop'),
+ 'Same distance and light. Small face marks and seams must leave the stop gesture stronger than the uniform.',opening('stop',true)],
+ ['Day · Compare Lina’s open hand with the plate below. Tomas waits against the opening.',wave(true),
+ 'Same breakfast pose. Test whether the eyes explain the wait before Tomas lifts his arm.',wave(true,false,true)]
+ ])
+</script>
+</html>

@@ -1,0 +1,1 @@
+Marta-Saloon-Thumb-05.blend e3128bf8. Stages 05–08 and 11 measured and captured on the same source. Review matched Grip and Seat crops in neutral and evening light. Only the two hands may differ from R2-14. Continue with preserved counts, then save 14 and reopen for full Cycles views. This intermediate retains R2 output settings. Use frames.py with assigned paths.

@@ -1,0 +1,18 @@
+{
+  "path": "D:\\GameDev\\neverwas\\art\\blender\\bm-supper-thumb\\Marta-Saloon-Thumb-14.blend",
+  "sha256": "c152325e70d8074c9be391c81ac8487a75421ebeca02ea4e14b56cade795f90d",
+  "scene": "Supper Thumb 14",
+  "pid": 44452,
+  "frame": 1,
+  "collection": "Supper R2",
+  "camera": "Seat",
+  "device": "CPU",
+  "dirty": false,
+  "version": "5.3.1",
+  "engine": "CYCLES",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "samples": 16
+}

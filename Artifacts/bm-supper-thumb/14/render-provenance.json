@@ -1,0 +1,49 @@
+{
+  "source": "c152325e70d8074c9be391c81ac8487a75421ebeca02ea4e14b56cade795f90d",
+  "pid": 65476,
+  "device": "CPU",
+  "frames": [
+    {
+      "image": "Final-Grip.png",
+      "sha256": "3814c5f283fb8c3c4edaa6a839b6439c6590ea5b748e34b258cc77304723eb80",
+      "camera": "Grip",
+      "samples": 16,
+      "log": "Final.log",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "grayscale": "gray-Final-Grip.png",
+      "gray_sha256": "d84d78f8ae0ad44e4c1511c4cfd605f7ac8662af8fa41884aa4b7e70f4f1e949",
+      "reference_sha256": "b0dfb43ce4ea57a577e36b0842d5c52b15121e51a4bce2a4782d55c47b0963e8"
+    },
+    {
+      "image": "Final-Listener.png",
+      "sha256": "721da498b543a73176ff91507c3750772cdc729664decb7e7347e0ac8cfc266b",
+      "camera": "Listener",
+      "samples": 16,
+      "log": "Final.log",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "grayscale": "gray-Final-Listener.png",
+      "gray_sha256": "dde7704418f58f95be52819df98f613219018d781da1efbc80e5f70b61abf017",
+      "reference_sha256": "f454c5ae8f32d8ec3e7b4079997cd15a8b519e473b88555bb7fe8045d664fbb8"
+    },
+    {
+      "image": "Final-Seat.png",
+      "sha256": "1705e4d7b5c741d465fe28426eaa14b45cc6562c36e9bb32e7d0bc72227b6fee",
+      "camera": "Seat",
+      "samples": 16,
+      "log": "Final.log",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "grayscale": "gray-Final-Seat.png",
+      "gray_sha256": "ef0dd9a86282792de056290ecce6b16abac025b2695aff4d181e765945ed59b6",
+      "reference_sha256": "e446413651a8f3f3890085f3ae67ea79feb206543114ae5f1034f78c1e89f322"
+    }
+  ]
+}

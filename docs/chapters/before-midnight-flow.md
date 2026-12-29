@@ -1,6 +1,6 @@
 # Before Midnight · The Reply
 
-**Design spoilers · [G01 r7, pitch A](phase-2-first.md#a--the-reply).** Can you change a memory? Can you change a voyage? If the ship strikes ice, who can you still help?
+**Design spoilers · [The Reply, pitch A](phase-2-first.md#a--the-reply).** Can you change a memory? Can you change a voyage? If the ship strikes ice, who can you still help?
 
 ## Six acts to a safe crossing
 
@@ -115,11 +115,11 @@ Marta wants to know if she should wake the others. Decide what you can honestly 
 
 The crew can check the sea now and request the next report or retrieve one already received. In this version the officer puts the *Mesaba* report before the captain. If he slows the ship and posts an extra watch in time, the wake shortens and a lookout spots the ice. **Even if the steward brings the reply late, the ship still clears the berg.**
 
-The [inquiry account](../planning/phase-2.md#what-the-captain-knows) places the report at 21:40 and impact at 23:40. The travellers, relay and captain’s change of mind are fictional. The last moment to act remains open.
+The [inquiry account](../planning/phase-2.md#what-the-captain-knows) places receipt in wireless at 21:40 and impact at 23:40. The travellers, relay and captain’s change of mind are fictional. The [trial clock](../planning/phase-2.md#a02--a-provisional-clock-for-the-warning) times the precaution separately from the messenger. Keep its provisional deadline hidden.
 
 ## Act 6 · An Ordinary Morning
 
-The berg disappears astern. At breakfast, Lina waves first. Tomas lets her wait. The steward complains about the delay, the woman travelling alone draws up a chair and Marta is finishing her reply. Join them or move on. A later account confirms safe arrival. [Keep this voyage or try again](#which-night-would-you-keep).
+The berg disappears astern. At breakfast, Lina waves first. Tomas lets her wait. The steward complains about the delay, the woman travelling alone turns a chair towards you and Marta is finishing her reply. Join them or move on. A later account confirms safe arrival. [Keep this voyage or try again](#which-night-would-you-keep).
 
 ## If the ship strikes ice
 
@@ -154,7 +154,7 @@ flowchart TD
     E -->|Changed rescue| K["Keep the rescue or retry"]
 ```
 
-You feel the scrape. Carry on from where you stand. The two moments below happen separately. You can help either group, both if time allows, or neither. If you follow Marta downstairs, you may never see the gap open beside Lina.
+You feel the scrape. Carry on from where you stand. The two moments below happen separately. You can help either group, both if time allows, or neither. If you follow Marta downstairs, you may never see the gap open beside Lina. Establish which rail the crew have actually opened. On this fictional approach the stairs lead away from that call. Elsewhere a crew member might send people down a deck to board.
 
 **5 · Marta’s retreat · 8 seconds.** Marta saw Tomas turned away and missed the next invitation. As she turns back, call her to look again, ask the crewman to repeat his invitation or follow her. Once the crew withdraw the invitation they can no longer repeat it. At zero she rounds the bend and leads several families downstairs. A neighbour can relay a current invitation past the bend. A stale one may lead to an empty rail.
 

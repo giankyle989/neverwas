@@ -1,0 +1,17 @@
+00:02.094  blend            | Read blend: "D:\GameDev\neverwas\art\blender\bm-supper-thumb\Marta-Saloon-Thumb-14.blend"
+verified 65476 D:\GameDev\neverwas\art\blender\bm-supper-thumb\Marta-Saloon-Thumb-14.blend Supper Thumb 14 False
+render Grip 39.497398376464844 16
+02:13.250  render           | Saved: 'D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\Final-Grip.png'
+finished D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\Final-Grip.png 130.64394019998144
+saved D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\gray-Final-Grip.png
+render Listener 31.814891815185547 16
+04:04.219  render           | Saved: 'D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\Final-Listener.png'
+finished D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\Final-Listener.png 110.37314429995604
+saved D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\gray-Final-Listener.png
+render Seat 23.458057403564453 16
+05:49.859  render           | Saved: 'D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\Final-Seat.png'
+finished D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\Final-Seat.png 105.42080820002593
+saved D:\GameDev\neverwas\Artifacts\bm-supper-thumb\14\gray-Final-Seat.png
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit
