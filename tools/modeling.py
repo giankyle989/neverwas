@@ -125,6 +125,8 @@ def plan_lines(root, delivery, extras):
     names = {key: name for key, name, _, _ in rows(template)}
     selected = REQUIRED[delivery].union(extras)
     yield f"Quality | {delivery} | Required stages {' '.join(sorted(selected))} | docs/engineering/3d-modeling.md"
+    yield "Visual review | Compare each applicable checkpoint with its reference. Visible misses require Rework even after technical checks pass."
+    yield "Long sessions | Preserve the visual target. Save a versioned source and resume point before lengthy operations."
     if delivery == "refinement" and not extras:
         yield "Diagnosis only. Add affected --stage IDs before editing. Stage 14 alone cannot close a correction."
     for checkpoint, stages in CHECKPOINTS.items():

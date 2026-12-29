@@ -10,6 +10,12 @@ Set tolerances before dispatch. Use **Pass**, **Rework**, **Unverified** or **N/
 
 **Asset and revision** · [fill] Name the asset, baseline, candidate, camera, pose, protected feature and any previous checks to repeat.
 
+**Visual target** · [fill] Link the reference, close and wide views, review resolution and visible rejection criterion. Identify who approves expansion.
+
+**Resume point** · [fill] Record the latest saved source path, stage, outstanding issue, next operation and comparison view.
+
+**Final comparison** · [fill] Link matched full-resolution captures, identify the renderer and device, and record the artistic verdict separately from technical results. Track requested creator approval by revision.
+
 | ID | Production stage | Result | Target, observation and evidence |
 | --- | --- | --- | --- |
 | 01 | Reference gathering | Unverified | [fill] |

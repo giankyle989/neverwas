@@ -13,6 +13,16 @@ Add applicable stages to these minimums. A sculpted, textured character with bak
 
 In the checklist set `Delivery` to the scope above. List additional required IDs in `Additional stages`, separated by spaces, or use `none` if the minimum covers the assignment. For a refinement, list the affected work beyond 14, including any downstream tests that must be repeated. Record the reason for any later scope change. Follow the [completion check](./development-guide.md#model-evidence) for each task.
 
+## Visual quality during long sessions
+
+Allow hours for a character when needed. A time estimate helps schedule work. It never justifies lowering the agreed target, skipping a pass or approving a stand-in. At C01 pair the [art bible](../design/art-bible.md) and chapter reference with the closest intended camera, a wider view and a visible reason to reject the work. For a speaking character check facial structure, gaze and hand contact up close, then hair, tailoring, posture and recognition across the room.
+
+At each applicable checkpoint compare the saved revision against that stage’s target before starting dependent work. Repeat sculpting, surface, pose or lighting passes while a visible defect remains. Save a numbered source before costly work and after each accepted pass. Record the path, completed stage, unresolved defect, next operation and comparison view. After an interruption verify the session and check whether the previous operation finished before retrying. Leave an unresolved checkpoint open with a resumable handoff.
+
+On the GTX 1060 6 GB, use smaller previews or regional renders to iterate. Verify the actual render device in the session and record any fallback. If memory runs short, reduce preview cost or schedule a longer render. Preserve the master and capture the full frame at the agreed review resolution before final judgment. Keep Blender render time separate from measured Unity frame times.
+
+Keep an approved visual master before making a cheaper runtime copy. Compare matched cameras, poses and lighting after optimization. Restore lost expression, material separation or contact before accepting the copy. At C10 show the reopened result alongside its target and record the independent artistic verdict separately from technical checks. Label Blender renders and Unity captures accurately. When the brief reserves approval for the creator, hold expansion until they explicitly approve that revision.
+
 ## Quality checkpoints
 
 At each checkpoint record the revision, expected and observed result, evidence path and reviewer. **Pass** requires evidence for every applicable stage. Use **Rework** for a failed criterion and **Unverified** for missing or stale evidence. Reserve **N/A** for a checkpoint with no applicable stages. An open required check prevents the lead from claiming that delivery.

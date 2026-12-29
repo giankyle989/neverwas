@@ -602,6 +602,8 @@ class HarnessTests(unittest.TestCase):
                 for text in (preview, saved):
                     missing = (stages | checkpoints | roles) - set(re.findall(r"\w+", text))
                     self.assertFalse(missing)
+                    self.assertIn("Visible misses require Rework", text)
+                    self.assertIn("versioned source and resume point", text)
                     self.assertIn("1 lead + 3 parallel specialists", text)
         generic = self.run_cli("plan", "--brief", "Inspect scene", "--area", "blender")
         self.assertFalse((checkpoints | roles).intersection(re.findall(r"\w+", generic)))
