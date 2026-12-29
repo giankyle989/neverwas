@@ -107,11 +107,13 @@ def handoff(root, number, revision, *, reviewed, released, no_successor, build_n
     title, goal = stages[following]
     # The fresh thread receives only the next goal and bounded single-line excerpts.
     return (
-        f"Lead Titanic M{following} - {title}. Use {root} for every command. Verify the Git root and read AGENTS.md.\n"
+        f"Lead Titanic M{following} - {title}. Read prior evidence at {root} without editing it. "
+        f"Follow AGENTS.md and docs/engineering/workflow.md to prepare or verify the titanic-m{following} "
+        "task worktree before saving. Use that worktree for the new milestone.\n"
         f"M{number} build {build.as_posix()}. Passed {counts[0]} Edit Mode and {counts[1]} Play Mode tests.\n"
         f"Limits: {textwrap.shorten(limits, 320)}\nFirst test: {textwrap.shorten(first, 400)}\n"
         f"Acceptance: {textwrap.shorten(goal, 480)}\n"
         f"See docs/tasks/titanic-m{number}.md evidence, delivery {following} in docs/planning/phase-2.md "
         "and relevant rules in docs/chapters/titanic.md. Keep London intact and work local. "
-        "Follow docs/tasks/titanic-sessions.md for fresh sessions only. Stop after M5."
+        "Keep fresh sessions in sequence. The old single-checkout examples are historical. Stop after M5."
     )

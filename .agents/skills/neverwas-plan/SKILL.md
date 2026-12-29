@@ -5,6 +5,8 @@ description: Plan and coordinate every lead-owned NEVERWAS task, including small
 
 # Plan the work before making changes
 
+Follow [task worktrees](../../../docs/engineering/workflow.md#task-worktrees) for all new writing tasks. Check the task, session owners and worktree list. Prepare once from primary, then verify the assigned root and branch before saving. Use the [special VQ3–6 procedure](../../../docs/engineering/vq-parallel.md) for those studies. Existing active assignments stay in place. Record the absolute root, branch and starting revision and give all specialists the same root. Keep the worktree and local evidence available for handoff.
+
 Read the [working agreement](../../../AGENTS.md) and inspect the relevant files. From the root, run `python tools/nw.py plan <task-id> --save` for numbered work. For unnumbered work choose the area, size, and a unique short name, as in `python tools/nw.py plan --brief "Correct a heading" --area docs --scope trivial --save correct-heading`. Omit `--save` and its name for a read-only preview.
 
 Open the saved [task record](../../../docs/templates/task-record.md) in `docs/tasks/` before dispatch, including for small tasks. Resume an existing record from its evidence and next action. Check it against the current request and working tree. Write the specification and refine the plan below before any implementation. Record changes of scope and why. Share a concise summary and pass the path to each specialist. If the user requires read-only work, keep the plan in the response.

@@ -40,6 +40,8 @@ python tools/nw.py check
 
 ## How we work
 
+Prepare one [linked Git worktree](./docs/engineering/workflow.md#task-worktrees) per new writing task. Verify its branch and root before saving the plan, and give all assigned specialists that same path.
+
 The lead shares the objective, acceptance checks, counts and names of the subagents, skills and tools, and a focused assignment for each specialist. Use [scope-based staffing](./docs/engineering/workflow.md#staffing) and review the saved change after integration.
 
 The lead saves the specification and plan before dispatch, then records evidence and the next action in the same file. `plan --save` creates a draft or returns the path to the existing record without overwriting edits. Use `plan` alone for a read-only preview.

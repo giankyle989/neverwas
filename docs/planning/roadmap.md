@@ -8,7 +8,7 @@
 
 ## Pick up work
 
-From the repository root, run `python tools/nw.py status` for context. Read the [project record](../project-record.md) and choose the relevant list.
+From the repository root, run `python tools/nw.py status` for context. Read the [project record](../project-record.md) and choose the relevant list. For new work prepare and verify the [task worktree](../engineering/workflow.md#task-worktrees) before running the matching save command there.
 
 - **Before Midnight** · Take the next authorized ID from the [Phase 2 checklist](./phase-2-tasks.md). Use a descriptive brief, area and slug. For A01 use `python tools/nw.py plan --brief "Trace the Before Midnight warning route" --area scenario --scenario G02 --save bm-a01-warning`.
 - **Phase 1** · Use `python tools/nw.py plan --save` for the first unfinished numbered prototype task.

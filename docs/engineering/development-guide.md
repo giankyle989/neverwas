@@ -4,7 +4,7 @@
 
 Follow [AGENTS.md](../../AGENTS.md) for every project task. The lead starts with [neverwas-plan](../../.agents/skills/neverwas-plan/SKILL.md), inspects the request, working tree and [record](../project-record.md), then saves the specification and plan before dispatch. Use one [task record](../templates/task-record.md) per task, even for a small fix. The user’s requested scope takes priority.
 
-Choose one command for the next open item, a specific numbered task, or a named brief.
+Prepare and verify the [task worktree](./workflow.md#task-worktrees) before saving. Use the same key for preparation and planning. From that tree choose one command for the next open item, a specific numbered task, or a named brief.
 
 ```powershell
 python tools/nw.py plan --save
@@ -125,6 +125,8 @@ python tools/nw.py check --model district-landmark
 This checks every model in the record. Required stages need a pass. Other stages need a pass or a justified exclusion. A checkpoint needs a pass when any stage in its group applies. Resolve any **Rework** or **Unverified** items before claiming delivery. The same checks apply to checklists in completed numbered tasks. The validator checks the entries. The reviewer verifies the actual captures, measurements, exclusions and revision identity.
 
 ### Connect a session
+
+For Before Midnight VQ3–6 use the [isolated Blender commands](./vq-parallel.md) throughout instead of the default connection below. Leave the active VQ2 editor and configuration untouched.
 
 The [project configuration](../../.codex/config.toml) runs `mcp-for-blender@2.5.3` through `uvx` on `127.0.0.1:9876` with MCP telemetry disabled. This matches the installed Blender add-on protocol 19. Run `codex mcp get blender --json` to inspect registration. If a running client lacks the four tools, open a fresh project session. Registration alone cannot verify the scene.
 

@@ -164,8 +164,9 @@ class HarnessTests(unittest.TestCase):
 
     def run_cli(self, *args):
         output = io.StringIO()
+        # Non-Git fixtures test record contents. test_worktrees exercises the real save guard.
         with patch.object(nw, "ROOT", self.root), patch("sys.argv", ["nw.py", *args]), \
-                contextlib.redirect_stdout(output):
+                patch.object(nw, "check_plan_tree", return_value=None), contextlib.redirect_stdout(output):
             nw.main()
         return output.getvalue()
 
@@ -824,11 +825,12 @@ class HarnessTests(unittest.TestCase):
         (self.root / ".codex/config.toml").touch()
         # These fixtures start before Unity creation, regardless of live backlog progress.
         # Verify real source links first, then keep only their labels in the pre-Unity copy.
-        phase = Path("docs/planning/phase-2.md")
-        nw.local_links(nw.ROOT / phase)
-        copy = self.root / phase
-        copy.write_text(re.sub(r"\[([^\]]+)\]\(\.\./\.\./NeverwasPrototype/[^)]+\)", r"\1",
-                               copy.read_text(encoding="utf-8")), encoding="utf-8")
+        external = re.compile(r"\[([^\]]+)\]\((?:\.\./)+(?:NeverwasPrototype|art|Artifacts|tools)/[^)]+\)")
+        for copy in (self.root / "docs").rglob("*.md"):
+            text = copy.read_text(encoding="utf-8")
+            if external.search(text):
+                nw.local_links(nw.ROOT / copy.relative_to(self.root))
+                copy.write_text(external.sub(r"\1", text), encoding="utf-8")
         plan = self.root / nw.PLAN
         text = plan.read_text(encoding="utf-8").replace("- [x]", "- [ ]").replace("- [X]", "- [ ]")
         plan.write_text(text, encoding="utf-8")

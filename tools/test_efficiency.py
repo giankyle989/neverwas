@@ -83,6 +83,8 @@ class WorkflowTests(unittest.TestCase):
         args = ("handoff", "1", "m1c", "--released", "--reviewed", "--no-successor")
         brief = self.cli(*args)
         self.assertIn("Lead Titanic M2", brief)
+        self.assertIn("titanic-m2 task worktree", brief)
+        self.assertNotIn("for every command", brief)
         self.assertIn("missed reunion", brief)
         self.assertNotIn("Private context", brief)
         self.assertFalse(delivery.record(self.root, 2).exists())

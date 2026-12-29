@@ -16,6 +16,8 @@ import modeling
 import planning
 import scenario
 import visual
+import vq
+import worktrees
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = "docs/planning/prototype-plan.md"
@@ -61,6 +63,43 @@ def report(text, key=None):
     print(f"Milestone exit: {exits[stage]}")
 
 
+def worktree_command(action, key):
+    if action == "list":
+        if key is not None:
+            raise ValueError("Use worktree list without a task key.")
+        print(worktrees.listing(worktrees.primary(ROOT)))
+        return
+    if not key:
+        raise ValueError("Supply the task ID or brief slug.")
+    if key in vq.SLUGS.values():
+        raise ValueError("Use vq prepare for VQ3–6. VQ2 stays in its existing checkout.")
+    if key not in backlog((ROOT / PLAN).read_text(encoding="utf-8"))[0]:
+        planning.check_slug(key)
+    if action == "prepare":
+        path = worktrees.prepare(ROOT, key)
+        print(f"Prepared {path} on task/{key}")
+    else:
+        worktrees.validate(ROOT, worktrees.primary(ROOT), key)
+        print(f"Verified {ROOT} on task/{key}")
+
+
+def check_plan_tree(key, owner):
+    if key in vq.SLUGS.values() and key != vq.SLUGS[2]:
+        return vq.check_plan(ROOT, key, owner)
+    if owner:
+        raise ValueError("--vq-owner applies only to VQ3–6 study plans.")
+    main = worktrees.primary(ROOT)
+    if ROOT == main:
+        # A resume only reports the existing path. Never create a primary record here.
+        record = Path("docs/tasks") / f"{key}.md"
+        if (ROOT / record).is_file():
+            return f"Resume {record.as_posix()}. Existing record unchanged."
+        raise ValueError(f"New task requires a worktree. Run python tools/nw.py worktree prepare {key}")
+    if key == vq.SLUGS[2]:
+        raise ValueError("VQ2 stays in its existing checkout.")
+    worktrees.validate(ROOT, main, key)
+
+
 def plan(text, args):
     delivery, extras = modeling.scope(args.model, args.delivery, args.stage)
     exit_check = ""
@@ -94,6 +133,9 @@ def plan(text, args):
         proposal += "\n" + "\n".join(modeling.plan_lines(ROOT, delivery, extras))
     if args.save is None:
         return proposal
+    resume = check_plan_tree(key, args.vq_owner)
+    if resume:
+        return resume
     return planning.save_record(ROOT, key, objective, proposal, delivery=delivery, extras=extras, groups=groups)
 
 
@@ -213,6 +255,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--track", metavar="TASK", help="Log elapsed seconds and result locally for this command.")
     commands = parser.add_subparsers(dest="action", required=True)
+    vq.configure(commands)
+    tree = commands.add_parser("worktree", help="List, prepare or verify a linked task checkout.")
+    tree.add_argument("operation", choices=("list", "prepare", "verify"))
+    tree.add_argument("key", nargs="?", help="Backlog ID or brief slug")
     status = commands.add_parser("status")
     status.add_argument("--phase", choices=("1", "2", "all"), default="all")
     board = commands.add_parser("dashboard", help="Show both phases and measured local usage.")
@@ -256,6 +302,7 @@ def main():
     size.add_argument("--scope", choices=("trivial", "isolated"), help="Reduce staffing for eligible low-risk briefs.")
     planner.add_argument("--save", nargs="?", const=True, metavar="SLUG",
                          help="Create or resume a task record. Supply a slug only with --brief.")
+    planner.add_argument("--vq-owner", help="Lead chat UUID for saving an assigned VQ3–6 study plan.")
     commands.add_parser("test").add_argument("mode", choices=("edit", "play"))
     args = parser.parse_args()
     if args.action == "usage" and args.track:
@@ -264,6 +311,10 @@ def main():
 
 
 def execute(args):
+    if args.action == "worktree":
+        return worktree_command(args.operation, args.key)
+    if args.action == "vq":
+        return vq.run(ROOT, args)
     if args.action == "usage":
         metrics.log(ROOT, args.task, tokens_in=args.tokens_in, tokens_out=args.tokens_out,
                     seconds=args.seconds, usd=args.usd)

@@ -1,6 +1,31 @@
 # Local workflow tools
 
-Run from the repository root. Existing milestone assignments stay in force. The tools read files and never start chats, launch builds or change completion marks.
+Run from the assigned repository root. Existing milestone assignments stay in force. The harness does not start chats or change completion marks.
+
+## Task worktrees
+
+Every new task that writes project files gets one linked Git worktree, including a single documentation edit. Use the backlog ID for numbered work and the brief slug otherwise. All specialists for that assignment share its tree. Use the [visual study procedure](./vq-parallel.md) for Before Midnight VQ3–6. Existing tasks underway in the primary checkout can finish there. Read-only checks and plan previews need no new tree.
+
+1. Check active sessions, the task record, `git status --short`, `python tools/nw.py status` and `python tools/nw.py worktree list`. Inspect the relevant project record and inputs. Reuse a task's verified branch and owner. If a path, branch or owner is uncertain, reconcile it before proceeding. Never force a second checkout or prune an unknown registration.
+2. From primary on main, prepare a new assignment once. The harness uses committed HEAD, creates a sibling directory named `<repo>-<key>` on `task/<key>`, and checks Git registration. It refuses a conflicting path, branch or unfinished primary task record. A linked tree has its own index and files. Uncommitted assets, local configuration, ignored evidence and Unity caches stay in their original checkout. Check for required dependencies before editing. Read explicitly approved local references at their original paths. Never copy the entire dirty tree.
+3. Switch to the printed root, verify it, repeat startup checks, then save the plan. The following example starts a documentation task. For numbered work use the same ID in prepare, verify and `plan 2.1 --save`, for example.
+
+```powershell
+$key = 'repair-worksheet-link'
+python tools/nw.py worktree prepare $key
+if ($LASTEXITCODE) { throw 'Check existing worktrees and ownership' }
+Set-Location -LiteralPath "$($PWD.Path)-$key" -ErrorAction Stop
+python tools/nw.py worktree verify $key
+if ($LASTEXITCODE) { throw 'Unexpected task checkout' }
+git status --short
+git rev-parse HEAD
+python tools/nw.py status
+python tools/nw.py plan --brief "Repair the worksheet link" --area docs --scope trivial --save $key
+```
+
+Record the absolute root, branch, starting commit, owner and allowed files in the task. Set that working directory in every shell and specialist brief. The save guard checks the task's registered path and branch. In primary it can report an existing record, never create one. Manual edits still require the same ownership checks. On resume skip preparation and verify again. If a command times out, inspect the worktree list and status before any retry.
+
+Use the task tree for code, evidence and checks. Worktrees do not authorize concurrent dependent milestones or additional editors. Keep one integrating owner for shared scenes, packages, settings, backlog and record updates. Run Unity sequentially and verify the editor project path. Check changes and untracked files against the starting commit, run `python tools/nw.py check` and the relevant acceptance tests. Record results, review, branch, commit if made and any ignored or uncommitted evidence paths. Preserve the tree and gallery through handoff. Only integrate authorized changes after review, one branch at a time, and rerun affected checks against the combined result. Never automatically merge, remove a worktree, delete branches or push.
 
 ## Staffing
 
