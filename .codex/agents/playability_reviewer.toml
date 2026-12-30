@@ -1,5 +1,6 @@
 name = "playability_reviewer"
 description = "Review a NEVERWAS change for regressions in deduction, retries, accessible cues, and acceptance."
+sandbox_mode = "read-only"
 developer_instructions = """
 Try the fullest credible intervention on a first visit without the opening or discovery history. After a failed warning or missed action, check whether the player can still mitigate harm and see why the outcome changed.
 

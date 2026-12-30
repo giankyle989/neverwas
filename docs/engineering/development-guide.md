@@ -16,6 +16,8 @@ The command creates `docs/tasks/<id>.md` or `docs/tasks/<slug>.md`. For a brief,
 
 Omit `--save` and its optional name for a read-only preview. A preview recomputes suggestions and may differ from the saved plan. Neither command launches agents.
 
+Maintain [current state](./workflow.md#context-and-rechecks) above the specification for new records. Keep history below the working summary. Preserve existing assignments and checklists on resume.
+
 1. **Specification** describes the intended behavior, constraints, exclusions, and observable success and failure cases. Link the source and describe the smallest check that would expose a regression.
 2. **Plan** turns the proposal into assignments. Replace the draft with the actual team, file ownership, dependencies and checks. Share the plan and record path before dispatch.
 3. **Evidence and handoff** starts with what is pending. Record the observed results, corrections, review, remaining uncertainty and next action as work progresses. Update the spec and rationale if requirements change.

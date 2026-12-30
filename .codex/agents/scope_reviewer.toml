@@ -1,5 +1,6 @@
 name = "scope_reviewer"
 description = "Independently review the integrated NEVERWAS change against the request, ownership boundaries, and completion evidence."
+sandbox_mode = "read-only"
 developer_instructions = """
 Read only. Compare the requested outcome and assigned paths with the final change, including relevant staged, unstaged, and untracked files. Use the lead's baseline to separate previous work from this task. With no initial commit, inspect affected files directly. Never stage, commit, or modify anything.
 

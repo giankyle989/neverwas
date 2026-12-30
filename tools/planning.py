@@ -76,6 +76,27 @@ TEAMS = {
                   ("playtest", "evidence"), (PLAYER,)),
 }
 
+RISKS = ("low", "medium", "high")
+ORDINARY = {"docs", "harness", "world", "access", "dialogue"}
+DIAGNOSES = workflows.DIAGNOSES
+
+# Keep each override brief focused. Review and coordination stay with their owners.
+ROLE_SKILLS = {
+    "blender_specialist": ("blender",),
+    "asset_reviewer": ("asset-review",),
+    "simulation_engineer": ("determinism",),
+    "unity_integrator": ("unity",),
+    "verification_engineer": ("evidence", "determinism", "playtest"),
+    "playability_reviewer": ("playtest",),
+    "project_writer": ("scenario", "playtest"),
+    "scenario_reviewer": ("scenario",),
+    "level_designer": ("scenario",),
+    "cutscene_director": ("cutscene",),
+    "cinematic_artist": ("cutscene",),
+    "cutscene_reviewer": ("cutscene",),
+}
+
+
 # Extra proof to try beyond the task description. The plan owns scope and status.
 PROBES = {
     "0.1": ("scenario", "Compare two settings. Identify one fact that could invalidate each rescue."),
@@ -162,6 +183,11 @@ def check_profiles(tasks, agents, skills):
             raise ValueError(f"Invalid planning probe for {area}")
 
 
+def assignment_skills(owner, team):
+    names = [f"neverwas-{s}" for s in ROLE_SKILLS.get(owner, ()) if s in team.skills]
+    return " ".join(names) or "neverwas-evidence"
+
+
 def override_wave(area):
     team = TEAMS[area]
     if area == "blender":
@@ -171,21 +197,28 @@ def override_wave(area):
             workflows.work("unity_integrator", "neverwas-evidence", "compare documented import targets without opening Unity"),
         )
     else:
-        jobs = tuple(workflows.work(owner, " ".join(f"neverwas-{s}" for s in team.skills) or "neverwas-evidence",
-                                    ROLES[owner]) for owner in team.owners)
+        jobs = tuple(workflows.work(owner, assignment_skills(owner, team), ROLES[owner]) for owner in team.owners)
     return workflows.Wave(f"reviewed chapter and assigned {area} scope", jobs,
                           "repeat affected scenario checks on the integrated revision")
 
 
 def draft(objective, *, key=None, area=None, small=False, exit_check="", model=None,
-          groups=None, delivery=None, extras=(), scope=None):
+          groups=None, delivery=None, extras=(), scope=None, risk=None, concurrency=None, diagnosis=None):
     if model is not None and area != "blender":
         raise ValueError("--model requires --area blender.")
     default, proof = PROBES.get(key, ("docs", "Compare the requested change with a failing or unaffected case."))
     if groups is None:
         groups = scenario.scope(key, area, None)
+    if diagnosis is not None and not model:
+        raise ValueError("--diagnosis requires --model refine.")
+    if risk is not None:
+        if risk not in RISKS or key or small or scope or model or groups or area not in ORDINARY:
+            raise ValueError("Use --risk for unnumbered docs, harness, world, access or dialogue briefs without --scope or --small.")
+        if risk == "low":
+            scope = "isolated"
+        small = risk == "medium"
     if scope:
-        eligible = {"trivial": {"docs"}, "isolated": {"docs", "harness", "world", "access", "dialogue"}}
+        eligible = {"trivial": {"docs"}, "isolated": ORDINARY}
         if key or small or model or groups or area not in eligible.get(scope, set()):
             raise ValueError("Reduced staffing requires an eligible unnumbered brief. Keep the regular review for this task.")
         if scope == "trivial":
@@ -197,7 +230,9 @@ def draft(objective, *, key=None, area=None, small=False, exit_check="", model=N
         if key and groups and area and area != default and not model:
             extra_wave = override_wave(area)
         return workflows.describe(objective, key, groups, model, delivery, extras, small,
-                                  DICTIONARY.get(key), proof, exit_check, extra_wave)
+                                  DICTIONARY.get(key), proof, exit_check, extra_wave,
+                                  concurrency=concurrency, diagnosis=diagnosis)
+    limit = workflows.capacity(small, concurrency)
     team = TEAMS[area or default]
     roles = ROLES
     if area == "blender":
@@ -214,6 +249,16 @@ def draft(objective, *, key=None, area=None, small=False, exit_check="", model=N
         owners = (team.owners[1],)
         staffing = "1 lead + 1 independent reviewer"
         order = "Lead implements the isolated fix. Reviewer prepares a counterexample and rechecks the final diff."
+    effort = "low" if scope else "medium" if small and area in ORDINARY and not key else "high"
+    assignments = []
+    if len(owners) > limit:
+        staffing = f"1 lead + {len(owners)} specialists, at most {limit} at a time"
+    for index, role in enumerate(owners):
+        if len(owners) > limit and index % limit == 0:
+            assignments.append(f"Wave {index // limit + 1} | Same input revision")
+        skills_for_job = assignment_skills(role, team)
+        assignment = roles[role] if scope != "isolated" else "Challenge the failure case and integrated result, read only."
+        assignments.append(f"  {role} | {skills_for_job} | {assignment}")
     skills = {f"neverwas-{s}": SKILLS[s] for s in ("plan", *team.skills, "evidence")}
     tools = ("Git (all inspect changes)", "nw.py (lead checks)", *team.tools)
     if key in DICTIONARY:
@@ -225,13 +270,15 @@ def draft(objective, *, key=None, area=None, small=False, exit_check="", model=N
     lines = [
         "Planning draft only. Confirm paths and capacity. For review-only requests all roles inspect without edits.",
         f"Goal {key or '(unlisted)'} | {objective}",
-        f"First wave | {staffing}",
-        *(f"  {role} | {roles[role]}" for role in owners),
+        f"Staffing | {staffing}",
+        *assignments,
         f"Skills ({len(skills)}) | " + ", ".join(f"${s} ({purpose})" for s, purpose in skills.items()),
         f"Tools ({len(tools)}) | " + ", ".join(tools),
         f"Order | {order}",
+        workflows.routing(effort),
         f"Acceptance probe | {proof}",
         "Handoff | Lead runs nw.py check. Independent reviewer checks the integrated result again after fixes.",
+        workflows.RECHECK,
     ]
     if key in FOLLOW_UP:
         lines.append("Dependency | " + FOLLOW_UP[key])
@@ -246,7 +293,7 @@ def check_slug(slug):
         raise ValueError("Saving a brief requires a safe lowercase slug, for example --save fix-link.")
 
 
-def save_record(root, key, objective, proposal, *, delivery=None, extras=(), groups=()):
+def save_record(root, key, objective, proposal, *, delivery=None, extras=(), groups=(), trivial=False):
     directory = root / "docs/tasks"
     path = directory / f"{key}.md"
     if path.resolve().parent != root.resolve() / "docs/tasks":
@@ -254,7 +301,8 @@ def save_record(root, key, objective, proposal, *, delivery=None, extras=(), gro
     relative = path.relative_to(root).as_posix()
     if path.is_file():
         return f"Resume {relative}. Existing record unchanged."
-    template = (root / "docs/templates/task-record.md").read_text(encoding="utf-8")
+    filename = "task-trivial.md" if trivial else "task-record.md"
+    template = (root / "docs/templates" / filename).read_text(encoding="utf-8")
     fields = {"key": key, "objective": objective, "draft": proposal}
     if any("{{" + name + "}}" not in template for name in fields):
         raise ValueError("Task template requires {{key}}, {{objective}} and {{draft}}.")

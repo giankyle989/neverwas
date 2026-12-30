@@ -95,7 +95,16 @@ def chapter_waves(groups):
             ), "carry the estimate to G07 without claiming build verification")
 
 
-def model_waves(mode, stages):
+DIAGNOSES = {
+    "silhouette": ("model-silhouette",),
+    "fit": ("model-fit",),
+    "both": ("model-silhouette", "model-fit"),
+}
+
+
+def model_waves(mode, stages, diagnosis=None):
+    if diagnosis is not None and (diagnosis not in DIAGNOSES or mode != "refine" or stages.isdisjoint({"05", "06"})):
+        raise ValueError("--diagnosis requires --model refine and affected stage 05 or 06.")
     if mode == "create":
         yield Wave("asset brief and existing references", (
             work("reference_researcher", "model-references", "01 sourced construction and dimensions"),
@@ -137,8 +146,8 @@ def model_waves(mode, stages):
         if not selected:
             continue
         skills = list(dict.fromkeys(selected.values()))
-        if mode == "refine" and set(selected).intersection({"05", "06"}):
-            skills.extend(["model-silhouette", "model-fit"])
+        if diagnosis and selected.keys() & {"05", "06"}:
+            skills.extend(DIAGNOSES[diagnosis])
         advisor = "material_artist" if "09" in keys else "technical_artist"
         yield Wave("approved preceding stages and protected control", (
             work("blender_specialist", " ".join(["model-scene", *skills]),
@@ -159,15 +168,29 @@ def model_waves(mode, stages):
         ), "unity_integrator verifies import and metadata, asset_reviewer checks stage 15 before C10")
 
 
-def schedule(waves, small):
+RECHECK = "Retest | Reopen dependent checks. Repeat the failure and an unchanged control."
+
+
+def routing(effort):
+    return (f"Effort | {effort} for lead. Match tool access. "
+            "Use low for lookups, medium for edits, high for risky decisions.")
+
+
+def capacity(small, concurrency):
+    if concurrency is not None and concurrency not in (1, 2, 3):
+        raise ValueError("--concurrency must be 1, 2 or 3.")
+    return min(2 if small else 3, concurrency or 3)
+
+
+def schedule(waves, small=False, concurrency=None):
+    """Split work on the same inputs. The original gate follows the last batch."""
+    limit = capacity(small, concurrency)
     for wave in waves:
-        if not small or len(wave.jobs) <= 2:
-            yield wave
-            continue
-        yield Wave(wave.inputs, wave.jobs[:2], "preserve the input revision and both outputs for the next wave")
-        reviewer = "playability_reviewer" if wave.jobs[2].owner == "scope_reviewer" else "scope_reviewer"
-        audit = work(reviewer, "neverwas-evidence", "cross-check the first two outputs against scope and revision")
-        yield Wave(wave.inputs + " and first two outputs", (wave.jobs[2], audit), wave.handoff)
+        for start in range(0, len(wave.jobs), limit):
+            end = start + limit
+            handoff = (wave.handoff if end >= len(wave.jobs)
+                       else "hold outputs and continue on the same input revision")
+            yield Wave(wave.inputs, wave.jobs[start:end], handoff)
 
 
 def resources(waves, groups, mode):
@@ -187,14 +210,15 @@ def resources(waves, groups, mode):
     return roles, skills
 
 
-def describe(objective, key, groups, mode, delivery, extras, small, lookup, proof, exit_check, extra_wave):
+def describe(objective, key, groups, mode, delivery, extras, small, lookup, proof, exit_check, extra_wave,
+             *, concurrency=None, diagnosis=None):
     waves = list(chapter_waves(groups))
     if extra_wave:
         waves.append(extra_wave)
     if mode:
         delivery = delivery or ("source" if mode == "create" else "refinement")
-        waves.extend(model_waves(mode, modeling.REQUIRED[delivery].union(extras)))
-    waves = list(schedule(waves, small))
+        waves.extend(model_waves(mode, modeling.REQUIRED[delivery].union(extras), diagnosis))
+    waves = list(schedule(waves, small, concurrency))
     roles, skills = resources(waves, groups, mode)
     tools = ["Git (all inspect changes)", "nw.py (lead checks)"]
     if "historical_researcher" in roles:
@@ -211,24 +235,33 @@ def describe(objective, key, groups, mode, delivery, extras, small, lookup, proo
         owner, slug = lookup
         owner = "asset_reviewer" if "asset_reviewer" in roles else owner if owner in roles else "lead"
         tools.append(f"Hypercho MCP ({owner} looks up {slug} for a design check)")
+    first = len(waves[0].jobs)
+    staffing = "1 specialist" if first == 1 else f"{first} parallel specialists"
     lines = [
         "Planning draft only. Lead dispatches. For review-only requests inspect without edits.",
         f"Goal {key or '(unlisted)'} | {objective}",
-        f"Capacity | 1 lead + {len(waves[0].jobs)} parallel specialists in wave 1, "
-        f"{len(roles)} distinct specialist roles across {len(waves)} waves.",
+        f"Capacity | 1 lead + {staffing} in wave 1, "
+        f"{len(roles)} distinct specialist roles and {sum(len(w.jobs) for w in waves)} assignments "
+        f"across {len(waves)} waves.",
         f"Skills ({len(skills)}) | " + ", ".join(f"${s} ({purpose})" for s, purpose in skills.items()),
         f"Tools ({len(tools)}) | " + ", ".join(tools),
         "Order | Supply one input revision per wave. Return outputs, evidence, conflicts and retests to the lead.",
+        routing("high"),
+        RECHECK,
     ]
     if groups:
         writer = "project_writer" if "project_writer" in roles else "lead"
         lines.append(f"Chapter | {writer} alone integrates the worksheet. Other specialists return findings.")
         lines.append(scenario.DESIGN)
+        if "G04" in groups:
+            lines.append("Moved meeting | Recheck G04, affected G05 clues and G06 deadlines.")
         if key == "0.4":
             lines.append("London prototype | Rehearse all four outcomes. "
                          "Replay the same missed clue through B then A and A alone.")
     if "blender_specialist" in roles:
         lines.append("Asset | Only blender_specialist writes the source. Advisors and asset_reviewer use saved evidence.")
+    if mode == "create" or mode == "refine" and extras:
+        lines.append("Mesh edits | Recheck affected UVs, maps, weights, costs and exports. Review reopened source at C10.")
     for number, wave in enumerate(waves, 1):
         lines.append(f"Wave {number} | Input: {wave.inputs}")
         for job in wave.jobs:
@@ -247,7 +280,8 @@ def validate(agents, skills):
         raise ValueError("Missing scenario wave or checkpoint.")
     groups = tuple(CHAPTER)
     for mode in ("create", "refine"):
-        waves = [*chapter_waves(groups), *model_waves(mode, set(modeling.STAGES))]
+        diagnosis = "both" if mode == "refine" else None
+        waves = [*chapter_waves(groups), *model_waves(mode, set(modeling.STAGES), diagnosis)]
         for wave in waves:
             owners = {job.owner for job in wave.jobs}
             if len(owners) != len(wave.jobs) or not 2 <= len(owners) <= 3:

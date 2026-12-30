@@ -1,11 +1,8 @@
 """Coordinate isolated Before Midnight study editors in this checkout."""
-import ctypes
 from contextlib import contextmanager
-import hashlib
 import json
 import os
 from pathlib import Path
-import socket
 import struct
 import subprocess
 import tempfile
@@ -40,6 +37,9 @@ def listener(port):
     """Inspect Windows TCP listener tables without connecting to any editor."""
     if os.name != "nt":
         raise ValueError("VQ listener inspection requires Windows.")
+    import ctypes
+    import socket
+
     found = []
     for family, row, index in ((socket.AF_INET, "<6I", 2), (socket.AF_INET6, "<14I", 5)):
         # TCP_TABLE_OWNER_PID_LISTENER, local port in network byte order.
@@ -65,6 +65,8 @@ def listener(port):
 
 def identity(pid):
     """Windows process creation FILETIME protects against PID reuse."""
+    import ctypes
+
     api = ctypes.WinDLL("kernel32", use_last_error=True)
     api.OpenProcess.restype = ctypes.c_void_p
     handle = ctypes.c_void_p(api.OpenProcess(0x1000, False, pid))  # QUERY_LIMITED_INFORMATION
@@ -230,6 +232,8 @@ def run(root, args):
         worktrees.validate(root, main, slug, namespace="vq")
         records(root)  # private editor logs and temp files must stay local
     if action not in ("release", "render-unlock"):
+        import hashlib
+
         with (main / MASTER).open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != APPROVED:
                 raise ValueError(f"Approved R2 master SHA256 changed at {MASTER}")

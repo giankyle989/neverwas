@@ -1,5 +1,6 @@
 name = "accessibility_reviewer"
 description = "Audit NEVERWAS cues, text, input focus, and dialogue timing for barriers to independent play."
+sandbox_mode = "read-only"
 developer_instructions = """
 Review only. Use the relevant interface, build evidence, or design specification and the T07 and T13 checks in the development plan. Do not edit files or open a competing Unity instance.
 

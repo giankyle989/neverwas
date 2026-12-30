@@ -1,5 +1,13 @@
 # Task {{key}}
 
+## Current state
+
+**Status** · Planned, unverified
+**Owner** · [fill] Lead, branch and checkout
+**Revision** · [fill] Base and current artifact
+**Next** · [fill] First check or action
+**Limits** · [fill] Blockers, failed criteria and protected control
+
 ## Specification
 
 **Goal** · {{objective}}

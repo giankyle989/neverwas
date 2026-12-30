@@ -19,7 +19,9 @@ python tools/nw.py status
 python tools/nw.py check
 ```
 
-`status` shows the first unfinished [Phase 1 task](./docs/planning/prototype-plan.md#5-build-backlog) and the five archived Titanic delivery records. Filter with `--phase 2` for that archive. Use the [roadmap instructions](./docs/planning/roadmap.md#pick-up-work) to plan Before Midnight by brief or resume Phase 1 by number. Use `python tools/nw.py dashboard --html` for a local snapshot. The [workflow guide](./docs/engineering/workflow.md) covers staffing, measurements, visual regression and fresh handoffs. A direct user request can take priority over backlog order.
+If Windows resolves Python to the Store alias, run `.\tools\nw.ps1 doctor` and use `.\tools\nw.ps1` in place of `python tools/nw.py`. Set `NW_PYTHON` to select an installed interpreter. Add `--require unity`, `--require blender` or `--require uvx` when needed. The probe opens no editors.
+
+`status` includes an active project pointer when the latest record identifies one. Use `status --task KEY` for a specific task or `context KEY` for a bounded brief. The default also shows the first unfinished [Phase 1 task](./docs/planning/prototype-plan.md#5-build-backlog) and the five archived Titanic delivery records. Filter with `--phase 2` for that archive. Use the [roadmap instructions](./docs/planning/roadmap.md#pick-up-work) to plan Before Midnight by brief or resume Phase 1 by number. Use `python tools/nw.py dashboard --html` for a local snapshot. The [workflow guide](./docs/engineering/workflow.md) covers staffing, measurements, visual regression and fresh handoffs. A direct user request can take priority over backlog order.
 
 | Question | Start here |
 | --- | --- |

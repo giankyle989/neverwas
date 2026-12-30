@@ -1,4 +1,7 @@
 """Local project checks and Unity test entry point. Python 3.11+."""
+import time
+STARTED = time.perf_counter() if __name__ == "__main__" else None
+
 import argparse
 import os
 from pathlib import Path
@@ -6,16 +9,13 @@ import re
 import subprocess
 import sys
 import tempfile
-import tomllib
-import xml.etree.ElementTree as ET
 
-import boundary
+import briefing
 import delivery as milestones
 import metrics
 import modeling
 import planning
 import scenario
-import visual
 import vq
 import worktrees
 
@@ -126,7 +126,8 @@ def plan(text, args):
         exit_check = exits[key.split(".")[0]]
     proposal = planning.draft(objective, key=key if args.brief is None else None,
                               area=args.area, small=args.small, model=args.model, groups=groups,
-                              delivery=delivery, extras=extras, exit_check=exit_check, scope=args.scope)
+                              delivery=delivery, extras=extras, exit_check=exit_check, scope=args.scope,
+                              risk=args.risk, concurrency=args.concurrency, diagnosis=args.diagnosis)
     if groups:
         proposal += "\n" + "\n".join(scenario.plan_lines(groups))
     if args.model is not None:
@@ -136,10 +137,13 @@ def plan(text, args):
     resume = check_plan_tree(key, args.vq_owner)
     if resume:
         return resume
-    return planning.save_record(ROOT, key, objective, proposal, delivery=delivery, extras=extras, groups=groups)
+    return planning.save_record(ROOT, key, objective, proposal, delivery=delivery, extras=extras,
+                                groups=groups, trivial=args.scope == "trivial")
 
 
-def local_links(doc):
+def local_links(doc, cache=None):
+    if cache is None:
+        cache = {}
     text = doc.read_text(encoding="utf-8")
     for link in re.findall(r"\]\(([^)\n]+)\)", text):
         if re.match(r"[a-z]+:", link):
@@ -149,13 +153,18 @@ def local_links(doc):
         if not target.is_file():
             raise ValueError(f"Broken link in {doc.name}: {link}")
         if anchor:
-            headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M)
-            slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
-            if anchor not in slugs:
+            key = os.path.normcase(os.path.abspath(target))
+            if key not in cache:
+                headings = re.findall(r"^#+ (.+)$", target.read_text(encoding="utf-8"), re.M)
+                cache[key] = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+            if anchor not in cache[key]:
                 raise ValueError(f"Missing heading in {doc.name}: {link}")
 
 
 def validate(root, *, model=None, scenario_task=None):
+    import tomllib
+    import boundary
+
     plan = (root / PLAN).read_text(encoding="utf-8")
     tasks, _ = backlog(plan)
     modeling.check_procedure(root)
@@ -185,8 +194,9 @@ def validate(root, *, model=None, scenario_task=None):
             raise ValueError(f"Invalid agent metadata: {file}")
     planning.check_profiles(tasks, {f.stem for f in agents}, {f.parent.name for f in skills})
     docs = [*root.glob("*.md"), *(root / "docs").rglob("*.md"), *skills]
+    headings = {}  # This validation only. Edits must be visible to the next check.
     for doc in docs:
-        local_links(doc)
+        local_links(doc, headings)
     print(f"Checked {len(tasks)} tasks, {len(cases)} QA cases, {len(docs)} documents, "
           f"{len(skills)} skills and {len(agents)} agent definitions.")
     if model is not None:
@@ -218,7 +228,7 @@ def validate(root, *, model=None, scenario_task=None):
 
 
 def check_results(path):
-    suite = ET.parse(path).getroot()
+    suite = milestones.parse_report(path)
     if suite.tag != "test-run" or suite.get("result") != "Passed" or int(suite.get("passed", "0")) < 1:
         raise ValueError(f"No successful test run: {path}")
     if any(int(suite.get(key, "0")) for key in ("failed", "inconclusive", "skipped")):
@@ -259,7 +269,15 @@ def main():
     tree = commands.add_parser("worktree", help="List, prepare or verify a linked task checkout.")
     tree.add_argument("operation", choices=("list", "prepare", "verify"))
     tree.add_argument("key", nargs="?", help="Backlog ID or brief slug")
+    doctor = commands.add_parser("doctor", help="Check tools without launching any editor.")
+    doctor.add_argument("--require", action="append", default=[], choices=("unity", "blender", "uvx"))
+    context = commands.add_parser("context", help="Print a bounded task brief without replaying history.")
+    context.add_argument("task")
+    context.add_argument("--role", help="Show a single matching assignment from Plan.")
+    context.add_argument("--wave", type=int, help="Disambiguate a repeated role.")
+    context.add_argument("--budget", type=int, default=400, help="Soft word budget (100-1000).")
     status = commands.add_parser("status")
+    status.add_argument("--task", help="Include this task's recorded state instead of the project pointer.")
     status.add_argument("--phase", choices=("1", "2", "all"), default="all")
     board = commands.add_parser("dashboard", help="Show both phases and measured local usage.")
     board.add_argument("--html", action="store_true", help="Write a private snapshot under Artifacts.")
@@ -269,6 +287,7 @@ def main():
     usage.add_argument("--tokens-out", type=int)
     usage.add_argument("--seconds", type=float)
     usage.add_argument("--usd", type=float)
+    metrics.configure(usage, board)
     handoff = commands.add_parser("handoff", help="Check Titanic evidence and print a fresh brief. Never dispatches.")
     handoff.add_argument("milestone", type=int)
     handoff.add_argument("revision", help="Revision prefix for the development build and both test reports, e.g. m1c.")
@@ -300,6 +319,9 @@ def main():
     size = planner.add_mutually_exclusive_group()
     size.add_argument("--small", action="store_true", help="Use two focused specialists")
     size.add_argument("--scope", choices=("trivial", "isolated"), help="Reduce staffing for eligible low-risk briefs.")
+    size.add_argument("--risk", choices=planning.RISKS, help="Staff eligible ordinary briefs by risk.")
+    planner.add_argument("--concurrency", type=int, choices=(1, 2, 3), help="Limit parallel jobs without dropping work.")
+    planner.add_argument("--diagnosis", choices=planning.DIAGNOSES, help="Route a reproduced 05/06 model repair.")
     planner.add_argument("--save", nargs="?", const=True, metavar="SLUG",
                          help="Create or resume a task record. Supply a slug only with --brief.")
     planner.add_argument("--vq-owner", help="Lead chat UUID for saving an assigned VQ3–6 study plan.")
@@ -307,19 +329,23 @@ def main():
     args = parser.parse_args()
     if args.action == "usage" and args.track:
         parser.error("Use usage or --track separately to avoid double counting.")
-    metrics.timed(ROOT, args.track, args.action, lambda: execute(args))
+    metrics.timed(ROOT, args.track, args.action, lambda: execute(args), start=STARTED)
 
 
 def execute(args):
+    if args.action == "doctor":
+        return briefing.doctor(ROOT, args.require)
+    if args.action == "context":
+        return briefing.brief(ROOT, args.task, role=args.role, wave=args.wave, budget=args.budget)
     if args.action == "worktree":
         return worktree_command(args.operation, args.key)
     if args.action == "vq":
         return vq.run(ROOT, args)
     if args.action == "usage":
-        metrics.log(ROOT, args.task, tokens_in=args.tokens_in, tokens_out=args.tokens_out,
-                    seconds=args.seconds, usd=args.usd)
-        return
+        return metrics.record_usage(ROOT, args)
     if args.action == "visual":
+        import visual
+
         return visual.compare(args.baseline, args.candidate, args.tolerance, args.max_percent)
     if args.action == "handoff":
         print(milestones.handoff(ROOT, args.milestone, args.revision, reviewed=args.reviewed,
@@ -329,8 +355,12 @@ def execute(args):
         tasks, _ = backlog((ROOT / PLAN).read_text(encoding="utf-8"))
         count = sum(done for done, _ in tasks.values())
         return metrics.dashboard(ROOT, f"Phase 1 / {count} of {len(tasks)} tasks complete",
-                                 milestones.status(ROOT), args.html)
+                                 milestones.status(ROOT), args.html, args=args)
     if args.action == "status":
+        if args.task:
+            briefing.brief(ROOT, args.task, compact=True)
+        elif args.phase == "all":
+            briefing.active(ROOT)
         if args.phase != "2":
             print("Phase 1 / What we owe")
             report((ROOT / PLAN).read_text(encoding="utf-8"))
@@ -352,5 +382,5 @@ def execute(args):
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError, subprocess.SubprocessError, ET.ParseError) as error:
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
         sys.exit(f"ERROR: {error}")

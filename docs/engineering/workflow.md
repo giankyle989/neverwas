@@ -27,6 +27,14 @@ Record the absolute root, branch, starting commit, owner and allowed files in th
 
 Use the task tree for code, evidence and checks. Worktrees do not authorize concurrent dependent milestones or additional editors. Keep one integrating owner for shared scenes, packages, settings, backlog and record updates. Run Unity sequentially and verify the editor project path. Check changes and untracked files against the starting commit, run `python tools/nw.py check` and the relevant acceptance tests. Record results, review, branch, commit if made and any ignored or uncommitted evidence paths. Preserve the tree and gallery through handoff. Only integrate authorized changes after review, one branch at a time, and rerun affected checks against the combined result. Never automatically merge, remove a worktree, delete branches or push.
 
+## Fresh sessions and recovery
+
+Before handing off, save evidence on disk, release the assigned writers and editors, and check for an existing owner in the task record and session list. Recheck after a timeout. Verify the new session's Git root and ownership before edits. Outside Before Midnight visual quality, if the app cannot start a thread in this checkout, use a fresh child session here with `fork_turns="none"` for the milestone implementation. Keep the parent to coordination and verification. Record the fallback and leave any superseded approval pending. Never change permissions, use a different checkout or launch a duplicate. If blocked, record the blocker and recovery step.
+
+An active or uncertain successor blocks a second launch. Only supersede a blocked request after verifying it has done no work and recording that it has no write assignment. A delayed session must recheck ownership on startup and stop if superseded.
+
+After an interrupted action, check the actual branch, files, process, lease and evidence before retrying. Preserve the failed result and any unchanged control. On a second failure of the same criterion change the diagnostic method. After a third, get a focused independent diagnosis. If there is still no measurable change, reconsider the hypothesis and budget before another expensive run. Record the blocker and a recovery check if work cannot proceed. Never turn a timeout or exhausted budget into acceptance.
+
 ## Staffing
 
 For new work, pick the narrowest applicable scope. Retain the task record and checks. Increase staffing if a fix grows.
@@ -46,6 +54,18 @@ python tools/nw.py plan --brief "Correct one diagnostic" --area harness --scope 
 ```
 
 Append `--save <slug>` after checking the proposed scope. Previous records resume unchanged.
+
+For new docs, harness, world, access or dialogue briefs, `--risk low` selects the isolated team, `medium` the small team and `high` the full team. Choose one of risk, scope or small. Use high risk for changes across owners. A reviewer needs a distinct failure to challenge. Preserve specialized staffing and existing plans. `--concurrency 1`, `2` or `3` independently caps parallel work. Split waves retain their input and final gate. On a full chapter or model pipeline `--small` caps width at two without extra reviews. For a diagnosed 05/06 model repair select `--diagnosis fit`, `silhouette` or `both` when applicable.
+
+Use scripts for deterministic checks. Route lookups to lower effort, scoped implementation to standard effort and conflicting evidence, architecture and consequential verification to strong reasoning. These are suggestions for the lead when model selection is available. The harness neither pins models nor launches sessions.
+
+### Context and rechecks
+
+Use `status --task KEY` or `context KEY` before reading history. Update the five lines under **Current state** in place. Record status, owner and checkout, revision, next action and limits including the failed criterion, blocker or unchanged control. Keep historical evidence below. Never treat a recorded owner as a live lease. The default status links the top project entry when explicitly active. An archive heading never reactivates an earlier assignment.
+
+Aim for 200–400 words of current state, 100–200 per assignment and 150–300 per specialist return. `context KEY --role ROLE --wave 2 --budget 200` selects a unique Plan row. Omit wave for a unique role. A shortened excerpt, missing field or legacy record requires inspecting the relevant source before acting. Keep role, skill and assignment on one line separated by pipes under `Wave N | Input` for repeat assignments. Preserve warnings and unresolved risks. Summarize successful commands in 20 lines or less and reference detailed logs by path.
+
+Recheck the failed unit and any consumer whose inputs changed. Compare the revision, settings and control before reusing evidence. A changed schedule can reopen route, dialogue and timing checks. A joint change can invalidate weights and exports. Keep every required delivery check. For capture batches test a representative frame first, including UI when required. Inspect cheap geometry and targeted preview angles before full renders. Keep final matched views and independent review.
 
 ## Planning a chapter
 
@@ -77,7 +97,17 @@ python tools/nw.py --track titanic-m3 check
 
 The Phase 1 plan still owns numbered tasks. The Phase 2 view reads the delivery table and task files. A started record, a recorded next step and a successor record describe documents. Verify completion independently. Optionally add a single line `**Delivery** · blocked`, `ready` or `verified` under the milestone's evidence heading when supported by the evidence. HTML snapshots go to unique files in ignored Artifacts.
 
-Put `--track TASK` before any normal command to log wall time and success or failure. Use `usage TASK --tokens-in N --tokens-out N` for actual usage increments from a provider. Optional `--usd AMOUNT` and `--seconds NUMBER` can also be logged separately. Never enter cumulative totals twice or add a manually timed interval already tracked. Measurements append to ignored `Local/harness/metrics.jsonl`. Counts and amounts are supplied by the operator. The CLI has no billing or chat access. Missing fields stay unreported and partial totals cover only supplied values. Durations sum measured intervals, including overlaps.
+Use `--track TASK` before a command for local execution time from script entry through command completion, including imports and parsing. Interpreter startup, log writing and parse failures are outside the measurement. Compare complete launches with an external timer. Command durations can overlap. The dashboard keeps them separate from task wall time.
+
+Record real increments with `usage TASK`. Use `--run-id ID` unique to each increment within a task for safe replay. Keep labels short and non-sensitive. Supply any measured combination of the following.
+
+- `--seconds` is a non-overlapping wall interval. Report its disjoint `--wait-seconds` and `--human-seconds` portions, including explicit zeros, to derive active time.
+- `--tokens-in` and `--tokens-out` go together. `--cached-in` is part of input. Supply actual `--agents`, `--model`, `--effort`, `--milestone`, `--category` and provider `--usd` when available. No prompt, command arguments or automatic billing access.
+- `--outcome accepted`, `rework` or `blocked` records a review decision. This never marks a backlog item complete. The latest decision determines acceptance. First-pass counts accepted tasks with no earlier rework or block among reviewed tasks.
+
+Use `dashboard --all-worktrees --group-by category` to compare registered local checkouts. Other groupings are task, milestone, model and effort. Labels can be mixed within a task. Data stays in ignored `Local/harness/metrics.jsonl` per checkout. Repeated IDs must agree. Missing amounts remain unknown. USD per accepted task includes unfinished spend and requires complete reported spend on every measured usage increment, including time-only entries. Enter each increment once with all known values. Commands and decision-only rows are separate.
+
+For process changes compare equivalent tasks at the same quality gates before and after. Record elapsed time, human repair, first-pass results, launches, cost coverage and regressions. Retire redundant rules only after replaying the failure they protected against. Do not infer savings from assignment counts.
 
 ## Windows visual regression
 
@@ -104,4 +134,18 @@ After independent review, releasing all writers and editors, and checking sessio
 python tools/nw.py handoff 3 m3a --reviewed --released --no-successor
 ```
 
-The flags attest to checks only the lead can perform. Inspect the printed brief before starting a fresh session. Recheck duplicates after any timeout. The command checks local files, revision names, timestamps, case counts, Titanic coverage, locks and milestone order. It cannot prove the executable came from the tested source or that a remote session is idle. A failure returns a nonzero status. Correct the underlying issue before passing work onward. Older deliveries with different artifact layouts retain their documented manual procedure. M5 ends the chain.
+The flags attest to checks only the lead can perform. Inspect the printed brief before starting a fresh session. Recheck duplicates after any timeout. The command checks local files, revision names, timestamps, distinct test identities, declared mode and revision when present, case counts, Titanic coverage, locks and milestone order. It cannot prove the executable came from the tested source or that a remote session is idle. A failure returns a nonzero status. Correct the underlying issue before passing work onward. Older deliveries with different artifact layouts retain their documented manual procedure. M5 ends the chain.
+
+## Specialist requirements
+
+For new Titanic work see the [fresh handoff](#fresh-handoff) for timed checks, captured frames and fresh handoff validation. Keep milestone sessions sequential outside the visual source exception and context limited to the task.
+
+For every Passage performance build, opening `Passage.exe` must run the [automatic test](../tasks/passage-auto.md) without key presses and produce one `data.csv` for the user to send. Keep manual controls available. Update the build identifier and stage descriptions with each release. Verify the extracted package and check that an interrupted run cannot publish partial results.
+
+- For every chapter, ask [what the player can prevent](../design/game-concept.md#prevention-and-mitigation). Offer prevention where credible. Explain any fixed hazard and identify which losses can still be avoided. Compare the unaided day, partial help and fullest credible intervention. Keep a useful response playable after a missed chance.
+- For chapter work follow [scenario creation](../design/scenario-creation.md) with [neverwas-scenario](../../.agents/skills/neverwas-scenario/SKILL.md). Keep the working design in the chapter worksheet. For [checkpoint tasks](../engineering/development-guide.md#scenario-reviews), record independent review in the task file and run `python tools/nw.py check --scenario <id-or-slug>` before closing.
+- For cutscenes use `--area cutscene` and [neverwas-cutscene](../../.agents/skills/neverwas-cutscene/SKILL.md). Follow the [production stages](../engineering/cutscenes.md) through the requested delivery. Keep changes to chapter rules with the scenario team. Compare watching and skipping from the same state.
+- For navigation, interaction, visual or sound cues, consult the [Hypercho dictionary workflow](../engineering/development-guide.md#game-design-dictionary) when it helps answer a concrete design question. Use generic public terms only. Verify the proposed behavior in NEVERWAS.
+- For new models use `--area blender --model create` and [3d-model](../../.agents/skills/3d-model/SKILL.md). For corrections use `--area blender --model refine` and [refine-model](../../.agents/skills/refine-model/SKILL.md). Use plain `--area blender` for inspection or export.
+- Follow the [15 modeling stages and 10 checkpoints](../engineering/3d-modeling.md). Set delivery and additional stages before dispatch. Keep one [checklist](../templates/model-checklist.md) per model in the record. Independently review the blockout before detailing and the reopened result at delivery. Run `python tools/nw.py check --model <id-or-slug>` before reporting completion.
+- Assign one `blender_specialist` to operate [Blender MCP](../engineering/development-guide.md#blender-mcp) and one `asset_reviewer` to check saved evidence independently. Verify the target scene before editing. The Unity integrator owns import settings and scene integration.

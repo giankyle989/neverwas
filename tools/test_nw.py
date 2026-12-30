@@ -231,7 +231,7 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse((self.root / "docs/escape.md").exists())
 
     def test_check_requires_nonempty_task_sections(self):
-        self.copy_project_docs()
+        self.prepare_check()
         path = self.root / "docs/tasks/fix-link.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         headings = ("Specification", "Plan", "Evidence and handoff")
@@ -251,9 +251,8 @@ class HarnessTests(unittest.TestCase):
         self.run_cli("check")
 
     def test_completed_item_requires_its_own_finished_record(self):
-        self.copy_project_docs()
+        self.prepare_check()
         path = self.root / "docs/tasks/0.2.md"
-        path.unlink(missing_ok=True)
         plan = self.root / nw.PLAN
         text = plan.read_text(encoding="utf-8").replace("- [ ] **0.2**", "- [x] **0.2**")
         plan.write_text(text, encoding="utf-8")
@@ -341,9 +340,8 @@ class HarnessTests(unittest.TestCase):
         self.assertNotRegex(self.run_cli(*brief, "docs"), r"(?i)prevention|mitigation")
 
     def test_numbered_review_cannot_drop_a_checkpoint_from_both_declaration_and_table(self):
-        self.copy_project_docs()
+        self.prepare_check()
         path = self.root / "docs/tasks/0.4.md"
-        path.unlink(missing_ok=True)
         self.run_cli("plan", "0.4", "--save")
         complete = reviewed_scenario(path.read_text(encoding="utf-8"))
         path.write_text(complete, encoding="utf-8")
@@ -372,7 +370,7 @@ class HarnessTests(unittest.TestCase):
                         section, handoff, _ = wave.partition("Handoff |")
                         self.assertTrue(handoff)
                         jobs = re.findall(r"^  (\w+) \| ([^|]+) \| (.+)$", section, re.M)
-                        self.assertGreaterEqual(len(jobs), 2)
+                        self.assertGreaterEqual(len(jobs), 1 if flags else 2)
                         if index == 0:
                             self.assertEqual(len(jobs), capacity)
                         self.assertLessEqual(len(jobs), capacity)
@@ -439,7 +437,7 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse(records.exists())
 
     def test_strict_scenario_check_requires_review_of_each_selected_group(self):
-        self.copy_project_docs()
+        self.prepare_check()
         self.run_cli("plan", "--brief", "Explain `### Scenario review`", "--area", "docs", "--save", "explain-review")
         self.run_cli("plan", "--brief", "Revise duty", "--area", "scenario",
                      "--scenario", "G03", "--scenario", "G04", "--save", "review-duty")
@@ -470,7 +468,7 @@ class HarnessTests(unittest.TestCase):
             self.run_cli("check", "--scenario", "review-duty")
 
     def test_scenario_procedure_rejects_missing_stages_and_crossed_groups(self):
-        self.copy_project_docs()
+        self.prepare_check()
         path = self.root / "docs/design/scenario-creation.md"
         original = path.read_text(encoding="utf-8")
         self.run_cli("check")
@@ -482,7 +480,7 @@ class HarnessTests(unittest.TestCase):
                     self.run_cli("check")
 
     def test_scenario_worksheet_cannot_assign_player_observations_to_build_review(self):
-        self.copy_project_docs()
+        self.prepare_check()
         sheet = self.root / nw.SHEET
         original = sheet.read_text(encoding="utf-8")
         sheet.write_text(original.replace("G08 · S21", "G07 · S21"), encoding="utf-8")
@@ -557,8 +555,8 @@ class HarnessTests(unittest.TestCase):
                 self.assertTrue(waves)
                 for wave in waves:
                     owners = re.findall(r"^  (\w+) \|", wave.partition("Handoff |")[0], re.M)
-                    self.assertEqual(len(owners), 2)
-                    self.assertEqual(len(set(owners)), 2)
+                    self.assertIn(len(owners), (1, 2))
+                    self.assertEqual(len(set(owners)), len(owners))
 
     def test_model_plans_select_one_workflow_for_the_existing_operator(self):
         records = self.prepare_planner()
@@ -610,7 +608,7 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse((checkpoints | roles).intersection(re.findall(r"\w+", generic)))
 
     def test_model_roles_are_required_by_harness(self):
-        self.copy_project_docs()
+        self.prepare_check()
         self.run_cli("check")
         for name in ("art_director", "reference_researcher", "material_artist", "technical_artist"):
             with self.subTest(name=name):
@@ -622,7 +620,7 @@ class HarnessTests(unittest.TestCase):
                 path.write_bytes(content)
 
     def test_check_requires_scenario_agents_and_focused_pipeline_skills(self):
-        self.copy_project_docs()
+        self.prepare_check()
         self.run_cli("check")
         for name in ("historical_researcher", "systems_designer", "narrative_designer",
                      "dialogue_writer", "production_planner", "scenario-deduction",
@@ -694,7 +692,7 @@ class HarnessTests(unittest.TestCase):
         self.assertFalse(records.exists())
 
     def test_model_procedure_must_match_checklist(self):
-        self.copy_project_docs()
+        self.prepare_check()
         path = self.root / "docs/engineering/3d-modeling.md"
         original = path.read_text(encoding="utf-8")
         self.run_cli("check")
@@ -722,7 +720,7 @@ class HarnessTests(unittest.TestCase):
                 self.assert_resume_preserves_edits(path, *command)
 
     def test_model_check_rejects_missing_and_incomplete_brief_but_accepts_blockout(self):
-        self.copy_project_docs()
+        self.prepare_check()
         self.run_cli("plan", "--brief", "Sign", "--area", "blender", "--model", "create", "--delivery", "blockout",
                      "--save", "sign-test")
         path = self.root / "docs/tasks/sign-test.md"
@@ -738,9 +736,8 @@ class HarnessTests(unittest.TestCase):
         self.run_cli("check", "--model", "sign-test")
 
     def test_numbered_model_requires_unity_evidence_before_completion(self):
-        self.copy_project_docs()
+        self.prepare_check()
         path = self.root / "docs/tasks/0.2.md"
-        path.unlink(missing_ok=True)
         self.run_cli("plan", "0.2", "--area", "blender", "--model", "create", "--delivery", "unity", "--save")
         text = path.read_text(encoding="utf-8").partition("### Model quality")[0]
         self.assertIn("| G04 | S09 S10 S11 |", text)
@@ -795,8 +792,31 @@ class HarnessTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 nw.local_links(doc)
 
+    def test_check_reloads_linked_headings_after_edit(self):
+        self.prepare_check()
+        target = self.root / "docs/topic.md"
+        target.write_text("# Old heading", encoding="utf-8")
+        index = self.root / "docs/index.md"
+        index.write_text("[Read](topic.md#old-heading)", encoding="utf-8")
+        self.run_cli("check")
+        target.write_text("# New heading", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, r"Missing heading in index\.md: topic\.md#old-heading"):
+            self.run_cli("check")
+        index.write_text("[Read](topic.md#new-heading)", encoding="utf-8")
+        self.run_cli("check")
+
+    def test_source_links_and_task_records(self):
+        # Check real destinations and existing records once, independently of fixture edits.
+        docs = [*nw.ROOT.glob("*.md"), *(nw.ROOT / "docs").rglob("*.md"),
+                *(nw.ROOT / ".agents/skills").glob("*/SKILL.md")]
+        cache = {}
+        for doc in docs:
+            nw.local_links(doc, cache)
+        tasks, _ = nw.backlog((nw.ROOT / nw.PLAN).read_text(encoding="utf-8"))
+        nw.planning.check_records(nw.ROOT, tasks)
+
     def test_template_links_survive_working_copies(self):
-        self.copy_project_docs()
+        self.prepare_link_targets()
         for source, target in (
             ("docs/templates/task-record.md", "docs/tasks/0.1.md"),
             ("docs/templates/model-checklist.md", "docs/tasks/district-sign.md"),
@@ -807,36 +827,43 @@ class HarnessTests(unittest.TestCase):
                 doc.parent.mkdir(parents=True, exist_ok=True)
                 doc.write_bytes((nw.ROOT / source).read_bytes())
                 nw.local_links(doc)
+        (self.root / "docs/project-record.md").unlink()
+        with self.assertRaisesRegex(ValueError, "project-record"):
+            nw.local_links(self.root / "docs/tasks/0.1.md")
 
     def test_missing_unity_is_not_a_pass(self):
         with self.assertRaisesRegex(ValueError, "unavailable"):
             nw.unity(self.root, "edit")
 
-    def copy_project_docs(self):
-        for doc in nw.ROOT.glob("*.md"):
-            (self.root / doc.name).write_bytes(doc.read_bytes())
-        for subdir in ("docs", ".agents/skills", ".codex/agents"):
-            for file in (nw.ROOT / subdir).rglob("*"):
-                if file.is_file():
-                    copy = self.root / file.relative_to(nw.ROOT)
-                    copy.parent.mkdir(parents=True, exist_ok=True)
-                    copy.write_bytes(file.read_bytes())
-        # The guide links to this file. Keep the fixture independent of live MCP settings.
-        (self.root / ".codex/config.toml").touch()
-        # These fixtures start before Unity creation, regardless of live backlog progress.
-        # Verify real source links first, then keep only their labels in the pre-Unity copy.
-        external = re.compile(r"\[([^\]]+)\]\((?:\.\./)+(?:NeverwasPrototype|art|Artifacts|tools)/[^)]+\)")
-        for copy in (self.root / "docs").rglob("*.md"):
-            text = copy.read_text(encoding="utf-8")
-            if external.search(text):
-                nw.local_links(nw.ROOT / copy.relative_to(self.root))
-                copy.write_text(external.sub(r"\1", text), encoding="utf-8")
-        plan = self.root / nw.PLAN
-        text = plan.read_text(encoding="utf-8").replace("- [x]", "- [ ]").replace("- [X]", "- [ ]")
-        plan.write_text(text, encoding="utf-8")
+    def prepare_link_targets(self):
+        # Keep the real headings for copied templates, without pulling in unrelated chapters,
+        # work in progress, assets or the Unity project through their outgoing links.
+        for name in (nw.PLAN, "docs/project-record.md", "docs/engineering/3d-modeling.md",
+                     "docs/design/scenario-creation.md"):
+            self.copy_without_links(nw.ROOT / name)
+
+    def copy_without_links(self, source):
+        text = source.read_text(encoding="utf-8")
+        if source == nw.ROOT / nw.PLAN:
+            text = re.sub(r"^- \[[xX]\]", "- [ ]", text, flags=re.M)
+        path = self.root / source.relative_to(nw.ROOT)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(re.sub(r"\[([^\]\n]+)\]\([^\n)]+\)", r"\1", text), encoding="utf-8")
+
+    def prepare_check(self):
+        self.prepare_link_targets()
+        (self.root / "docs/templates").mkdir()
+        for name in (nw.SHEET, "docs/templates/task-record.md", "docs/templates/model-checklist.md"):
+            (self.root / name).write_bytes((nw.ROOT / name).read_bytes())
+        # Profiles are mutable in deletion tests. Give each check its own copies.
+        (self.root / ".codex/agents").mkdir(parents=True)
+        for agent in (nw.ROOT / ".codex/agents").glob("*.toml"):
+            (self.root / ".codex/agents" / agent.name).write_bytes(agent.read_bytes())
+        for skill in (nw.ROOT / ".agents/skills").glob("*/SKILL.md"):
+            self.copy_without_links(skill)
 
     def test_asset_pairs_in_both_directions(self):
-        self.copy_project_docs()
+        self.prepare_check()
         for name in ("ProjectSettings/ProjectVersion.txt", "Packages/manifest.json",
                      "Assets/Neverwas.meta", "Assets/Neverwas/Scenes.meta",
                      "Assets/Neverwas/Scenes/Prototype.unity"):
