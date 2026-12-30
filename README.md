@@ -38,6 +38,7 @@ If Windows resolves Python to the Store alias, run `.\tools\nw.ps1 doctor` and u
 | What task comes next, and how do we test it? | [Development plan](./docs/planning/prototype-plan.md) and [prototype worksheet](./docs/templates/prototype-worksheet.md) |
 | Where does a change belong? | [Architecture and ownership](./docs/engineering/architecture.md) |
 | How do I run checks, build, or involve a specialist? | [Development guide](./docs/engineering/development-guide.md) |
+| How can I check task briefs offline? | [Opt-in worker and 20-job pilot](./docs/engineering/autonomy.md) |
 | What decisions and evidence should survive a handoff? | [Project record](./docs/project-record.md) |
 
 ## How we work

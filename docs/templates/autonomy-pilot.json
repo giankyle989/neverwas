@@ -1,0 +1,27 @@
+{
+  "id": "autonomy-pilot",
+  "goal": "Check the identity and goal of 16 historical task briefs and group them into four review documents.",
+  "limits": {"concurrency": 2, "timeout": 30, "max_attempts": 20, "max_seconds": 600, "max_agent_calls": 0},
+  "jobs": [
+    {"id": "before-midnight-acts", "kind": "context", "task": "before-midnight-acts", "requires": ["Task before-midnight-acts | docs/tasks/before-midnight-acts.md", "Goal | ", "six acts"]},
+    {"id": "before-midnight-countdowns", "kind": "context", "task": "before-midnight-countdowns", "requires": ["Task before-midnight-countdowns | docs/tasks/before-midnight-countdowns.md", "Goal | ", "no-choice outcomes"]},
+    {"id": "before-midnight-flow", "kind": "context", "task": "before-midnight-flow", "requires": ["Task before-midnight-flow | docs/tasks/before-midnight-flow.md", "Goal | ", "visual flow"]},
+    {"id": "scenario-prevention", "kind": "context", "task": "scenario-prevention", "requires": ["Task scenario-prevention | docs/tasks/scenario-prevention.md", "Goal | ", "prevention direction"]},
+    {"id": "vanishing-record", "kind": "context", "task": "vanishing-record", "requires": ["Task vanishing-record | docs/tasks/vanishing-record.md", "Goal | ", "main menu"]},
+    {"id": "supper-hud", "kind": "context", "task": "supper-hud", "requires": ["Task supper-hud | docs/tasks/supper-hud.md", "Goal | ", "supper HUD"]},
+    {"id": "hud-countdown", "kind": "context", "task": "hud-countdown", "requires": ["Task hud-countdown | docs/tasks/hud-countdown.md", "Goal | ", "natural no-action fallback"]},
+    {"id": "hud-choices", "kind": "context", "task": "hud-choices", "requires": ["Task hud-choices | docs/tasks/hud-choices.md", "Goal | ", "three simultaneous numbered actions"]},
+    {"id": "passage-04", "kind": "context", "task": "passage-04", "requires": ["Task passage-04 | docs/tasks/passage-04.md", "Goal | ", "playable room"]},
+    {"id": "passage-05", "kind": "context", "task": "passage-05", "requires": ["Task passage-05 | docs/tasks/passage-05.md", "Goal | ", "lighter characters"]},
+    {"id": "passage-06", "kind": "context", "task": "passage-06", "requires": ["Task passage-06 | docs/tasks/passage-06.md", "Goal | ", "reduce character geometry"]},
+    {"id": "passage-07", "kind": "context", "task": "passage-07", "requires": ["Task passage-07 | docs/tasks/passage-07.md", "Goal | ", "150 active passengers"]},
+    {"id": "titanic-m2", "kind": "context", "task": "titanic-m2", "requires": ["Task titanic-m2 | docs/tasks/titanic-m2.md", "Goal | ", "Delivery 2"]},
+    {"id": "titanic-m3", "kind": "context", "task": "titanic-m3", "requires": ["Task titanic-m3 | docs/tasks/titanic-m3.md", "Goal | ", "Everyone accounted for"]},
+    {"id": "titanic-m4", "kind": "context", "task": "titanic-m4", "requires": ["Task titanic-m4 | docs/tasks/titanic-m4.md", "Goal | ", "Delivery 4"]},
+    {"id": "titanic-m5", "kind": "context", "task": "titanic-m5", "requires": ["Task titanic-m5 | docs/tasks/titanic-m5.md", "Goal | ", "Titanic M4 Windows build"]},
+    {"id": "chapter", "kind": "report", "deps": ["before-midnight-acts", "before-midnight-countdowns", "before-midnight-flow", "scenario-prevention"], "requires": ["## before-midnight-acts\n", "## before-midnight-countdowns\n", "## before-midnight-flow\n", "## scenario-prevention\n"]},
+    {"id": "interface", "kind": "report", "deps": ["vanishing-record", "supper-hud", "hud-countdown", "hud-choices"], "requires": ["## vanishing-record\n", "## supper-hud\n", "## hud-countdown\n", "## hud-choices\n"]},
+    {"id": "performance", "kind": "report", "deps": ["passage-04", "passage-05", "passage-06", "passage-07"], "requires": ["## passage-04\n", "## passage-05\n", "## passage-06\n", "## passage-07\n"]},
+    {"id": "delivery", "kind": "report", "deps": ["titanic-m2", "titanic-m3", "titanic-m4", "titanic-m5"], "requires": ["## titanic-m2\n", "## titanic-m3\n", "## titanic-m4\n", "## titanic-m5\n"]}
+  ]
+}

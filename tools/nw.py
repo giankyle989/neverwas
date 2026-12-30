@@ -266,6 +266,21 @@ def main():
     parser.add_argument("--track", metavar="TASK", help="Log elapsed seconds and result locally for this command.")
     commands = parser.add_subparsers(dest="action", required=True)
     vq.configure(commands)
+    auto = commands.add_parser("autonomy", help="Run bounded jobs from an approved local objective.",
+                               allow_abbrev=False)
+    auto.add_argument("operation", choices=("start", "step", "status", "pause", "resume", "stop", "events",
+                                             "worker", "bundle", "analyze", "reconcile", "build-manifest", "build-verify"))
+    auto.add_argument("target", help="Objective file for start, revision for build commands, otherwise run ID")
+    auto.add_argument("--build", help="Builds subfolder ending in the revision for build commands")
+    auto.add_argument("--digest", help="Pinned build-manifest SHA-256 for build-verify")
+    auto.add_argument("--allow-agent", action="store_true",
+                      help="Permit tool-free OpenAI API drafts, billed separately, within max_agent_calls")
+    auto.add_argument("--concurrency", type=int, choices=range(1, 9), help="Maximum jobs in one step")
+    auto.add_argument("--detach", action="store_true", help="Launch worker in the background")
+    auto.add_argument("--job", help="Uncertain job to reconcile")
+    auto.add_argument("--attempt", type=int, help="Uncertain attempt number")
+    auto.add_argument("--confirm-exit", action="store_true", help="Confirm adapter and descendants exited")
+    auto.add_argument("--evidence", help="Describe how exit was verified for reconciliation")
     tree = commands.add_parser("worktree", help="List, prepare or verify a linked task checkout.")
     tree.add_argument("operation", choices=("list", "prepare", "verify"))
     tree.add_argument("key", nargs="?", help="Backlog ID or brief slug")
@@ -333,6 +348,10 @@ def main():
 
 
 def execute(args):
+    if args.action == "autonomy":
+        from autonomy import cli
+
+        return cli.run(ROOT, args)
     if args.action == "doctor":
         return briefing.doctor(ROOT, args.require)
     if args.action == "context":
