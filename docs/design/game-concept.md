@@ -219,34 +219,17 @@ The [project roadmap](../planning/roadmap.md) turns these design phases into a d
 
 The browser build is an earlier proof of concept. It can inform movement, pacing, interaction, and reset design. Its minimap, automatic journal, and placeholder assets predate the current direction. The next build must test whether players can make sense of the world without those aids.
 
-### Phase 1 — First playable Unity prototype
+### Visual foundation · The Last Letter
 
-Use the first build to answer one question. **Does getting to know these people make players want to live through the same day again?**
+Use a [single playable postal room](../tasks/visual-foundation.md) to decide how characters, props, lighting and typography work together. Let the player send a letter or give it back on a first visit. Check the clerk’s reaction from the doorway and the counter, then repeat the choice after retry. This study establishes visual direction. A short exchange alone cannot tell us whether players want to relive an entire historical day.
 
-| Element | Proposed scope |
-| --- | --- |
-| Setting | One era, one compact interconnected area, limited interiors |
-| Attempt length | Target 10–15 minutes of active play, allowing additional reading time |
-| Cast | 3–5 principal characters with distinct obligations, relationships, and short routines |
-| Investigation | First-person movement and interaction, physical evidence, environmental cues, and text dialogue |
-| Interventions | Two plans that rely on different decisions and resources, each possible on a fresh save |
-| Outcomes | 3–5 observable variations across unchanged, individual, and wider outcomes |
-| Presentation | Simple 3D blockout with distinctive landmarks, lighting, basic sound, and readable text |
-| Story | One personal relationship that changes meaning across attempts, with minimal overarching exposition |
+London and Titanic are [archived experiments](../planning/previous-roadmap.md). Their unresolved evidence remains open. The visual work now happens inside the prototype.
 
-Build the whole attempt, including the aftermath, retry, and acceptance decision. A second era, final art, full voice acting, large crowds, and a complete campaign framework can wait.
+### Production foundation and further chapters
 
-Before inviting players, verify that both plans work from a clean save, that essential routes can be found without a map, and that a reset restores the same starting conditions. Test alternate action orders, missed appointments, unsupported warnings, and slow reading. Confirm that different plans visibly affect different people.
+Before expanding, test whether learning about a person changes a player's next decision. Rehearse a historical day with first-attempt success, distinct interventions, visible consequences, retry and explicit acceptance. Validate character performances, navigation and accessibility with fresh players. Measure the cost of each intervention.
 
-### Phase 2 — Polished vertical slice
-
-[Decision D81](../planning/phase-2-decisions.md#development-and-handoff) allows internal work on Before Midnight to proceed while Phase 1 evidence is outstanding. Use the playtests in Section 10 to assess whether players reason independently, care about the outcome and use memory to change their approach. If players struggle, revise the interactions and retest in the blockout.
-
-Polish one chapter. Establish the narrative rules, complete historical review, refine character performances and accessible onboarding, and measure the work required to produce and test each intervention. Add characters or locations only when they introduce a meaningful decision.
-
-Use [in-engine cutscenes](../planning/phase-2.md) to make a relationship memorable. Let an ordinary gesture return, change or go unanswered when the danger has passed. Keep the day still while a scene holds control. Players can pause or skip from the first viewing, act on what they know and explore the aftermath themselves. Only a confirmed, saved choice leads to the chapter epilogue.
-
-### Phase 3 — Production foundation and further chapters
+Use [in-engine cutscenes](../engineering/cutscenes.md) to make a relationship memorable. Let an ordinary gesture return, change or go unanswered when the danger has passed. Keep the day still while a scene holds control. Players can pause or skip from the first viewing, act on what they know and explore the aftermath themselves. Only a confirmed, saved choice leads to the chapter epilogue.
 
 Separate reusable Unity systems from chapter content. Use C# components for interaction, ScriptableObjects for chapter definitions, and separate runtime state for the current attempt and accepted campaign outcomes. Consider Unity AI Navigation where authored movement requires pathfinding.
 

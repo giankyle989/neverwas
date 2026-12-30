@@ -97,7 +97,7 @@ Allow for one bounded retest in these ranges. After H09 keep the [single hands-o
 
 ## Reuse decisions
 
-Static inspection covered the Unity sources under `NeverwasPrototype/Assets/Neverwas`, including the [Titanic build entry point](../../NeverwasPrototype/Assets/Neverwas/Editor/MakeTitanic.cs), and the [package manifest](../../NeverwasPrototype/Packages/manifest.json). Treat project code as an internal reference. Check source ownership and applicable package terms before carrying files forward. Keep the old scenes, builds and records intact. No credit for proven compatibility in these figures.
+Static inspection covered the Unity sources under `NeverwasPrototype/Assets/Neverwas`, including the Titanic build entry point (`223ae24:NeverwasPrototype/Assets/Neverwas/Editor/MakeTitanic.cs`), and the [package manifest](../../NeverwasPrototype/Packages/manifest.json). Treat project code as an internal reference. Check source ownership and applicable package terms before carrying files forward. Keep the old scenes, builds and records intact. No credit for proven compatibility in these figures.
 
 | Candidate | Disposition and first check |
 | --- | --- |

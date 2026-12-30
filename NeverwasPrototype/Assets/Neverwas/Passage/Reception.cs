@@ -9,13 +9,11 @@ namespace Neverwas.Study
         // Build-only switch. Keep the saved Passage scene and editor default on 03.
 #if UNITY_EDITOR
         static bool previewReception,previewScale,previewMenu,previewPerformance,previewEfficiency,previewFlow;
-        static bool previewEndurance,previewGallery,previewFinish,previewEvacuation;
-        static bool PreviewFinish => previewFinish || previewEvacuation;
-        static bool PreviewWalking => previewFlow || previewEndurance || previewGallery || PreviewFinish;
-        readonly bool evacuation=previewEvacuation;
-        readonly bool finishStudy=PreviewFinish;
-        readonly bool galleryStudy=previewGallery || PreviewFinish;
-        readonly bool enduranceStudy=previewEndurance || previewGallery || PreviewFinish;
+        static bool previewEndurance,previewGallery,previewFinish;
+        static bool PreviewWalking => previewFlow || previewEndurance || previewGallery || previewFinish;
+        readonly bool finishStudy=previewFinish;
+        readonly bool galleryStudy=previewGallery || previewFinish;
+        readonly bool enduranceStudy=previewEndurance || previewGallery || previewFinish;
         readonly bool flowStudy=PreviewWalking;
         readonly bool efficiencyStudy=previewEfficiency || PreviewWalking;
         readonly bool performanceStudy=previewPerformance || previewEfficiency || PreviewWalking;
@@ -34,11 +32,6 @@ namespace Neverwas.Study
         readonly bool reception=false,scaleStudy=false,menuStudy=false,performanceStudy=false;
 #endif
 #if !UNITY_EDITOR
-#if NW_EVACUATION
-        readonly bool evacuation=true;
-#else
-        readonly bool evacuation=false;
-#endif
 #if NW_FINISH
         readonly bool finishStudy=true;
 #else
@@ -87,7 +80,7 @@ namespace Neverwas.Study
             if(scaleStudy) guestCount=ScaleCount;
             if(menuStudy)
             {
-                menuOpen=!evacuation;
+                menuOpen=true;
                 detailIndex=galleryStudy ? 1 : 2;
                 if(performanceStudy) ApplyRenderPreset();
             }
@@ -298,7 +291,7 @@ namespace Neverwas.Study
             {
                 // Guests stay outside the handrails. A straight translation
                 // can be clamped to the aisle once, even on a long frame.
-                time=evacuation?(float)rescue.Seconds:time+dt;
+                time+=dt;
                 eye.transform.position=InAisle(eye.transform.position+velocity*dt);
                 PoseReception();
                 return;

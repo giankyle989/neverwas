@@ -82,7 +82,6 @@ namespace Neverwas.Study
 
         void OnDestroy()
         {
-            if (evacuation) ReleaseEvacuationView();
             if (reception)
             {
                 ReleaseHall();

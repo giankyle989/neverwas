@@ -1,5 +1,7 @@
 # NEVERWAS · Art Bible
 
+**Current visual study** · [The Last Letter](../planning/roadmap.md#visual-review) tests a single clerk and counter under cool daylight and a warm desk lamp. Use the [Blender full-body reference](../../art/letter-clerk.md) to check scale and expression. London and Before Midnight examples below describe earlier studies.
+
 **Creative direction for review · Edition 1**
 [Before Midnight in practice](../chapters/before-midnight-art.md) · [Game concept §7](./game-concept.md#7-art-and-audio-direction) · [Title and HUD study](./interface/README.md)
 

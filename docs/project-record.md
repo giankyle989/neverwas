@@ -1,6 +1,10 @@
 # Project record
 
-Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [development plan](./planning/prototype-plan.md#5-build-backlog) remains the task list.
+Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [roadmap](./planning/roadmap.md) identifies current work.
+
+## The Last Letter · Visual foundation in progress
+
+[The Last Letter](./tasks/visual-foundation.md) replaces London and Titanic as the sole active prototype. The verified VF07 Windows build integrates the [Blender post office](../art/letter-office.md), camera HUD, moving letter and the clerk’s reactions. VF06 establishes the [character workflow](./engineering/3d-modeling.md#character-creation) with the [layered clerk](../art/letter-clerk.md). Fit a clothed full-body A-pose first, bind one skeleton, then pose for the room. The creator reviewed the clerk in Unity and approved this approach for the prototype. Preserve the full body in Blender and omit skin hidden by fixed clothing from the Unity export. The separate Phase 2 has been retired. London and Titanic sources, including their chapter-specific tests and Titanic evacuation mode, were removed on this branch. Use Git revision `223ae24` for historical source references. The standalone Passage benchmark remains separate. Older entries below preserve results and open questions. They do not authorize continuing the previous milestones.
 
 ## Before Midnight · Visual quality 2 in progress
 
@@ -8,11 +12,11 @@ Keep this short. Add the newest milestone result, consequential decision, or int
 
 ## Before Midnight · Visual quality 1 approved
 
-The creator approved [Marta and the saloon with the corrected grip](./tasks/bm-supper-thumb.md). Preserve [the posed source](../art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend) at `c152325e`. The [original R2 gallery](./tasks/bm-supper-r2.md) predates the correction. The [visual milestone plan](./planning/before-midnight-visual-milestones.md) and [handoff checks](./tasks/bm-visual-milestones.md) are ready. [Milestone 2](./planning/before-midnight-visual-milestones.md#milestone-2) proposes the supper spill in a fresh session. No production started on it. G and H09 remain open. H02 remains withdrawn.
+The creator approved [Marta and the saloon with the corrected grip](./tasks/bm-supper-thumb.md). Preserve the posed source (`223ae24:art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend`) at `c152325e`. The [original R2 gallery](./tasks/bm-supper-r2.md) predates the correction. The [visual milestone plan](./planning/before-midnight-visual-milestones.md) and [handoff checks](./tasks/bm-visual-milestones.md) are ready. [Milestone 2](./planning/before-midnight-visual-milestones.md#milestone-2) proposes the supper spill in a fresh session. No production started on it. G and H09 remain open. H02 remains withdrawn.
 
 ## Before Midnight · Marta and the dining saloon · R1 comparison
 
-[Marta and the saloon](./tasks/bm-visual-supper.md) supersede the previous visual handoff. H02 is archived for regression only at `Builds/Withdrawn/BeforeMidnight-h02`. Older paths below describe the original runs. Reopen G and the final H09 handoff. Retain [the first posed source](../art/blender/bm-visual-supper/Marta-Saloon-R1-14.blend) and the 1080p approval views in `Artifacts/bm-visual-supper/14/`. No scene changes in Unity. This host has a GTX 1060 6 GB and UHD 630. H08 deliberately targeted Intel under D76. Those figures do not measure NVIDIA performance.
+[Marta and the saloon](./tasks/bm-visual-supper.md) supersede the previous visual handoff. H02 is archived for regression only at `Builds/Withdrawn/BeforeMidnight-h02`. Older paths below describe the original runs. Reopen G and the final H09 handoff. Retain the first posed source (`223ae24:art/blender/bm-visual-supper/Marta-Saloon-R1-14.blend`) and the 1080p approval views in `Artifacts/bm-visual-supper/14/`. No scene changes in Unity. This host has a GTX 1060 6 GB and UHD 630. H08 deliberately targeted Intel under D76. Those figures do not measure NVIDIA performance.
 
 ## Before Midnight · I · Historical review handoff
 

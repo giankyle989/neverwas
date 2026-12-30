@@ -21,13 +21,13 @@ One lead owns this record, project record, review links, comparisons and integra
 
 ## Evidence and handoff
 
-**Creator approved Visual Milestone 1** · [Corrected R2 source](../../art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend), SHA-256 `c152325e70d8074c9be391c81ac8487a75421ebeca02ea4e14b56cade795f90d`. The [visual milestone plan](../planning/before-midnight-visual-milestones.md) carries this standard forward.
+**Creator approved Visual Milestone 1** · Corrected R2 source (`223ae24:art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend`), SHA-256 `c152325e70d8074c9be391c81ac8487a75421ebeca02ea4e14b56cade795f90d`. The [visual milestone plan](../planning/before-midnight-visual-milestones.md) carries this standard forward.
 
 Baseline 8af2843a, SHA-256 verified. Grip and Seat show excessive projection across the wire. C03–C08 use the same unmodified 05 source for each downstream retest. No new geometry after the localized shortening.
 
 **Diagnosis** · Studio verified Blender 5.3.1 PID 44452 on a clean R2-14, Cycles CPU at frame 1. Independent visual review reproduced excessive reach at screen right in Grip and screen left in Seat and Listener. Technical review confirmed 13,464 triangles per hand, front gap L/R 0.109/0.123 mm with X +55.11/−55.81 mm and support gaps 0.095/0.015 mm. Prior reach over the edge measured 23.291/22.905 mm. Try 7 mm outward on both pads parallel to the face of the paper with a smooth transition through the shaft. Keep contact well inside the edge, the nail intact and all 428 other objects fixed.
 
-**Integration** · One lead and four specialists with three seats in parallel. thumb_studio saved the only edits in [05](../../art/blender/bm-supper-thumb/Marta-Saloon-Thumb-05.blend) and [14](../../art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend). Evidence is under `Artifacts/bm-supper-thumb/`. The checks used one corrected mesh for stages 05–13. No extra changes to detail, topology, shading or cost were needed. thumb_tech checked the reopened 14 source against 05 and R2-14. Grip, wrist, supporting fingertips, camera and lighting checks match. All 428 other geometry objects remain unchanged.
+**Integration** · One lead and four specialists with three seats in parallel. thumb_studio saved the only edits in 05 (`223ae24:art/blender/bm-supper-thumb/Marta-Saloon-Thumb-05.blend`) and 14 (`223ae24:art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend`). Evidence is under `Artifacts/bm-supper-thumb/`. The checks used one corrected mesh for stages 05–13. No extra changes to detail, topology, shading or cost were needed. thumb_tech checked the reopened 14 source against 05 and R2-14. Grip, wrist, supporting fingertips, camera and lighting checks match. All 428 other geometry objects remain unchanged.
 
 **Landmarks** · The target in the three CSV comparisons at 14 is the intended 7 mm change in the plane of the paper, derived from the measured pose. The chapter concept is a qualitative reference. In the Grip view the tips move about 27 and 21 pixels towards their respective envelope edges. Wrist and support coordinates are unchanged. The change is smaller in Listener and Seat.
 

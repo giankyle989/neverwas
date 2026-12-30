@@ -74,7 +74,6 @@ namespace Neverwas.Study
             Bulkhead(-1);
             Bulkhead(1);
             if(flowStudy) FlowDoors();
-            if(evacuation) BuildRelease();
             if(efficiencyStudy) PrepareGalleryLighting();
             if(performanceStudy)
             {
@@ -549,45 +548,30 @@ namespace Neverwas.Study
             float z=9+facing*15;
             void Rail(Material m,float x,float y,float offset,float w,float h,float depth) =>
                 Trim(m,x,y,z-facing*offset,w,h,depth);
-            bool passages=evacuation && facing>0;
-            if(passages)
-            {
-                Rail(wood,0,3.1f,0,12,1.4f,.12f);
-                Rail(wood,0,1.2f,0,4.32f,2.4f,.12f);
-                Rail(inset,0,.119f,.068f,4.32f,.238f,.201f);
-                for(int s=-1;s<=1;s+=2)
-                {
-                    Rail(wood,s*5.165f,1.2f,0,1.67f,2.4f,.12f);
-                    Rail(inset,s*5.115f,.119f,.068f,1.57f,.238f,.201f);
-                }
-            }
-            else Rail(wood,0,1.9f,0,12,3.8f,.12f);
+            Rail(wood,0,1.9f,0,12,3.8f,.12f);
             Rail(inset,0,3.32f,.098f,12,.358f,.18f);
             Rail(enamel,0,3.518f,.134f,12,.14f,.286f);
             Rail(gold,0,3.163f,.182f,12,.026f,.06f);
-            if(!passages) Rail(inset,0,.119f,.068f,11.8f,.238f,.201f);
+            Rail(inset,0,.119f,.068f,11.8f,.238f,.201f);
             Rail(inset,0,1.735f,.089f,2.764f,2.907f,.102f);
             Rail(wood,0,1.748f,.137f,2.556f,2.774f,.081f);
             Rail(brass,0,.936f,.175f,2.648f,.032f,.046f);
             foreach(int s in new[]{-1,1})
             {
-                float x=s*ExitX;
-                if(!passages) Rail(dark,x,1.25f,.14f,2.13f,2.5f,.091f);
+                float x=s*3.245f;
+                Rail(dark,x,1.25f,.14f,2.13f,2.5f,.091f);
                 for(int side=-1;side<=1;side+=2)
                 {
-                    if(!passages)
-                    {
-                        float leaf=x+side*.512f;
-                        Rail(wood,leaf,1.223f,.182f,1.009f,2.446f,.087f);
-                        Rail(inset,leaf,.542f,.227f,.81f,.771f,.053f);
-                        Rail(wood,leaf,.542f,.252f,.71f,.661f,.032f);
-                        Rail(brass,leaf,1.759f,.229f,.824f,1.036f,.048f);
-                        Rail(dark,leaf,1.759f,.249f,.763f,.98f,.034f);
-                        Rail(brass,leaf,1.759f,.269f,.036f,.99f,.023f);
-                        Rail(brass,leaf,1.759f,.267f,.766f,.034f,.023f);
-                        Rail(brass,x+side*.122f,1.049f,.25f,.091f,.285f,.056f);
-                        Turn(globe,gold,V(x+side*.122f,1.082f,z-facing*.302f),.096f);
-                    }
+                    float leaf=x+side*.512f;
+                    Rail(wood,leaf,1.223f,.182f,1.009f,2.446f,.087f);
+                    Rail(inset,leaf,.542f,.227f,.81f,.771f,.053f);
+                    Rail(wood,leaf,.542f,.252f,.71f,.661f,.032f);
+                    Rail(brass,leaf,1.759f,.229f,.824f,1.036f,.048f);
+                    Rail(dark,leaf,1.759f,.249f,.763f,.98f,.034f);
+                    Rail(brass,leaf,1.759f,.269f,.036f,.99f,.023f);
+                    Rail(brass,leaf,1.759f,.267f,.766f,.034f,.023f);
+                    Rail(brass,x+side*.122f,1.049f,.25f,.091f,.285f,.056f);
+                    Turn(globe,gold,V(x+side*.122f,1.082f,z-facing*.302f),.096f);
                     Rail(inset,x+side*1.129f,1.234f,.202f,.19f,2.468f,.164f);
                     float pillar=x+side*1.556f;
                     Rail(inset,pillar,1.634f,.17f,.417f,3.25f,.336f);

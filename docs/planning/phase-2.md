@@ -1,5 +1,7 @@
 # Phase 2 · One finished chapter
 
+> Archived prototype. See the [current roadmap](./roadmap.md) for active work.
+
 ## Scenario one · Before Midnight
 
 [Approved decisions D01–D88](./phase-2-decisions.md) · [Comparisons for the final review](./phase-2-decisions.md#final-review)
@@ -261,9 +263,9 @@ Work inside `NeverwasPrototype/` under the [existing ownership rules](../enginee
 
 | Current dependency | Proposed work and regression control |
 | --- | --- |
-| [Day](../../NeverwasPrototype/Assets/Neverwas/Runtime/Simulation/Day.cs) ends London at 720 seconds. | Give Titanic a separate pure C# attempt. One clock handles 00:20–00:28, the jump to 01:20, six playable minutes and later events. Resolve arrivals before tied departures. Freeze commitments once at +360, then resolve survival. Views consume the result even when skipped. Compare ticks, paid actions and long waits. |
-| [AttemptController](../../NeverwasPrototype/Assets/Neverwas/Runtime/World/AttemptController.cs) creates the London district. [Walker](../../NeverwasPrototype/Assets/Neverwas/Runtime/World/Walker.cs) assumes 3.2 m/s. | Make a Titanic scene and adapter. Trial the existing movement, focus and first-frame safeguards. Measure the turn, child sightline, occlusion, stairs and escorted pace both ways. A ten-second leg at that speed covers 32 metres. Revise paper costs if measured geometry disagrees. Keep landmarks usable without a map, prior discovery or audio. |
-| [ProfileStore](../../NeverwasPrototype/Assets/Neverwas/Runtime/Persistence/ProfileStore.cs) records a London result. [MakePlayer](../../NeverwasPrototype/Assets/Neverwas/Editor/MakePlayer.cs) selects the London scene. | Use a distinct versioned Titanic record and explicit build target with separate output. Only Continue writes the five fates, both stair results and escort and relief choices together. With disposable profiles, reopen both chapters and confirm the original London result and build still work. |
+| Day (`223ae24:NeverwasPrototype/Assets/Neverwas/Runtime/Simulation/Day.cs`) ends London at 720 seconds. | Give Titanic a separate pure C# attempt. One clock handles 00:20–00:28, the jump to 01:20, six playable minutes and later events. Resolve arrivals before tied departures. Freeze commitments once at +360, then resolve survival. Views consume the result even when skipped. Compare ticks, paid actions and long waits. |
+| AttemptController (`223ae24:NeverwasPrototype/Assets/Neverwas/Runtime/World/AttemptController.cs`) creates the London district. Walker (`223ae24:NeverwasPrototype/Assets/Neverwas/Runtime/World/Walker.cs`) assumes 3.2 m/s. | Make a Titanic scene and adapter. Trial the existing movement, focus and first-frame safeguards. Measure the turn, child sightline, occlusion, stairs and escorted pace both ways. A ten-second leg at that speed covers 32 metres. Revise paper costs if measured geometry disagrees. Keep landmarks usable without a map, prior discovery or audio. |
+| ProfileStore (`223ae24:NeverwasPrototype/Assets/Neverwas/Runtime/Persistence/ProfileStore.cs`) records a London result. [MakePlayer](../../NeverwasPrototype/Assets/Neverwas/Editor/MakePlayer.cs) selects the London scene. | Use a distinct versioned Titanic record and explicit build target with separate output. Only Continue writes the five fates, both stair results and escort and relief choices together. With disposable profiles, reopen both chapters and confirm the original London result and build still work. |
 
 ## Rescue checks
 

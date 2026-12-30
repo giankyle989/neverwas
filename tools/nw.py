@@ -116,9 +116,12 @@ def plan(text, args):
         tasks, exits = backlog(text)
         key = args.id
         if key is None:
-            key = next((k for k, (done, _) in tasks.items() if not done), None)
-        if key is None:
-            return "All numbered tasks are checked. Review the milestone evidence."
+            if args.save:
+                raise ValueError("Use --brief with --area and --save SLUG, or specify an archived task ID.")
+            current = briefing.active_task(ROOT)
+            if current:
+                return f"{current[0]} | docs/tasks/{current[1]}.md"
+            return "See docs/planning/roadmap.md for current work."
         if key not in tasks:
             raise ValueError(f"Unknown task {key}. Use a number such as 0.1.")
         objective = tasks[key][1]
@@ -214,8 +217,8 @@ def validate(root, *, model=None, scenario_task=None):
         if not (project / rel).exists():
             raise ValueError(f"Incomplete project: missing {rel}")
     assets = project / "Assets/Neverwas"
-    if tasks.get("1.1", (False,))[0] and not (assets / "Scenes/Prototype.unity").is_file():
-        raise ValueError("Task 1.1 marked done but prototype entry scene is missing")
+    if not (assets / "Scenes/LetterRoom.unity").is_file():
+        raise ValueError("LetterRoom.unity entry scene is missing")
     if assets.exists() != assets.with_suffix(".meta").exists():
         raise ValueError("Check Assets/Neverwas and its folder metadata")
     for path in assets.rglob("*"):
@@ -293,8 +296,8 @@ def main():
     context.add_argument("--budget", type=int, default=400, help="Soft word budget (100-1000).")
     status = commands.add_parser("status")
     status.add_argument("--task", help="Include this task's recorded state instead of the project pointer.")
-    status.add_argument("--phase", choices=("1", "2", "all"), default="all")
-    board = commands.add_parser("dashboard", help="Show both phases and measured local usage.")
+    status.add_argument("--phase", choices=("1", "2", "all"), help="Inspect an archived prototype.")
+    board = commands.add_parser("dashboard", help="Show active work and measured local usage.")
     board.add_argument("--html", action="store_true", help="Write a private snapshot under Artifacts.")
     usage = commands.add_parser("usage", help="Add a measured usage increment under Local/harness.")
     usage.add_argument("task")
@@ -321,7 +324,7 @@ def main():
     commands.add_parser("task").add_argument("id")
     planner = commands.add_parser("plan", help="Preview or save a task plan")
     target = planner.add_mutually_exclusive_group()
-    target.add_argument("id", nargs="?", help="Task ID (default: next open item)")
+    target.add_argument("id", nargs="?", help="Explicit archived task ID. Omit for current work.")
     target.add_argument("--brief", help="Describe unnumbered work. Also specify --area.")
     planner.add_argument("--area", choices=planning.TEAMS)
     planner.add_argument("--model", choices=planning.MODEL_SKILLS,
@@ -371,20 +374,19 @@ def execute(args):
                                  released=args.released, no_successor=args.no_successor, build_name=args.build))
         return
     if args.action == "dashboard":
-        tasks, _ = backlog((ROOT / PLAN).read_text(encoding="utf-8"))
-        count = sum(done for done, _ in tasks.values())
-        return metrics.dashboard(ROOT, f"Phase 1 / {count} of {len(tasks)} tasks complete",
-                                 milestones.status(ROOT), args.html, args=args)
+        current = briefing.active_task(ROOT)
+        progress = current[0] if current else "See docs/planning/roadmap.md for current work."
+        return metrics.dashboard(ROOT, progress, args.html, args=args)
     if args.action == "status":
         if args.task:
             briefing.brief(ROOT, args.task, compact=True)
-        elif args.phase == "all":
+        elif not args.phase:
             briefing.active(ROOT)
-        if args.phase != "2":
-            print("Phase 1 / What we owe")
+        if args.phase in ("1", "all"):
+            print("Archive / What we owe")
             report((ROOT / PLAN).read_text(encoding="utf-8"))
-        if args.phase != "1":
-            print("Phase 2 / Titanic")
+        if args.phase in ("2", "all"):
+            print("Archive / Titanic")
             for row in milestones.status(ROOT):
                 print(" | ".join(row))
         return

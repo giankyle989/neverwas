@@ -22,7 +22,7 @@ namespace Neverwas.Study
         bool paused, lost, silent;
         const float End = 30;
         bool Playing => !reception && time < End;
-        bool Frozen => paused || lost || (evacuation && (rescuePaused || confirmDeparture || rescue.Finished));
+        bool Frozen => paused || lost;
 
         void Start()
         {
@@ -55,12 +55,10 @@ namespace Neverwas.Study
                 actor = null;
             }
             if (actor) BindActing();
-            if (evacuation) ResetEvacuation();
             if (reception) PrepareReception();
             InitAudio();
             Begin();
             if (!reception) SetupProbe();
-            else if (evacuation) SetupEvacuationProbe();
             else
             {
                 SetupReceptionProbe();
@@ -130,7 +128,7 @@ namespace Neverwas.Study
         void Lock()
         {
             if (testing) return;
-            bool free=Frozen || menuOpen || (evacuation && !rescueStarted);
+            bool free=Frozen || menuOpen;
             Cursor.visible = free;
             Cursor.lockState = free || Playing ? CursorLockMode.None : CursorLockMode.Locked;
             if(menuStudy && !free) ignoreLookThrough=Time.frameCount+1;
@@ -139,14 +137,6 @@ namespace Neverwas.Study
         void OnApplicationFocus(bool focus)
         {
             if (testing || !eye) return;
-            if (evacuation)
-            {
-                lost=!focus;
-                if(lost) PauseEvacuation();
-                Lock();
-                PauseSound();
-                return;
-            }
             if (autoRunning)
             {
                 if (focus) autoHadFocus=true;
@@ -167,13 +157,6 @@ namespace Neverwas.Study
         void OnApplicationPause(bool suspended)
         {
             if (!suspended || !enduranceStudy || testing) return;
-            if (evacuation)
-            {
-                PauseEvacuation();
-                Lock();
-                PauseSound();
-                return;
-            }
             if (autoRunning) StopAuto("Application suspended.");
             else CancelBenchmark();
         }
@@ -182,7 +165,6 @@ namespace Neverwas.Study
         {
             if(performanceStudy && renderHeight!=Screen.height) ApplyRenderPreset();
             if (testing) return;
-            if (evacuation) { UpdateEvacuation(); return; }
             if (autoRunning || autoPath!=null) { UpdateAuto(); return; }
             if (benchmarking)
             {

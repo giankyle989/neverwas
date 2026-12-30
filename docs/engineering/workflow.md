@@ -89,13 +89,13 @@ In the first case, delay the driver’s reply without delaying the action. The s
 ## Progress and measured usage
 
 ```powershell
-python tools/nw.py status --phase 2
+python tools/nw.py status
 python tools/nw.py dashboard
 python tools/nw.py dashboard --html
-python tools/nw.py --track titanic-m3 check
+python tools/nw.py --track visual-foundation check
 ```
 
-The Phase 1 plan still owns numbered tasks. The Phase 2 view reads the delivery table and task files. A started record, a recorded next step and a successor record describe documents. Verify completion independently. Optionally add a single line `**Delivery** · blocked`, `ready` or `verified` under the milestone's evidence heading when supported by the evidence. HTML snapshots go to unique files in ignored Artifacts.
+Default status follows the latest active project entry. Use `status --phase 1` for archived London tasks and `status --phase 2` for the historical Titanic delivery table and task files. A started record, a recorded next step and a successor record describe documents. Verify completion independently. Optionally add a single line `**Delivery** · blocked`, `ready` or `verified` under the milestone's evidence heading when supported by the evidence. HTML snapshots go to unique files in ignored Artifacts.
 
 Use `--track TASK` before a command for local execution time from script entry through command completion, including imports and parsing. Interpreter startup, log writing and parse failures are outside the measurement. Compare complete launches with an external timer. Command durations can overlap. The dashboard keeps them separate from task wall time.
 

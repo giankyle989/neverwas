@@ -94,11 +94,6 @@ namespace Neverwas.Study
 
         void PrepareFlow()
         {
-            if(evacuation)
-            {
-                PrepareEvacuationRoutes();
-                return;
-            }
             routes=new (Circuit,float,Pose)[ScaleCount];
             var paths=new[]{new Circuit(-1,true),new Circuit(-1,false),new Circuit(1,true),new Circuit(1,false)};
             for(int i=0;i<ScaleCount;i++)
@@ -131,11 +126,6 @@ namespace Neverwas.Study
 
         void PlaceFlow(float t)
         {
-            if(evacuation)
-            {
-                PlaceEvacuation();
-                return;
-            }
             for(int i=0;i<guestCount;i++)
                 routes[i].path.Place(guests[i],t,routes[i].start);
         }

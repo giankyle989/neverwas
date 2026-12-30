@@ -24,7 +24,7 @@ Combine findings here, link this review in the roadmap, check the saved output i
 
 ## Evidence and handoff
 
-**Setup passed.** The three specialists worked in parallel as assigned. The project writer added the [review steps](../planning/roadmap.md#phase-0--review-the-browser-prototype-and-setup). The verification engineer found Git 2.54.0.windows.1, Python 3.13.17, Unity 6000.3.30f1, Windows x64 support and a 3D template requesting URP 17.0.1. The actual package lock and first build belong to 1.1. Unity was never launched.
+**Setup passed.** The three specialists worked in parallel as assigned. The project writer added the [review steps](../planning/previous-roadmap.md#phase-0--review-the-browser-prototype-and-setup). The verification engineer found Git 2.54.0.windows.1, Python 3.13.17, Unity 6000.3.30f1, Windows x64 support and a 3D template requesting URP 17.0.1. The actual package lock and first build belong to 1.1. Unity was never launched.
 
 - `python tools/nw.py status` returned 0/35 with 0.1 next. `python tools/nw.py plan 0.1` previewed two waves. The verifier compared hashes of the backlog and saved 0.1 record before and after. Both matched.
 - `python tools/nw.py check` passed for 35 tasks, 14 QA cases, 67 documents, 46 skills and 21 agents. The lead and verifier each passed all 59 tests with `python -B -m unittest discover -s tools -p "test_*.py"`. These checks cover the harness. Unity and participant checks remain unrun.

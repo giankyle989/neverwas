@@ -1,7 +1,9 @@
 # NEVERWAS
+
+> Archived prototype. See the [current roadmap](./roadmap.md) for active work.
 ## First playable Unity prototype · Development plan
 
-**Plan 1.0** · Based on [Game Concept v0.3](../design/game-concept.md) · [Phase 1 of the project roadmap](./roadmap.md#phase-1--first-playable-unity-prototype)  
+**Plan 1.0** · Based on [Game Concept v0.3](../design/game-concept.md) · [Phase 1 of the project roadmap](./previous-roadmap.md#phase-1--first-playable-unity-prototype)
 **Deliverable** A private Windows build that a new player can start, investigate, finish, retry, and leave with a recorded outcome without a developer present.
 
 **Question to answer**  

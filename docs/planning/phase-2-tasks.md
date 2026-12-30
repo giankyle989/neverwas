@@ -1,5 +1,7 @@
 # Phase 2 task list · Before Midnight
 
+> Archived prototype. See the [current roadmap](./roadmap.md) for active work.
+
 **Visual quality · [Milestone 1 approved](../tasks/bm-supper-thumb.md).** Use corrected R2 `c152325e` for Marta and the saloon. [Visual Milestone 2 · The supper spill](./before-midnight-visual-milestones.md#milestone-2) is the proposed next study. Follow the [R2 review standard](./before-midnight-visual-milestones.md#r2-review-standard) in a fresh authorized session. H02 is withdrawn. The end-of-chapter review applies after replacement and revalidation.
 
 **Starting point.** [The Reply](../chapters/phase-2-first.md) develops the G01 r7 proposal. We have a [six-act flow](../chapters/before-midnight-flow.md), [Art Bible](../design/art-bible.md), [chapter art direction](../chapters/before-midnight-art.md), [interface study](../design/interface/README.md) and [opening board](../tasks/opening-board.md). These are inputs to production. Track evidence against the rows below. Benchmarking is closed.
@@ -192,4 +194,4 @@ Collect the answers in one pass. Apply selected changes together, leaving skippe
 - [ ] **I04** Fix the largest demonstrated obstacle. Repeat affected H checks, compare an unchanged route and retest with fresh players as authorized. Record insufficient evidence as inconclusive.
 - [x] **I05** Document the decision to release privately, revise, gather evidence or stop. If approved, retain the exact verified Windows package, checksum, notes, controls, backup and rollback instructions. Update the worksheet and project record with remaining risks, actual cost and the smallest next test.
 
-**Exit** · Name the retained revision and the decision supported by observed play. The [roadmap](./roadmap.md#phase-2--finish-one-chapter) reserves wider campaign work and public launch for later phases.
+**Exit** · Name the retained revision and the decision supported by observed play. The [roadmap](./previous-roadmap.md#phase-2--finish-one-chapter) reserves wider campaign work and public launch for later phases.

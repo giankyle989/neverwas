@@ -60,7 +60,13 @@ class WorkflowTests(unittest.TestCase):
 
     def test_status_without_false_completion(self):
         self.put("docs/tasks/titanic-m1.md", "## Evidence and handoff\nPending implementation.")
-        status = self.cli("status")
+        self.put("docs/project-record.md", "## Letter room in progress\n[Current](./tasks/letter.md)")
+        self.put("docs/tasks/letter.md", "## Current state\n**Status** · In progress")
+        for cmd in ("status", "dashboard", "plan"):
+            self.assertIn("Letter room", self.cli(cmd))
+            self.assertNotIn("Ada at the lamp", self.cli(cmd))
+            self.assertNotIn("numbered tasks complete", self.cli(cmd))
+        status = self.cli("status", "--phase", "all")
         self.assertIn("numbered tasks complete", status)
         self.assertIn("Ada at the lamp | Started", status)
         self.assertNotIn("Evidence recorded", status)
@@ -142,7 +148,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(rows[1][4:], ("800", "102", "0.0200"))
         self.assertIn("test-run", self.cli("dashboard"))
         page = Path(self.cli("dashboard", "--html")).read_text(encoding="utf-8")
-        self.assertIn("Ada at the lamp", page)
+        self.assertNotIn("Ada at the lamp", page)
         self.assertIn("test-run", page)
         self.assertNotIn("999.9", (self.root / "Local/harness/metrics.jsonl").read_text())
         for values in (("--usd", "nan"), ("--seconds", "-1"), ("--tokens-in", "2"), ()):
