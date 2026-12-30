@@ -3,9 +3,9 @@
 ## Current state
 
 **Owner** · Harness lead in task/harness-efficiency, C:\GameDev\neverwas-harness-efficiency
-**Revision** · Base 8ae39582c3a27af7e936d5140c4f324c336ceefa
-**Status** · Reviewed for authorized integration into local main
-**Next** · Verify the integrated main revision against the reviewed task branch and rerun the full suite.
+**Revision** · Integrated 5a2bd55 from base 8ae3958
+**Status** · Integrated and verified on local main
+**Next** · Keep the task worktree and local evidence. Defer the shared record link until VQ2 releases it.
 **Limits** · No production sessions, shared records, art, Unity, billing or task migrations
 
 ## Specification
@@ -43,4 +43,6 @@ Initial audit on base found 25 to 32 scenario assignments under --small and 18 t
 
 **Environment** · The default Windows Python launcher failed. The bundled interpreter and tools/nw.ps1 worked. Doctor located Blender but did not find the project Unity editor or uvx. No project dependencies installed. Local/harness contains one real tracked check and the three implementation launches in this task tree, with no invented cost. The dashboard kept missing totals unreported.
 
-**Final checks and handoff** · Both full unittest suites ran outside the sandbox with disposable fixtures and the same interpreter to support Windows hardlinks. Base 8ae3958 passed 105 tests in 69.366 s. The revised suite passed 135 tests in 42.547 s. Repository check, focused context, planner controls, duplicate XML, cross-worktree dashboard and whitespace checks passed. Preserve the uncommitted tree and ignored Artifacts/harness-efficiency.patch for integration. Defer the project record link until the VQ2 owner releases it. No automatic merge, cleanup or push.
+**Final checks and handoff** · Both full unittest suites ran outside the sandbox with disposable fixtures and the same interpreter to support Windows hardlinks. Base 8ae3958 passed 105 tests in 69.366 s. The revised suite passed 135 tests in 42.547 s. Repository check, focused context, planner controls, duplicate XML, cross-worktree dashboard and whitespace checks passed. The original handoff patch remains in ignored Artifacts/harness-efficiency.patch. Defer the project record link until the VQ2 owner releases it. No automatic merge, cleanup or push.
+
+**Local integration** · The user authorized all four phases on local main. The retained patch matched exactly before the integration plan update. Fast-forwarded 8ae3958 to 5a2bd55. One independent scope reviewer confirmed all 25 non-record files match the patch, all four phases are present, and VQ2 shared records, assets and unrelated directories are outside the diff. All 135 tests passed in 42.213 s on main with the bundled Python interpreter. Repository and whitespace checks, a role brief, 25 scenario and 18 source assignments under --small and the cross-worktree dashboard passed. No Unity or Blender launch. The only follow-up is this handoff update. Local commits use the temporary Codex identity. No push or cleanup.
