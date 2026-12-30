@@ -2,10 +2,10 @@
 
 ## Current state
 
-**Owner** · Lead, C:\GameDev\neverwas-autonomy-program on task/autonomy-program
-**Revision** · Base 8a6c1e4a2f2d1092cad558b3e75263b8ca0a7217
-**Status** · A1–A6 verified. User authorized integration into local main.
-**Next** · Verify local main against the reviewed tree. Keep live requests disabled unless separately authorized. Defer shared record links until VQ2 releases them.
+**Owner** · Lead, C:\GameDev\neverwas on main. Retained task/autonomy-program at C:\GameDev\neverwas-autonomy-program
+**Revision** · Implementation 703b228 on main from base 8a6c1e4
+**Status** · A1–A6 integrated into local main and verified. No push.
+**Next** · Retain the handoff tree and pilot evidence. Keep live requests disabled unless separately authorized. Defer shared record links until VQ2 releases them.
 **Limits** · Opt-in local automation. Only the reviewed fast-forward in primary. Keep unrelated files, other worktrees, shared records, editors, sessions and permissions untouched. No push, release or live model spend.
 
 ## Specification
@@ -67,3 +67,7 @@ The original main checkout contains two unrelated untracked directories. Existin
 - Independently verified 22 bundle files and replay with zero extra attempts. Local/autonomy/review-verified-pilot-03-1858321c22f4/report.txt has SHA-256 db32992d9e50cd47576b8a252ab686988eeb41bf79dbe7c51181f6bc9ed23b5a. The manifest digest is b70c82d613c3750d5e393c5564ca05649f15b498df1438583efd1e8c4de813f0. A separate scope reviewer checked both final runs, source drift, delayed dispatch and draft controls and found no blocking issues.
 - Full bundled Python 3.12 unittest discovery passed 244 tests in 69.745 seconds. Git whitespace and repository checks passed. Fifteen alternating fresh-process trials against 8a6c1e4 yielded status medians 330 to 333 ms and plan 340 to 340 ms. Five check trials yielded 1.318 to 1.115 s. In-process comparisons over 101 pairs found identical plan and status output and no autonomy imports. Timing varies with machine load.
 - This release supports approved local checks, context, reports and optional explicit tool-free text drafts. No arbitrary implementation or editor control, automatic acceptance, live API use, installed services or source integration. Provider and GPU tests used doubles, build fixtures were synthetic and no Unity or Blender qualifications were run. Token and monetary spend remain unknown. The eight-hour trial and wider autonomy qualification remain outstanding. Main still has its unrelated untracked directories. Retain the local patch and evidence until reviewed.
+
+**Local integration** · Main advanced from 8a6c1e4 to 703b228 by fast-forward. One lead and one independent reviewer verified the 29-file scope. All 28 implementation, test and guide diffs matched the reviewed patch exactly. Only this record gained integration notes. No changes to the roadmap, project record, ongoing editor work or unrelated untracked directories. No push.
+
+On main, 244 tests passed in 66.646 seconds. Repository and whitespace checks passed. The offline main-integration-703b228 pilot completed 20 jobs once with zero retries and zero model calls. All 22 bundle files verified and identical resubmission launched zero jobs. Manifest SHA-256 730b121094182008698aba7a49747777b04ab296084658179569a9c9aeb0c2a0. Receipts are revision-specific, so after this documentation handoff use a fresh run ID. Live model usage, extended unattended operation and editor performance remain unassessed.
