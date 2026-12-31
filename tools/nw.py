@@ -77,10 +77,10 @@ def worktree_command(action, key):
         planning.check_slug(key)
     if action == "prepare":
         path = worktrees.prepare(ROOT, key)
-        print(f"Prepared {path} on task/{key}")
+        print(f"Prepared {path} on {worktrees.branch_name(key)}")
     else:
-        worktrees.validate(ROOT, worktrees.primary(ROOT), key)
-        print(f"Verified {ROOT} on task/{key}")
+        branch = worktrees.validate(ROOT, worktrees.primary(ROOT), key)
+        print(f"Verified {ROOT} on {branch}")
 
 
 def check_plan_tree(key, owner):

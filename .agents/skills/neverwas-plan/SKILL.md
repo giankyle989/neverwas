@@ -10,7 +10,7 @@ Use the [working agreement](../../../AGENTS.md) for ownership, startup and verif
 Run `python tools/nw.py context KEY` to resume a task. Verify current state against files and sessions. For legacy records, read the specification, relevant plan and applicable evidence. Never infer ownership from a historical instruction.
 
 - Start with the [roadmap](../../../docs/planning/roadmap.md) and default status. Use numbered tasks only for explicit historical requests.
-- For briefs use `python tools/nw.py plan --brief "Correct a link" --area docs --scope trivial --save correct-link`. Select [staffing and capacity](../../../docs/engineering/workflow.md#staffing) for the actual risk.
+- For briefs use `python tools/nw.py plan --brief "Correct a link" --area docs --scope trivial --save docs-correct-link`. Select [staffing and capacity](../../../docs/engineering/workflow.md#staffing) for the actual risk.
 - For read-only reviews omit `--save` and the slug. Keep the plan in chat.
 - For chapters, cutscenes and models follow [specialist requirements](../../../docs/engineering/workflow.md#specialist-requirements) and [parallel assignments](../../../docs/engineering/development-guide.md#parallel-pipeline-work). Preserve checklists. Diagnose a correction before choosing affected stages.
 

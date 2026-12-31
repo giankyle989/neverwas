@@ -7,7 +7,7 @@ Follow [AGENTS.md](../../AGENTS.md) for every project task. The lead starts with
 Prepare and verify the [task worktree](./workflow.md#task-worktrees) before saving. Use the same key for preparation and planning. Read the current handoff with `status`. Save new work by named brief. Supply a numbered ID only when explicitly revisiting the archive.
 
 ```powershell
-python tools/nw.py plan --brief "Repair the worksheet link" --area docs --scope trivial --save repair-worksheet-link
+python tools/nw.py plan --brief "Repair the worksheet link" --area docs --scope trivial --save docs-repair-worksheet-link
 ```
 
 The command creates `docs/tasks/<id>.md` or `docs/tasks/<slug>.md`. For a brief, choose a unique lowercase name with hyphens. Repeating the command returns the existing path without modifying the file. **Read that file first.** Compare the saved scope, decisions and next action with the current request and worktree. Update a continuing task in place. Use a new slug for unrelated work.

@@ -6,7 +6,7 @@ Use the [roadmap](./planning/roadmap.md) for scope. Keep recent decisions and op
 
 The [pinned Windows comparison](./tasks/letter-1080.md) measured 147.79 FPS on c23aa24 and 140.48 FPS on f96e926 with a GTX 1660 at 1080p. Keep c23aa24 as the performance reference. Investigate the regression before promoting the office changes. Windows did not expose Vega 11.
 
-[Documentation handoff](./tasks/active-docs.md) records the startup checks and scope of the cleanup.
+[Documentation handoff](./tasks/docs-active-docs.md) records the startup checks and scope of the cleanup.
 
 ## The Last Letter · Office rendering
 

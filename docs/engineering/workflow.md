@@ -7,11 +7,13 @@ Run from the assigned repository root. Existing milestone assignments stay in fo
 Every new task that writes project files gets one linked Git worktree, including a single documentation edit. Use the backlog ID for numbered work and the brief slug otherwise. All specialists for that assignment share its tree. Existing tasks underway in the primary checkout can finish there. Read-only checks and plan previews need no new tree.
 
 1. Check active sessions, the task record, `git status --short`, `python tools/nw.py status` and `python tools/nw.py worktree list`. Inspect the relevant project record and inputs. Reuse a task's verified branch and owner. If a path, branch or owner is uncertain, reconcile it before proceeding. Never force a second checkout or prune an unknown registration.
-2. From primary on main, prepare a new assignment once. The harness uses committed HEAD, creates a sibling directory named `<repo>-<key>` on `task/<key>`, and checks Git registration. It refuses a conflicting path, branch or unfinished primary task record. A linked tree has its own index and files. Uncommitted assets, local configuration, ignored evidence and Unity caches stay in their original checkout. Check for required dependencies before editing. Read explicitly approved local references at their original paths. Never copy the entire dirty tree.
+2. From primary on main, prepare a new assignment once. The harness uses committed HEAD, creates a sibling directory named `<repo>-<key>` on a new branch, and checks Git registration. It refuses a conflicting path, branch or unfinished primary task record. A linked tree has its own index and files. Uncommitted assets, local configuration, ignored evidence and Unity caches stay in their original checkout. Check for required dependencies before editing. Read explicitly approved local references at their original paths. Never copy the entire dirty tree.
 3. Switch to the printed root, verify it, repeat startup checks, then save the plan. The following example starts a documentation task.
 
+Keep the task key unchanged in commands and directory names. For new branches the harness splits a recognized type from the description (`fix-link` becomes `fix/link` and `docs-git-conventions` becomes `docs/git-conventions`). Numbered IDs use `feat/` (`1.1` becomes `feat/1.1`). Other slugs use `chore/` (`plain` becomes `chore/plain`). Existing assignments on `task/<key>` still verify. For example, resume `task/fix-link` with `python tools/nw.py worktree verify fix-link` in its registered tree.
+
 ```powershell
-$key = 'repair-worksheet-link'
+$key = 'docs-repair-worksheet-link'
 python tools/nw.py worktree prepare $key
 if ($LASTEXITCODE) { throw 'Check existing worktrees and ownership' }
 Set-Location -LiteralPath "$($PWD.Path)-$key" -ErrorAction Stop
