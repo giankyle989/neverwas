@@ -1,5 +1,7 @@
 # NEVERWAS · Titanic · Before Midnight
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 **Phase 2 scenario one · [G02 r8](../tasks/bm-a01-warning.md) · Design spoilers.** Evening of 14 April into 15 April 1912. From [G01 r7](../tasks/six-countdowns.md) retain the [six acts](../tasks/before-midnight-acts.md) and [opening](../tasks/first-memory.md). The memories, headline, travellers, private messages, crew exchanges and captain’s change of mind are inventions. The [historical foundation](#g02--s03s05-historical-foundation) sets their limits.
 
 ## 1. Chapter choice

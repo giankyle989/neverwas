@@ -297,13 +297,10 @@ def _sections(tasks, field):
     ]
 
 
-def dashboard(root, progress, stages, html, *, args=None):
+def dashboard(root, progress, html, *, args=None):
     include_all = getattr(args, "all_worktrees", False)
     field = getattr(args, "group_by", "task")
-    sections = [
-        ("Titanic / Phase 2", ("Stage", "Delivery", "Record"), list(stages)),
-        *_sections(_tasks(root, include_all), field),
-    ]
+    sections = list(_sections(_tasks(root, include_all), field))
     scope = "registered worktrees" if include_all else "current checkout"
     note = (f"Usage scope covers {scope}. A dash means unreported or incomplete. "
             "First pass counts tasks accepted without rework or blocking among reviewed tasks. "

@@ -13,6 +13,18 @@ Add applicable stages to these minimums. A sculpted, textured character with bak
 
 In the checklist set `Delivery` to the scope above. List additional required IDs in `Additional stages`, separated by spaces, or use `none` if the minimum covers the assignment. For a refinement, list the affected work beyond 14, including any downstream tests that must be repeated. Record the reason for any later scope change. Follow the [completion check](./development-guide.md#model-evidence) for each task.
 
+## Character creation
+
+Start a human character with the complete Blender Human Base Meshes figure in a neutral A-pose. Record the bundle version, object, author, license and any proportion edits. Establish metre scale, a floor origin and a forward direction that match the Unity scene. Keep the character's own head, hands and feet connected to the anatomical design. Check eye height, reach and shoulder clearance against the intended props.
+
+1. **Dress the neutral figure.** Preserve the underlying body. Keep skin materials, facial features, grooming, inner garments, main garments, outer garments, accessories and surface details editable separately wherever used. Fit garments from the inside out with actual clearance at collars, shoulders, elbows, wrists and hems. A garment can start as a duplicate of a body surface. Give it its own geometry and fit. Keep covered anatomy recoverable with reversible masks or remove hidden faces only on an export copy.
+2. **Save the clothed A-pose.** Compare front, side, back and intended camera views before binding. Review silhouette, seams, body coverage and prop clearances. Keep a versioned, reusable neutral source through all later edits.
+3. **Bind the layers.** Use a single skeleton with the A-pose as rest. Transfer compatible weights from the body to each garment and adjust them at bends. Normalize influences, check for unweighted vertices and respect the importer limit. Attach rigid accessories and grooming to their supporting bones. Verify that returning to rest recovers the original fit.
+4. **Pose for the scene.** Keep the performance in the rig or action. Review intermediate bends and a stress pose as well as the intended gesture. Check both sides for pinching, skin breakthrough, floating trim, floor contact and hand placement. Correct the neutral fit or weights and repeat affected checks before export.
+5. **Verify in Unity.** Inspect the actual skinned import in the rest pose and the performance pose. Measure deformed vertices for contact. Save an unobstructed full figure and the player's view with the real lighting, props and interaction. Recheck reaction and retry. Record the exact sources, exported revision, views, test results and remaining limits in the task record.
+
+See [The Last Letter clerk](../../art/letter-clerk.md) for the first application of this workflow.
+
 ## Visual quality during long sessions
 
 Allow hours for a character when needed. A time estimate helps schedule work. It never justifies lowering the agreed target, skipping a pass or approving a stand-in. At C01 pair the [art bible](../design/art-bible.md) and chapter reference with the closest intended camera, a wider view and a visible reason to reject the work. For a speaking character check facial structure, gaze and hand contact up close, then hair, tailoring, posture and recognition across the room.

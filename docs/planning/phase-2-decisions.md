@@ -1,5 +1,7 @@
 # Before Midnight · Approved development decisions
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 The user approved **all 88 recommendations** for [Phase 2](./phase-2.md). Build to these defaults. Keep the [playable comparisons](#final-review) for one review of the completed chapter. Research, timing trials and performance measurements still have to establish what works.
 
 Use **decision D01** for the scenario choice and **task D01** for the title implementation. The two lists have independent IDs. The [production checklist](./phase-2-tasks.md) tracks work and evidence. The [worksheet](../chapters/phase-2-first.md) owns the story and its rules.

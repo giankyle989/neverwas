@@ -4,12 +4,10 @@
 
 Follow [AGENTS.md](../../AGENTS.md) for every project task. The lead starts with [neverwas-plan](../../.agents/skills/neverwas-plan/SKILL.md), inspects the request, working tree and [record](../project-record.md), then saves the specification and plan before dispatch. Use one [task record](../templates/task-record.md) per task, even for a small fix. The user’s requested scope takes priority.
 
-Prepare and verify the [task worktree](./workflow.md#task-worktrees) before saving. Use the same key for preparation and planning. From that tree choose one command for the next open item, a specific numbered task, or a named brief.
+Prepare and verify the [task worktree](./workflow.md#task-worktrees) before saving. Use the same key for preparation and planning. Read the current handoff with `status`. Save new work by named brief. Supply a numbered ID only when explicitly revisiting the archive.
 
 ```powershell
-python tools/nw.py plan --save
-python tools/nw.py plan 2.1 --save
-python tools/nw.py plan --brief "Repair the worksheet link" --area docs --scope trivial --save repair-worksheet-link
+python tools/nw.py plan --brief "Repair the worksheet link" --area docs --scope trivial --save docs-repair-worksheet-link
 ```
 
 The command creates `docs/tasks/<id>.md` or `docs/tasks/<slug>.md`. For a brief, choose a unique lowercase name with hyphens. Repeating the command returns the existing path without modifying the file. **Read that file first.** Compare the saved scope, decisions and next action with the current request and worktree. Update a continuing task in place. Use a new slug for unrelated work.
@@ -22,7 +20,7 @@ Maintain [current state](./workflow.md#context-and-rechecks) above the specifica
 2. **Plan** turns the proposal into assignments. Replace the draft with the actual team, file ownership, dependencies and checks. Share the plan and record path before dispatch.
 3. **Evidence and handoff** starts with what is pending. Record the observed results, corrections, review, remaining uncertainty and next action as work progresses. Update the spec and rationale if requirements change.
 
-Use [task 0.1](../tasks/0.1.md) as a worked specification. Keep completion in the [numbered backlog](../planning/prototype-plan.md#5-build-backlog). When adding a numbered item, give it a field and failure case in `tools/planning.py`.
+Use the [benchmark record](../tasks/letter-1080.md) as a worked example. Record the current results in the assigned task.
 
 | Before work begins | What the lead shares |
 | --- | --- |
@@ -52,7 +50,7 @@ Review evidence after integration. Except for trivial self-checks, a specialist 
 
 Before closing the task, replace all `[fill]` prompts with actual evidence. The static check requires all three sections in task files and a record without unfilled markers for each checked backlog item. The reviewer assesses the evidence itself. Link milestone decisions and unfinished handoffs from the [project record](../project-record.md). For scenario design, use sections 1–4 of the [prototype worksheet](../templates/prototype-worksheet.md) in `docs/chapters/`. Keep raw participant data in ignored `Local/`. Record architecture decisions with their alternatives, trade-offs, reversibility, and the evidence that would justify revisiting them.
 
-Use a small diff per behavior. Inspect untracked files as well as staged and unstaged changes. When committing, keep generated output out and use an ID where available, such as `2.1 Advance scheduled events once across a time jump`. Keep unrelated changes separate.
+Use a small diff per behavior. Inspect untracked files as well as staged and unstaged changes. When committing, keep generated output out and summarize the behavior that changed. Keep unrelated changes separate.
 
 ## Parallel pipeline work
 
@@ -65,10 +63,10 @@ Use a small diff per behavior. Inspect untracked files as well as staged and uns
 
 ## Cutscene work
 
-Use [neverwas-cutscene](../../.agents/skills/neverwas-cutscene/SKILL.md) for a sequence, animatic, transition or review. Preview a brief below. Add `--save phase-2-aftermath` for a new writing task. Copy the relevant [brief fields](../templates/cutscene-brief.md) into that task record.
+Use [neverwas-cutscene](../../.agents/skills/neverwas-cutscene/SKILL.md) for a sequence, animatic, transition or review. Preview a brief below. Add `--save outcome-sequence` for a new writing task. Copy the relevant [brief fields](../templates/cutscene-brief.md) into that task record.
 
 ```powershell
-python tools/nw.py plan --brief "Compare two aftermaths in the selected Phase 2 chapter" --area cutscene
+python tools/nw.py plan --brief "Compare two aftermaths in a historical chapter" --area cutscene
 ```
 
 The planner proposes editorial work. The [director](../../.codex/agents/cutscene_director.toml) owns the brief and edit decisions, the [cinematic artist](../../.codex/agents/cinematic_artist.toml) owns assigned boards and shot timing, and the [reviewer](../../.codex/agents/cutscene_reviewer.toml) tests the comparison independently. With `--small` the director also supplies shot notes. The lead owns the task record. Review the shared revision at each [production handoff](./cutscenes.md#production-stages).
@@ -77,12 +75,11 @@ For implementation, add the Unity integrator as sole scene and package owner. As
 
 ## Scenario reviews
 
-Follow the [22 stages and eight checkpoints](../design/scenario-creation.md#quality-checkpoints). Use the [scenario skill index](../../.agents/skills/neverwas-scenario/SKILL.md) to find the assigned instructions. The planner includes G01–G02 for 0.1, G04 for 0.2, G03 for 0.3, G05–G06 for 0.4, G07 for 7.3 and G08 for 8.4. At 0.2 use provisional roles and at 0.3 recheck the sketch with the named cast. Estimate costs at 0.4. Check actual production evidence at 7.3.
+Follow the [22 stages and eight checkpoints](../design/scenario-creation.md#quality-checkpoints). Use the [scenario skill index](../../.agents/skills/neverwas-scenario/SKILL.md) for assignments. Estimate costs before production. Check actual evidence at G07.
 
 For an unnumbered paper design, `--area scenario` defaults to G01–G06. Select specific reviews G01–G08 with one `--scenario` per checkpoint. Use `--area layout` for G04 or `--area rehearsal` for G06. In a revision, include G05 if the inferred action or clues change. Trace the fallback clue through the remaining travel and preparation time before accepting the route.
 
 ```powershell
-python tools/nw.py plan 0.1 --save
 python tools/nw.py plan --brief "Move the meeting and recheck the walk and deadlines" --area scenario --scenario G04 --scenario G06 --save meeting-time
 ```
 
@@ -93,7 +90,7 @@ Keep the generated **Scenario review** table under **Evidence and handoff**. Rec
 Run `python tools/nw.py check` during work. Before closing a review, run the strict check with the saved ID or slug.
 
 ```powershell
-python tools/nw.py check --scenario 0.1
+python tools/nw.py check --scenario meeting-time
 ```
 
 **Unverified** and **Rework** keep the review open. Each row needs **Pass**, a reviewer and evidence to close. The same rules apply when marking the numbered task complete. The tool checks the record’s structure. The reviewer checks the historical claim, rehearsal, build or observations behind it.
@@ -105,7 +102,7 @@ Use the [3D modeling procedure](./3d-modeling.md) for every new or revised model
 ```powershell
 python tools/nw.py plan --brief "Block out the district landmark" --area blender --model create --delivery blockout --save district-landmark
 python tools/nw.py plan --brief "Restore the landmark silhouette from the alley" --area blender --model refine --stage 05 --stage 06 --small --save landmark-silhouette
-python tools/nw.py plan 1.3 --area blender --model create --delivery unity --stage 09 --save
+python tools/nw.py plan --brief "Create a rigged clerk" --area blender --model create --delivery unity --stage 09 --save clerk-rig
 ```
 
 Both model options show 15 stages grouped under 10 checkpoints and add the [quality checklist](../templates/model-checklist.md) to a new task's evidence section. The planner preserves existing records. When resuming older work, keep the ID, transfer previous findings to matching rows and leave missing evidence unverified. Name any additional tools used for references, measurements or renders in the plan.
@@ -127,8 +124,6 @@ python tools/nw.py check --model district-landmark
 This checks every model in the record. Required stages need a pass. Other stages need a pass or a justified exclusion. A checkpoint needs a pass when any stage in its group applies. Resolve any **Rework** or **Unverified** items before claiming delivery. The same checks apply to checklists in completed numbered tasks. The validator checks the entries. The reviewer verifies the actual captures, measurements, exclusions and revision identity.
 
 ### Connect a session
-
-For Before Midnight VQ3–6 use the [isolated Blender commands](./vq-parallel.md) throughout instead of the default connection below. Leave the active VQ2 editor and configuration untouched.
 
 The [project configuration](../../.codex/config.toml) runs `mcp-for-blender@2.5.3` through `uvx` on `127.0.0.1:9876` with MCP telemetry disabled. This matches the installed Blender add-on protocol 19. Run `codex mcp get blender --json` to inspect registration. If a running client lacks the four tools, open a fresh project session. Registration alone cannot verify the scene.
 
@@ -183,19 +178,19 @@ To verify the connection in a fresh trusted project session, inspect `codex mcp 
 | Movement, UI, or scene integration | Play Mode coverage for T07–T09 and a reproduction in the standalone build |
 | Reset, persistence, accessibility, or delivery | Relevant T10–T14 checks with a disposable profile and a build ID |
 
-Use the [full verification matrix](../planning/prototype-plan.md#6-verification) at M7. Mark an unavailable check as unrun. An editor pass cannot substitute for a standalone check or a human observation.
+Use the [verification worksheet](../templates/prototype-worksheet.md) for chapter checks. Mark unavailable tests as unrun. Separate editor, standalone and player observations.
 
-### Build the first Windows player from M1
+### Build the Windows prototype
 
 1. Open `NeverwasPrototype/` with the editor in `ProjectSettings/ProjectVersion.txt`. The project started from Unity 6000.3.30f1's 3D URP template. Keep its package lock. The Input System handles movement and menus. Both input backends are enabled for IMGUI keyboard and mouse events.
-2. Keep project content under `Assets/Neverwas/`. Save the entry scene at `Assets/Neverwas/Scenes/Prototype.unity`. Verify text serialization and visible metadata. Review generated package changes before accepting them.
+2. Keep project content under `Assets/Neverwas/`. Use `Assets/Neverwas/Scenes/LetterRoom.unity` as the sole entry scene. Verify text serialization and visible metadata. Review generated package changes before accepting them.
 3. In the Windows build profile select x86-64 and include the prototype as the first scene. Build to `Builds/<build-id>/Neverwas.exe`. During development, enable diagnostics only for an internal build. For a participant build disable development options and strip developer controls.
 4. Launch the executable from the output folder. Verify the current milestone outside the editor. Keep every file Unity emits with the executable. Record source revision or a unique local build ID, editor version, machine, test route, and result.
-5. At M7 extract the full archive into a clean folder and repeat the smoke test. Keep internal route descriptions, private records, and debug outputs out of the archive.
+5. For package verification extract the full archive into a clean folder and repeat the smoke test. Keep internal route descriptions, private records, and debug outputs out of the archive.
 
 #### Repeat a Windows build
 
-Use **Neverwas → Build Windows player** for `Builds/local` or run the command below from the repository root with this project closed. Choose a new output ID for each candidate. `MakePlayer.Bootstrap` was used once to create the scene. Rebuild the saved scene with `MakePlayer.Build`.
+Use **Neverwas → Build Windows player** for `Builds/local` or run the command below from the repository root with this project closed. Choose a new output ID for each candidate. Use `MakePlayer.Build` to build The Last Letter.
 
 ```powershell
 $env:NW_BUILD = 'candidate-01'
@@ -205,18 +200,7 @@ New-Item -ItemType Directory -Force Artifacts | Out-Null
 if ($LASTEXITCODE) { throw 'Check the build log' }
 ```
 
-Only IDs beginning with `dev-` enable the private player checks. Run that build with `-nwcheck -nwdir <absolute-output-folder> -logFile <absolute-log>` and wait for `NW DONE`. Inspect failures and captures, then test the packaged release independently. In an internal build hold F9 for faster time or press F8 for a single extra second. Release builds omit these controls. Keep raw captures, logs, and unshipped debug information out of the participant archive. See [the session procedure](../playtesting/sessions.md) for profile isolation.
-
-Use fresh logs under `Artifacts/` for every run. For unattended checks wait for the completion line and a clean exit. Treat exceptions, a missing completion line or any `NW FAIL` as incomplete or failed even if the player exits normally.
-
-| Development player arguments | Evidence |
-| --- | --- |
-| `-batchmode -nographics -nwcheck` | Ten accelerated retries. Require `NW DONE failures=0 retries=10`. |
-| `-batchmode -nographics -nwrealtime` | Baseline, rescue and baseline on the normal clock. Allow about 35 minutes. Require three matching morning snapshots, the expected wall times and `NW full days complete failures=0`. |
-| `-nwwalk <route> -nwdir <absolute-output-folder>` | Run one of `baseline`, `nell`, `cart`, `tie` or `cover` in a rendered player. The last two reach both commitments. Check the saved prompts, costs, captions and decisions, then require `NW keyboard <route> failures=0` and a normal quit. Omit `-nwdir` for performance sampling. |
-| `-nwprofile <guid> <pass>` | Use a new disposable GUID for the three sequential launches `first`, `replay`, `verify`. Check each `NW PROFILE` line. |
-
-The walk rehearsal uses Unity's virtual keyboard for movement and look, and delivers IMGUI events to the game's command and dialogue handlers. It bypasses desktop focus and knows where to turn. Check actual hardware in the extracted release. Set `NEVERWAS_TIMING=1` only on a timing run to log blocks of 120 active frames and elapsed time from restart selection to the first controllable update. Compare capture-free runs at 1920 × 1080. Screenshot writes can stall the game.
+For The Last Letter use an ID beginning with `dev-` and launch `Neverwas.exe -vfSmoke -logFile <absolute-log>` from a fresh writable working directory with graphics enabled. The camera captures exclude the interface. Require seven room views including both hand angles, six character views including the counter portrait, `VF01 smoke passed` and exit code zero. Check physical movement, keyboard choices, focus and pause separately. This probe calls the game methods directly.
 
 ### Run Unity tests
 

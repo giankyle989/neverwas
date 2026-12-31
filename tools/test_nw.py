@@ -183,9 +183,11 @@ class HarnessTests(unittest.TestCase):
 
     def test_numbered_preview_and_save(self):
         records = self.prepare_planner()
-        self.assertIn("Action 1", self.run_cli("plan"))
+        self.assertIn("Action 1", self.run_cli("plan", "1.1"))
+        with self.assertRaisesRegex(ValueError, "archived task ID"):
+            self.run_cli("plan", "--save")
         self.assertFalse(records.exists())
-        for args, key, index in (((), "1.1", 1), (("0.1",), "0.1", 0)):
+        for args, key, index in ((("1.1",), "1.1", 1), (("0.1",), "0.1", 0)):
             with self.subTest(key=key):
                 output = self.run_cli("plan", *args, "--save")
                 self.assertIn(f"Saved docs/tasks/{key}.md", output)
@@ -194,7 +196,7 @@ class HarnessTests(unittest.TestCase):
                 self.assertIn(f"Action {index}", record)
                 self.assertIn(f"Proof {index}", record)
                 self.assertNotRegex(record, r"\{\{(key|objective|draft)\}\}")
-        self.assert_resume_preserves_edits(records / "1.1.md", "plan", "--save")
+        self.assert_resume_preserves_edits(records / "1.1.md", "plan", "1.1", "--save")
 
     def test_small_brief_preview_save_and_resume(self):
         records = self.prepare_planner()
@@ -866,7 +868,7 @@ class HarnessTests(unittest.TestCase):
         self.prepare_check()
         for name in ("ProjectSettings/ProjectVersion.txt", "Packages/manifest.json",
                      "Assets/Neverwas.meta", "Assets/Neverwas/Scenes.meta",
-                     "Assets/Neverwas/Scenes/Prototype.unity"):
+                     "Assets/Neverwas/Scenes/LetterRoom.unity"):
             path = self.project / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.touch()

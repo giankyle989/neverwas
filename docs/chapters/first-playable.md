@@ -1,5 +1,7 @@
 # NEVERWAS · First playable
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 **Revision H · What we owe.** Working design for [M0](../planning/prototype-plan.md#5-build-backlog). Use the [scenario procedure](../design/scenario-creation.md) and [prototype rules](../planning/prototype-plan.md#3-scenario-design). Keep these design notes and solutions out of the player build.
 
 ## 1. Chapter choice · M0

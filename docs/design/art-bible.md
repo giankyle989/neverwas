@@ -1,9 +1,11 @@
 # NEVERWAS · Art Bible
 
-**Creative direction for review · Edition 1**
-[Before Midnight in practice](../chapters/before-midnight-art.md) · [Game concept §7](./game-concept.md#7-art-and-audio-direction) · [Title and HUD study](./interface/README.md)
+**Art standard · Semi-realism.** Use [The Last Letter](../tasks/letter-realism.md) as the reference for characters, clothing, props, interiors and lighting. The [full-body clerk](../../art/letter-clerk.md) and [post office](../../art/letter-office.md) show the intended level of detail at the counter and across the room.
 
-A man lifts his hand in a crowded room. Across the room a woman takes a little too long to wave back. We need to see the joke from a doorway, hear the room continuing around them and recognize that same hesitation hours later, when the two might never meet again.
+**Creative direction · Edition 2**
+[Game concept §7](./game-concept.md#7-art-and-audio-direction) · [Counter review](../planning/roadmap.md#visual-review)
+
+The clerk looks down. Can the player follow that glance to the seal before the letter moves?
 
 That is the scale of a performance in NEVERWAS. An entire street, hall or ship can be in motion around it.
 
@@ -11,16 +13,16 @@ That is the scale of a performance in NEVERWAS. An entire street, hall or ship c
 
 | Status | Direction |
 | --- | --- |
-| **Chosen** | First-person historical play. The Vanishing Record as the face-free title. A quiet contextual HUD with numbered actions and a visible countdown for brief opportunities. Players can act on what they remember, including on a first visit. |
-| **Current reference** | [Passage 12 Native](../tasks/passage-12.md) sets the visual comparison for the moving crowd and hall. The [offline study](./interface/index.html) establishes the menu composition, focus and type treatment. Each demonstrates part of the experience. |
-| **Proposed here** | The precise degree of stylization, world colors, lenses, performance detail, audio palette, mix priorities and quality targets below. Review them against a face, a working room and the return to that room. |
+| **Chosen** | First-person historical play in semi-realism. The Vanishing Record as the face-free title. A quiet contextual HUD with numbered actions and a visible countdown for brief opportunities. Players can act on what they remember, including on a first visit. |
+| **Current reference** | [The Last Letter](../planning/roadmap.md#visual-review) sets the standard for a close interaction. [Passage 12 Native](../tasks/passage-12.md) sets the visual comparison for the moving crowd and hall. Each demonstrates part of the experience. |
+| **Proposed here** | Chapter-specific colors, lenses, performance detail, audio palette, mix priorities and quality targets below. Review them against a face, a working room and the return to that room. |
 | **Still open** | Final hardware floor, production budgets, casting, languages, typography licenses, art for each era and the treatment of later returns. The [concept](./game-concept.md#decision-status) owns player promises. |
 
 ### The Vanishing Record
 
 ![Existing title backdrop showing ivory sheets in cold light with dark space on the left](./interface/record.png)
 
-*Existing background plate.* In the [moving study](./interface/index.html), the loose sheets lift, break up and gather again. The title and controls stay still. With motion disabled one curl of paper still catches the light.
+*Title study.* Keep the loose sheets legible against the dark background.
 
 Keep the left side dark enough to read at a glance. No faces, figures, dates, recognizable disaster, written prophecy or hint of a retry. Save the first human voice for the person addressing the player. Once inside a chapter, leave the paper effect behind. Let a recently occupied chair, a sound returning at the same moment or a hand that finishes a different gesture carry the idea of change.
 
@@ -28,21 +30,19 @@ Keep the left side dark enough to read at a glance. No faces, figures, dates, re
 
 Start each location with one ordinary task, one social boundary and one repeated sound. Sketch the room before and after intervention from the same standing position. Draw the third version where the danger was averted, or where the people got clear of a hazard that still arrived. Keep the physical cause of each difference visible.
 
-| Compare | A London workroom study | A shipboard supper study |
-| --- | --- | --- |
-| Who belongs here? | A worker turns a cuff to the light and keeps a space clear at the bench. | A waiter angles the tray to pass between chairs. A diner makes room. |
-| What makes the space familiar? | Side light on pale cloth, the edge of a bench, the stop and start of shears. | Light along a glass rim, the service aisle, the small pause before a plate is set down. |
-| What changes on return? | The same hands can be occupied with a different job. Check the chapter’s actual prop state. | The elbow passes through empty air if the glass moved. At a safe breakfast the woman who made him wait waves first. This time he takes his time. |
-
-These are composition exercises. Take the period, actions and costs from the chapter in production. Avoid giving every century the same smoky interiors, brown clothes or orchestration.
+At the post office, follow the clerk’s gaze from the doorway. At the counter, check how the hand, the seal and the destination compete for attention. Repeat after retry.
 
 ## Picture and space
 
-**Proposed target · stylized historical realism.** Use human proportions and convincing weight. Simplify small shapes until the direction of a glance, the construction of a tool and the edge of a stair survive movement at play distance. Keep asymmetry in faces, tailoring and posture. Reserve the finest detail for things that come close enough to handle. A player should be able to tell linen from painted wood at arm’s length and a familiar walk from across a hall.
+**Semi-realism across eras.** Use human proportions and convincing weight. Simplify small shapes until the direction of a glance, the construction of a tool and the edge of a stair survive movement at play distance. Keep asymmetry in faces, tailoring and posture. Reserve the finest detail for things that come close enough to handle. A player should be able to tell linen from painted wood at arm’s length and a familiar walk from across a hall.
+
+The player sees a person and the things they handle in the same light. In The Last Letter, follow the window reflection along the walnut, the brass lip of the tray and the clerk’s cuff. Keep the red seal distinct as the paper moves between the hands. In another era, choose the materials, light sources and signs of use that fit that place.
+
+**Choosing what to simplify.** Start with the [layered A-pose source](../engineering/3d-modeling.md#character-creation). Make lighter copies for the distances where each figure appears. Protect the eyelids, mouth, fingers, garment edges and silhouette. Use surface detail for fine grain, weave and wear. Compare each copy to the full model at the same camera distance, resolution, light and point in the gesture. A broken blink or a gap between hand and prop disqualifies that copy at that distance. Record exported triangles for the entire dressed figure and measure the cost in the scene.
 
 ### Palette and light
 
-The screen samples come from the [study stylesheet](./interface/study.css). The environment samples are proposed starting colors for a painted key frame, before grading. Choose local pigments and finishes from each chapter’s research.
+The screen samples come from the title palette. The environment samples are proposed starting colors for a painted key frame, before grading. Choose local pigments and finishes from each chapter’s research.
 
 | Role | Sample | Where it belongs |
 | --- | --- | --- |
@@ -103,9 +103,9 @@ Start the grade with natural skin, readable dark fabric and a stable white surfa
 
 ## Interface and access
 
-Carry the serif, ivory and short gold mark from the title into the [minimal HUD](./interface/README.md). At rest show the room. A small point and ring attach to the relevant hand, sleeve or object. Leave faces clear. Put the active verb low left and attributed speech near the lower center. With multiple actions show stable numbers. Retire an impossible action without renumbering the others.
+Carry the serif, ivory and short gold mark from the title into the minimal HUD. At rest show the room. A small point and ring attach to the relevant hand, sleeve or object. Leave faces clear. Put the active verb low left and attributed speech near the lower center. With multiple actions show stable numbers. Retire an impossible action without renumbering the others.
 
-Use one thin line and legible seconds for a closing opportunity. Show only the time left on arrival. Keep prompts steady, make the line static under reduced motion and support Extended and Unlimited. A highlight makes no choice. The [current chapter plan](../planning/phase-2.md#decisions-and-countdowns) owns individual durations. Reading, deliberating over dialogue and keeping an outcome are untimed. Clocks and signs belong in the world. Keep the route, deduction and rescue count out of the overlay.
+Use one thin line and legible seconds for a closing opportunity. Show only the time left on arrival. Keep prompts steady, make the line static under reduced motion and support Extended and Unlimited. A highlight makes no choice. The assigned chapter owns individual durations. Reading, deliberating over dialogue and keeping an outcome are untimed. Clocks and signs belong in the world. Keep the route, deduction and rescue count out of the overlay.
 
 - Make settings available before speech or motion. Support keyboard navigation, visible focus, alternative bindings, pause, large text, a solid backing, plain speech type and a steady optional center dot. Preserve the focused object on return if it still exists.
 - Aim for at least 4.5 to 1 for ordinary text over the brightest and darkest frames. Test enlarged and translated lines together with three actions. Stack or move the timer before covering a face, a hand or the path ahead. Offer readable inspection and an equivalent for spoken clues.
@@ -115,7 +115,7 @@ Use one thin line and legible seconds for a closing opportunity. Show only the t
 
 **Proposed comparison target.** Use Unity 6 LTS and URP. Compare native 1920×1080 and 1280×720 at the same camera, exposure, population and event time. Aim for 60 fps with 16.67 ms per frame. Record frame-time distribution, worst interruptions and frames over budget alongside CPU, GPU and memory cost. Report hardware, power, render scale and active features. Hardware requirements remain open.
 
-[Passage results](../project-record.md#phase-2--passage-12--sustained-crowd-rendering) show why averages alone are insufficient. The UHD 630 AC study averaged 37.72 fps at 1080p and 65.03 at 720p, with 7,192 late frames at 720p. This is a closed rendering study. Chapter play, dialogue, crowds reacting to one another and transitions still need their own evidence.
+Compare frame times across the full route and inspect the slowest moments. Use the [pinned benchmark](../tasks/letter-1080.md) for the current hardware and measurement limits.
 
 | Review view | What must survive | First savings to try |
 | --- | --- | --- |
@@ -127,4 +127,4 @@ Set triangle, texture, material, rig, voice and memory budgets from the closest 
 
 **Production handoff.** For each approved model use the [15 stages and 10 checkpoints](../engineering/3d-modeling.md#quality-checkpoints), with a [checklist](../templates/model-checklist.md), source references and a named delivery scope. Review the blockout at C02 before detailing. Check material under neutral and scene light at C08, deformation at C09 where applicable and the reopened result at C10. For a cut, use the [nine production stages](../engineering/cutscenes.md#production-stages) and compare watch, skip and interruption at the same state. Save the references, revision, cost, unchanged control and remaining uncertainty together.
 
-**First creative review.** Compare two versions of the same glance, one with more surface detail and one with simpler shapes. View each in motion from the doorway, then close up and muted. Choose the treatment that lets someone describe who was waiting for whom. Repeat with a different era before making the treatment universal.
+**Review in each era.** Compare two versions of the same glance, one with more surface detail and one with simpler shapes. View each in motion from the doorway, then close up and muted. Choose the treatment that lets someone describe who was waiting for whom. Check how local clothing, architecture and daylight affect that reading in each new setting.

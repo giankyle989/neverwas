@@ -49,13 +49,6 @@ namespace Neverwas.Study
                 receptionRoom=Load("ReceptionRoom",2,Rate*(int)End);
                 room=Source(receptionRoom);
                 room.loop=true;
-                if(evacuation)
-                {
-                    response=Source(Load("C32Knocks",1,Rate/2));
-                    response.pitch=1.34f;
-                    response.panStereo=.24f;
-                    response.volume=.58f;
-                }
                 return;
             }
 
@@ -127,7 +120,6 @@ namespace Neverwas.Study
         {
             if (reception)
             {
-                if(evacuation) response.Stop();
                 room.clip=guestCount==0?hull:receptionRoom;
                 room.volume=guestCount==12?.55f:guestCount==36?.82f:1;
                 room.Play();
@@ -154,7 +146,6 @@ namespace Neverwas.Study
 
         void OnGUI()
         {
-            if (evacuation) { DrawEvacuation(); return; }
             if (autoRunning || autoPath!=null) { DrawAuto(); return; }
             if (benchmarking) { DrawBenchmark(); return; }
             if (clean) return;

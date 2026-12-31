@@ -7,19 +7,19 @@ These are implementation targets for the first Unity build. Create pieces as the
 | Path | Owner and responsibility |
 | --- | --- |
 | [README.md](../../README.md), [AGENTS.md](../../AGENTS.md) | Project entry point and working agreement |
-| `docs/design/`, `docs/planning/` | [Game concept](../design/game-concept.md), [roadmap](../planning/roadmap.md), and [numbered backlog](../planning/prototype-plan.md#5-build-backlog) |
+| `docs/design/`, `docs/planning/` | [Game concept](../design/game-concept.md), [roadmap](../planning/roadmap.md), and [project record](../project-record.md) |
 | `docs/engineering/`, [project record](../project-record.md) | Architecture, development practices, and decisions |
 | `docs/templates/` | Reusable task records and chapter worksheets |
 | `docs/tasks/`, `docs/chapters/` | Task specifications, plans and evidence in the first folder. Chapter research and rehearsals in the second. |
 | `art/blender/` | Editable Blender sources outside Unity. Hand off [verified exports](./development-guide.md#blender-mcp) to the Unity integrator. |
 | `tools/` | Local automation and its tests |
 | `.agents/skills/`, `.codex/agents/` | Reusable project workflows and parallel specialist briefs |
-| `NeverwasPrototype/` | Unity project from M1. Commit Assets with metadata, Packages including lockfile, and ProjectSettings. |
+| `NeverwasPrototype/` | Unity project. Commit Assets with metadata, Packages including lockfile, and ProjectSettings. |
 | `Artifacts/`, `Builds/`, `Local/` | Ignored test results, standalone builds, and private working material respectively |
 
 ## Dependency direction
 
-Start under `NeverwasPrototype/Assets/Neverwas/`. Use a small simulation assembly and one Unity-facing runtime assembly once gameplay rules arrive. Keep the detailed [component responsibilities](../planning/prototype-plan.md#4-unity-architecture) beside the backlog.
+Start under `NeverwasPrototype/Assets/Neverwas/`. Use a small simulation assembly and one Unity-facing runtime assembly once gameplay rules arrive.
 
 ```text
 Prototype scene → AttemptController → simulation commands → AttemptState
@@ -46,8 +46,8 @@ Use namespaces that follow ownership. Keep the first playable in one scene. Add 
 ## Trace a change through the loop
 
 1. An interaction issues a command with actor, target, and intent. Check current facts and explain a refusal through the character.
-2. Advance through one ordered clock. For simultaneous events use the [timing rules](../planning/prototype-plan.md#4-unity-architecture). Apply cost once, including when skipping text. Canceling before commitment is free.
-3. Re-evaluate plans from current obligations, evidence, requests, and access. Record each departure once. Freeze the result when the chapter’s consequences are settled. London uses the disaster as its cutoff.
+2. Advance through one ordered clock. For simultaneous events define a stable order and test equal timestamps. Apply cost once, including when skipping text. Canceling before commitment is free.
+3. Re-evaluate plans from current obligations, evidence, requests, and access. Record each departure once. Freeze the result when the chapter’s consequences are settled.
 4. Views react to the resulting facts. Provide a visible alternative for critical sound cues. Aftermath feedback should let a player infer the cause without exposing internal flags.
 5. Retry destroys transient state and subscriptions. Rebuild from clean definitions. Continue persists a changed result only after confirmation. Re-run the same commands from a fresh profile to expose accidental dependencies.
 

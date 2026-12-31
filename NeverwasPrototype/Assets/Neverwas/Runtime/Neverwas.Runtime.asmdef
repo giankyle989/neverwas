@@ -1,4 +1,5 @@
 {
     "name": "Neverwas.Runtime",
-    "references": ["Neverwas.Simulation", "Unity.InputSystem"]
+    "references": ["Neverwas.Simulation", "Unity.InputSystem", "UnityEngine.UI",
+    "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"]
 }

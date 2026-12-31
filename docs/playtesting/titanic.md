@@ -1,5 +1,7 @@
 # Where You Left Me · private facilitator copy
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 **G08 unverified.** No player observations. The muted, large-text Ivy and direct Ada runs are technical evidence only. Keep this sheet, solutions and notes out of the archive. Show players only the normal Windows game and [controls card](titanic-controls.txt).
 
 ## S21 · Before a visit
@@ -80,7 +82,7 @@ Record answers before naming any gesture. Keep prompted recognition separate.
 
 ## S22 · Compare and decide
 
-Use a [round table](../templates/prototype-worksheet.md#6-round-decision--m8) per build and cohort. Report observed / eligible people once per signal, total present, exceptions, exclusions and uncertainty. Keep assisted or spoiled results, pilots and QA separate. Retain unaided failures. Mark thin or missing opportunities inconclusive.
+Use a [round table](../templates/prototype-worksheet.md#6-round-decision) per build and cohort. Report observed / eligible people once per signal, total present, exceptions, exclusions and uncertainty. Keep assisted or spoiled results, pilots and QA separate. Retain unaided failures. Mark thin or missing opportunities inconclusive.
 
 Apply the [working thresholds](../planning/prototype-plan.md#decide-what-to-change) to the four fresh players on the revision.
 

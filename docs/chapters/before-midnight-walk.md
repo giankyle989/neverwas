@@ -1,5 +1,7 @@
 # Before Midnight · Walking the second-class route
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 **B03 · S11 · r10 paper trial** with [r9 routines](./phase-2-first.md#2-people-and-clues) and the [ship clock](../planning/phase-2.md). Dimensions compress the [proposed passenger access](./phase-2-first.md#g02--s03s05-historical-foundation). All times below are calculations. No Unity walk, historical measurement of these joins or player test has taken place.
 
 ## Where people go without you
