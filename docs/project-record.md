@@ -4,7 +4,7 @@ Keep this short. Add the newest milestone result, consequential decision, or int
 
 ## Semi-realism and character budgets
 
-The creator chose [semi-realism](./design/art-bible.md#picture-and-space) for NEVERWAS. Of the [25k to 35k conversation trials](./tasks/letter-realism.md#close-conversation-results), the revised 34,995-triangle clerk came closest to O. The hair and brows still look smoother. Keep the original in game. Compare in Artifacts/conversation.html. The [10k and 15k trials](./tasks/letter-realism.md#full-clerk-budget-evidence) remain candidates for distant and medium views respectively. The [automatic LOD trial](./tasks/letter-realism.md#automatic-lod-results) switched correctly in both directions in a separate Windows player. The [refined 15K clerk](./tasks/letter-realism.md#near-switch-results) keeps the shoulders aligned and more closely matches the 35K hair in stills. The 10K hair highlight is more distinct at the far switch. Review Artifacts/Lod15E-Tour/Before-After.mp4 and the full walk before adoption.
+The creator chose [semi-realism](./design/art-bible.md#picture-and-space) for NEVERWAS. The Last Letter on `task/letter-realism` now uses the [refined automatic clerk LODs](../art/letter-clerk.md#current-semi-realistic-clerk). The [15K revision](./tasks/letter-realism.md#near-switch-results) aligns both shoulders more closely with the 35K model. The highlight still changes at the 10K switch. Commit `addf264` preserves the original full-detail K/O reference. Earlier build and capture paths are local to the study.
 
 ## The Last Letter · Semi-realistic post office
 

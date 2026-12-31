@@ -4,7 +4,17 @@
 
 The [K source](./blender/letter-realism/Clerk-K.blend) and [office player O](../docs/tasks/letter-realism.md) define the [art standard](../docs/design/art-bible.md#picture-and-space). The full figure uses Julien Kaspar’s `GEO-body_male_realistic` with the refitted hands from the earlier `GEO-body_male_stylized` figure. Both come from Blender Human Base Meshes 1.0.0 under CC0. The bundle hashes below apply to both.
 
-Frame 1 holds the clothed A-pose, frame 31 the counter pose and frame 46 the stress test. Keep the complete body and editable layers in Blender. The [exporter](./blender/letter-realism/export_clerk.py) masks covered skin on a copy, writes the surface coordinates and exports frames 1–31. The dressed reference has 113,844 triangles. Compare budget trials against this reference before adopting a lighter version.
+Frame 1 holds the clothed A-pose, frame 31 the counter pose and frame 46 the stress test. Keep the complete body and editable layers in Blender. The [exporter](./blender/letter-realism/export_clerk.py) masks covered skin on a copy, writes the surface coordinates and exports frames 1–31. The dressed reference has 113,844 triangles. Commit `addf264` preserves the full-detail Unity reference.
+
+The prototype uses [ClerkLod](../NeverwasPrototype/Assets/Neverwas/Runtime/World/ClerkLod.cs) to change the meshes on one 34-bone skeleton. The following Blender sources correspond to the three Unity resources in `NeverwasPrototype/Assets/Neverwas/Art/Resources`. Use K for full-body refits. The reduced sources omit covered skin.
+
+| Distance | Blender source | Unity resource | Dressed triangles |
+| --- | --- | --- | ---: |
+| Close | [35B](./blender/letter-realism/Clerk-35B.blend) | ClerkRig.fbx | 34,995 |
+| Medium | [15E](./blender/letter-realism/Clerk-15E.blend) | Clerk15.fbx | 14,997 |
+| Far | [10B](./blender/letter-realism/Clerk-10B.blend) | Clerk10.fbx | 9,997 |
+
+Start at medium distance. Walk forward to reach the close model and back toward the rear wall for the far model. See the [transition checks](../docs/tasks/letter-realism.md#near-switch-results) for remaining hair differences.
 
 ## Earlier stylized study
 

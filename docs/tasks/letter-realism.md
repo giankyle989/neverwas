@@ -2,11 +2,11 @@
 
 ## Current state
 
-**Status** · 15E passed the scoped near switch review in a separate Windows player. K and O remain the production reference.
+**Status** · The prototype branch now uses the approved 35B, 15E and 10B meshes. The earlier private trial reports describe the state before the branch handoff.
 **Owner** · Lead 01a2c595-83c0-7563-811b-54aa411cce37 in C:\GameDev\neverwas-letter-realism on task/letter-realism.
 **Revision** · Prepared from main 223ae24 and based the clean new branch on the pushed cdeade6 before editing. VF06e and VF07d remain protected.
-**Next** · Judge remaining hair highlight changes at both thresholds in the walkthrough before deciding on production use.
-**Limits** · Parcel silhouettes repeat. Broken trim highlights, outlined flyaways and soft knuckles remain visible up close. Unity 6000.7.1f1 tested in Local/Realism. Pinned 6000.3.30f1, physical input and foreground frame pacing unverified. No distribution.
+**Next** · Continue from task/letter-realism. Keep the K source for future refits and use the refined clerk for in-room comparisons.
+**Limits** · Parcel silhouettes repeat. Broken trim highlights, outlined flyaways and soft knuckles remain visible up close. Unity 6000.7.1f1 tested in Local/Realism. Pinned 6000.3.30f1, physical input and foreground frame pacing unverified. Local captures and Windows builds are excluded from Git.
 
 ## Specification
 
@@ -154,6 +154,10 @@ Lead | neverwas-plan, neverwas-unity | Own both commits, packaging and push from
 scope_reviewer | neverwas-evidence | Read-only comparison of the integrated branch with the approved trial, retained controls and request.
 
 ## Evidence and handoff
+
+### Branch contents
+
+Commit `addf264` preserves the full-detail Unity reference. The following commit packages the [three Blender sources and matching runtime resources](../../art/letter-clerk.md#current-semi-realistic-clerk), controller and tests. The eleven Unity files match the tested Lod15E manifest after Git line-ending normalization. The three Blender source hashes match their export records. The development player includes the `-lodWalk` camera probe. Run it in a fresh output directory for each comparison. Local scripts, captures and player binaries stay outside Git. Independent review confirmed the staged assets and metadata. The branch handoff rerun passed all seven Play Mode tests without skips in Artifacts/LetterBranchHandoff.xml. Repository and model checks passed.
 
 ### Near switch results
 

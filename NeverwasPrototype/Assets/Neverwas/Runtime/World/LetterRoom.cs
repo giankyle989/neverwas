@@ -9,6 +9,9 @@ namespace Neverwas
     {
         static readonly Vector3 Spawn = new Vector3(0, 1.56f, -2.25f);
         const float StartPitch = 6;
+        ClerkLod lod;
+        void LateUpdate() => lod.Update(eye.position);
+
         LetterAttempt attempt;
         Transform eye;
         float yaw, pitch;
@@ -21,6 +24,7 @@ namespace Neverwas
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             var args = System.Environment.GetCommandLineArgs();
             if (System.Array.IndexOf(args, "-vfSmoke") >= 0) smoke = Smoke();
+            else if (System.Array.IndexOf(args, "-lodWalk") >= 0) smoke = LodWalk();
             else if (System.Array.IndexOf(args, "-vfTour") >= 0) smoke = Tour();
             else if (System.Array.IndexOf(args, "-vfBenchmark") >= 0)
                 smoke = Benchmark(System.Array.IndexOf(args, "-vf1080") >= 0);
@@ -52,6 +56,7 @@ namespace Neverwas
             data.requiresDepthTexture = false;
             eye = camera.transform;
             LetterArt.Build();
+            lod = new ClerkLod(GameObject.Find("Clerk").transform);
             hud = new LetterHud(camera, transform);
             Retry();
             Pause(false);
@@ -63,6 +68,7 @@ namespace Neverwas
             yaw = 0;
             pitch = StartPitch;
             eye.SetPositionAndRotation(Spawn, Quaternion.Euler(pitch, yaw, 0));
+            lod.Update(eye.position);
             skipLook = true;
             elapsed = 0;
             LetterArt.Present((int)attempt.Outcome, elapsed);
@@ -315,6 +321,7 @@ namespace Neverwas
                 for (int i = 0; i < count; i++)
                 {
                     double start = Time.realtimeSinceStartupAsDouble;
+                    Draw(); // Render the pose and LOD completed on the prior engine tick.
                     if (i % 300 == 0) Retry();
                     if (i % 300 == 150)
                         Decide(i < 300 ? LetterOutcome.Dispatched : LetterOutcome.Returned);
@@ -323,7 +330,6 @@ namespace Neverwas
                     eye.position = Vector3.Lerp(Spawn,new Vector3(.24f,1.56f,-1.08f),step);
                     eye.rotation = Quaternion.Euler(StartPitch+step*6, 13*Mathf.Sin(t*2*Mathf.PI),0);
                     Advance(1f/60);
-                    Draw();
                     sync[i] = (Time.realtimeSinceStartupAsDouble - start)*1000;
                     FrameTimingManager.CaptureFrameTimings();
                     yield return null;
@@ -368,6 +374,71 @@ namespace Neverwas
                 Application.targetFrameRate = limit;
             }
         }
+
+        System.Collections.IEnumerator LodWalk()
+        {
+            var actor = GameObject.Find("Clerk").transform;
+            var parts = actor.GetComponentsInChildren<SkinnedMeshRenderer>();
+            var totals = new[] {34995,14997,9997};
+            var folder = System.IO.Directory.CreateDirectory("walk").FullName;
+            var csv = new System.Text.StringBuilder("frame,metres,level,triangles,x,z\n");
+            int Actual()
+            {
+                int count = 0;
+                foreach (var p in parts)
+                {
+                    if (!p.enabled || !p.gameObject.activeInHierarchy || !p.sharedMesh)
+                        throw new System.Exception("Disabled part " + p.name);
+                    count += (int)p.sharedMesh.GetIndexCount(0)/3;
+                }
+                if (parts.Length != 30 || count != totals[lod.Level])
+                    throw new System.Exception("Unexpected clerk geometry " + count);
+                return count;
+            }
+            void Place(float radius)
+            {
+                eye.position = new Vector3(actor.position.x, 1.56f, actor.position.z - radius);
+                eye.LookAt(new Vector3(actor.position.x,1.39f,.60f));
+            }
+            // Check the same camera, pose and materials on each side of each hysteresis band.
+            foreach (var pair in new[] { (near:2.72f,outer:3.1f,inner:2.4f,level:0), (near:3.63f,outer:3.94f,inner:3.2f,level:1) })
+            {
+                foreach (bool inside in new[]{false,true})
+                {
+                    Retry();
+                    Place(inside ? pair.inner : pair.outer);
+                    yield return null;
+                    Place(pair.near);
+                    yield return null;
+                    if(lod.Level != pair.level + (inside ? 0 : 1)) throw new System.Exception("Band selection");
+                    CaptureRoom($"band-{pair.level}-{Actual()}.png",1920,1080);
+                }
+            }
+            Retry();
+            int previous = -1;
+            for (int frame=0; frame<270; frame++)
+            {
+                float t = frame/30f;
+                float fraction = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.55f,3.65f,t))
+                    - Mathf.SmoothStep(0,1,Mathf.InverseLerp(5.35f,8.45f,t));
+                float radius = Mathf.Lerp(3.95f,1.34f,fraction);
+                Place(radius);
+                Advance(1f/30);
+                yield return null;
+                int count = Actual();
+                if (previous != lod.Level) Debug.Log($"LOD switch {frame} at {radius:F3} m to {count}");
+                previous = lod.Level;
+                csv.AppendLine(System.FormattableString.Invariant($"{frame},{radius:F5},{lod.Level},{count},{eye.position.x:F4},{eye.position.z:F4}"));
+                CaptureRoom(System.IO.Path.Combine(folder,$"{frame:D4}.jpg"),1600,900);
+                if (frame == 5 || frame == 52 || frame == 126)
+                    CaptureRoom($"approach-{count}.png",1920,1080);
+            }
+            System.IO.File.WriteAllText("walk.csv",csv.ToString());
+            Retry();
+            yield return null;
+            if(Actual()!=14997) throw new System.Exception("Reset LOD");
+        }
+
 
         System.Collections.IEnumerator Smoke()
         {
@@ -469,6 +540,7 @@ namespace Neverwas
                 eye.position = new Vector3(.15f,1.54f,-.72f);
                 eye.LookAt(new Vector3(.32f,1.355f,.74f));
                 camera.fieldOfView = 39;
+                yield return null;
                 CaptureRoom(System.IO.Path.GetFullPath("clerk-counter.png"),1620,1080);
 
                 // Inspect the physical mesh, materials and contact at a second distance.
@@ -513,6 +585,7 @@ namespace Neverwas
                 camera.fieldOfView = 21;
                 eye.position = target + new Vector3(-2.12f,.77f,-5.06f);
                 eye.LookAt(target);
+                yield return null;
                 CaptureRoom(System.IO.Path.GetFullPath("clerk-portrait.png"),1000,1440);
 
                 eye.position = target + Vector3.back * 5.55f;
@@ -533,6 +606,7 @@ namespace Neverwas
                 {
                     eye.position = target + Quaternion.Euler(0,angle,0) * Vector3.back * 2.35f;
                     eye.LookAt(target);
+                    yield return null;
                     CaptureRoom(System.IO.Path.GetFullPath($"clerk-{angle}.png"), 800, 1200);
                 }
             }

@@ -63,7 +63,7 @@ namespace Neverwas.Tests
 
         static void CheckRig(Transform actor, SkinnedMeshRenderer[] parts)
         {
-            var source = Resources.Load<GameObject>("ClerkRig");
+            var source = Resources.Load<GameObject>("Clerk15");
             Assert.IsNotNull(source);
             var skeleton = actor.GetComponentsInChildren<Transform>().Single(t => t.name == "ClerkSkeleton");
             var bones = skeleton.GetComponentsInChildren<Transform>();
