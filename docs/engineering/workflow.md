@@ -29,6 +29,19 @@ Record the absolute root, branch, starting commit, owner and allowed files in th
 
 Use the task tree for code, evidence and checks. Worktrees do not authorize concurrent dependent milestones or additional editors. Keep one integrating owner for shared scenes, packages, settings, backlog and record updates. Run Unity sequentially and verify the editor project path. Check changes and untracked files against the starting commit, run `python tools/nw.py check` and the relevant acceptance tests. Record results, review, branch, commit if made and any ignored or uncommitted evidence paths. Preserve the tree and gallery through handoff. Only integrate authorized changes after review, one branch at a time, and rerun affected checks against the combined result. Never automatically merge, remove a worktree, delete branches or push.
 
+## Before every push
+
+Identify the intended remote, destination branch and integration target. Use the actual PR base if one exists. Fetch the latest refs and stop if the fetch fails or the target is unclear. For example, for a feature branch targeting main on origin, run these checks from the verified checkout.
+
+```powershell
+git fetch origin
+if ($LASTEXITCODE) { throw 'Could not refresh remote refs' }
+git merge-tree --write-tree origin/main HEAD
+if ($LASTEXITCODE) { throw 'Inspect the merge preview before pushing' }
+```
+
+If the destination already exists, verify its fetched tip is an ancestor of HEAD with `git merge-base --is-ancestor origin/<destination> HEAD`. Stop on divergence. Check for unresolved index entries with `git ls-files -u` and review the outgoing commits. Resolve conflicts within the authorized scope, repeat affected checks and rerun the preview after any change to either tip. Push only the authorized branch without force. Verify the remote commit and PR mergeability afterward.
+
 ## Fresh sessions and recovery
 
 Before handing off, save evidence on disk, release the assigned writers and editors, and check for an existing owner in the task record and session list. Recheck after a timeout. Verify the new session's Git root and ownership before edits. If the app cannot start a thread in this checkout, use a fresh child session here with `fork_turns="none"` for the milestone implementation. Keep the parent to coordination and verification. Record the fallback and leave any superseded approval pending. Never change permissions, use a different checkout or launch a duplicate. If blocked, record the blocker and recovery step.

@@ -22,6 +22,10 @@ verification_engineer | neverwas-evidence | Read-only fresh session check after 
 
 Rename the existing assignment to docs/active-docs with key docs-active-docs. Align the linked path, record and conventions with origin/main eb150be. Lead applies the published worktree rules and preserves the current prototype startup. Reviewer checks verification and the existing handoff. Reject the old key and verify the new key. Run worktree tests and repository checks.
 
+### PR #2 conflict resolution
+
+The lead will integrate origin/main eb150be into docs/active-docs at 86cfa44 in D:/GameDev/neverwas-docs-active-docs. Resolve the two guidance conflicts and document the pre-push check. Preserve the prototype handoff and published branch rules. The reviewer checks the staged result. Refresh the remote refs and require a clean merge preview before pushing only the PR branch. Stop on unexpected conflicts or remote divergence. Leave main unchanged.
+
 ## Evidence and handoff
 
 The primary checkout at 223ae24 showed superseded work. The prepared tree initially needed a process-local Git safe.directory exception for this volume. Verified the new clean branch, advanced it to its descendant 70f3e6f and confirmed that default status was empty there. No global Git settings changed.
@@ -31,3 +35,5 @@ Default status and dashboard now identify The Last Letter. A scan of 98 active f
 Independent verification found a stale VF07 launch instruction. Updated both entry links and the old brief. The reviewer passed the revised paths, benchmark control and offline dependencies. The first direct adapter test supplied unrelated inputs and was rejected. With declared dependencies only, four context jobs and their report passed. No worker launched. Repository check and Git whitespace check passed. No gameplay or hardware claims were tested.
 
 The original verifier expected a legacy prefix. Updated the worktree helper and tests from eb150be, applied its command output changes and retained the prototype startup. Local main advanced to the published revision. All six worktree tests passed. Independent review confirmed that docs-active-docs passes, the former key fails and status still identifies the benchmark. The repository and whitespace checks passed.
+
+The initial preview and integration both reported conflicts in AGENTS.md and docs/engineering/workflow.md. Kept the current startup and semantic branch rules. Added the pre-push procedure to both entry points. Independent review passed the staged resolution, empty unmerged index, whitespace, repository and startup checks. The worktree helper and tests match eb150be.
