@@ -46,7 +46,12 @@ class TaskWorktreeTests(unittest.TestCase):
         return out.getvalue()
 
     def test_numbered_and_free_plans_save_only_in_their_own_checkout(self):
-        for key, args in (("1.1", ("plan", "1.1")), ("fix-link", self.brief)):
+        for key, args, branch in (
+            ("1.1", ("plan", "1.1"), "feat/1.1"),
+            ("fix-link", self.brief, "fix/link"),
+            ("plain", self.brief, "chore/plain"),
+            ("docs-git-conventions", self.brief, "docs/git-conventions"),
+        ):
             with self.subTest(key=key):
                 save = (*args, "--save") if key == "1.1" else (*args, "--save", key)
                 self.assertTrue(self.command(self.main, *args).strip())
@@ -54,15 +59,26 @@ class TaskWorktreeTests(unittest.TestCase):
                     self.command(self.main, *save)
                 self.command(self.main, "worktree", "prepare", key)
                 linked = self.main.with_name(f"primary repo-{key}")
-                self.assertEqual(f"task/{key}", git(linked, "branch", "--show-current"))
-                self.assertIn(f"task/{key}", self.command(self.main, "worktree", "list"))
-                self.assertIn(f"task/{key}", self.command(linked, "worktree", "verify", key))
+                self.assertEqual(branch, git(linked, "branch", "--show-current"))
+                self.assertIn(branch, self.command(self.main, "worktree", "list"))
+                self.assertIn(branch, self.command(linked, "worktree", "verify", key))
                 relative = f"docs/tasks/{key}.md"
                 self.assertIn(f"Saved {relative}", self.command(linked, *save))
                 self.assertIn(f"# Task {key}", (linked / relative).read_text(encoding="utf-8"))
                 self.assertIn(f"Resume {relative}", self.command(linked, *save))
                 self.assertFalse((self.main / relative).exists())
         self.assertEqual("", git(self.main, "status", "--porcelain"))
+
+    def test_existing_task_branch_still_verifies_in_place(self):
+        linked = self.main.with_name("primary repo-fix-link")
+        git(self.main, "worktree", "add", "-b", "task/fix-link", str(linked), "HEAD")
+        self.assertIn("task/fix-link", self.command(linked, "worktree", "verify", "fix-link"))
+        self.assertIn("Saved docs/tasks/fix-link.md",
+                      self.command(linked, *self.brief, "--save", "fix-link"))
+        self.assertEqual("task/fix-link", git(linked, "branch", "--show-current"))
+        with self.assertRaises(ValueError):
+            self.command(self.main, "worktree", "prepare", "fix-link")
+        self.assertEqual("", git(self.main, "branch", "--list", "fix/link"))
 
     def test_primary_can_resume_without_replacing_or_forking_active_work(self):
         record = self.main / "docs/tasks/fix-link.md"
@@ -87,10 +103,10 @@ class TaskWorktreeTests(unittest.TestCase):
         self.assertFalse((linked / "docs/tasks").exists())
 
     def test_invalid_and_reserved_keys_cannot_create_worktrees(self):
-        for key in ("99.9", "../escape", *nw.vq.SLUGS.values()):
+        for key in ("99.9", "../escape", "codex-fix-link", "fix-link-codex", *nw.vq.SLUGS.values()):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 self.command(self.main, "worktree", "prepare", key)
-        self.assertEqual("", git(self.main, "branch", "--list", "task/*"))
+        self.assertEqual("main", git(self.main, "branch", "--format=%(refname:short)"))
         self.assertEqual([self.main], list(self.main.parent.iterdir()))
 
     def test_redirected_git_environment_cannot_prepare_or_save(self):
