@@ -2,6 +2,10 @@
 
 Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [roadmap](./planning/roadmap.md) identifies current work.
 
+## The Last Letter · Pinned Windows benchmark
+
+[Standalone results](./tasks/letter-1080.md) on task/letter-1080 show 147.79 FPS for c23aa24 and 140.48 for f96e926 on the GTX 1660 at 1080p. Investigate the regression before promoting the optimized build. Windows did not expose the integrated Vega 11.
+
 ## The Last Letter · Office rendering
 
 [Office comparisons](./tasks/letter-cost.md) on task/letter-cost reduced the room to 101,624 triangles and 46 renderers. The matched Unity 6000.7 Play Mode views preserved the desk and clerk. Recheck in the pinned editor and inspect transitions in motion before release.
