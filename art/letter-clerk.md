@@ -1,11 +1,19 @@
 # The Last Letter · full-body postal clerk
 
-The clerk uses Julien Kaspar’s **Body Male - Stylized**, `GEO-body_male_stylized`, with its own head, eyes, hands and legs. The collection metadata in Blender’s [Human Base Meshes bundle v1.0.0](https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.0.0.zip) identifies the source as [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The clerk is a fictional adult. The postal room and clothing are a visual study.
+## Current semi-realistic clerk
+
+The [K source](./blender/letter-realism/Clerk-K.blend) and [office player O](../docs/tasks/letter-realism.md) define the [art standard](../docs/design/art-bible.md#picture-and-space). The full figure uses Julien Kaspar’s `GEO-body_male_realistic` with the refitted hands from the earlier `GEO-body_male_stylized` figure. Both come from Blender Human Base Meshes 1.0.0 under CC0. The bundle hashes below apply to both.
+
+Frame 1 holds the clothed A-pose, frame 31 the counter pose and frame 46 the stress test. Keep the complete body and editable layers in Blender. The [exporter](./blender/letter-realism/export_clerk.py) masks covered skin on a copy, writes the surface coordinates and exports frames 1–31. The dressed reference has 113,844 triangles. Compare budget trials against this reference before adopting a lighter version.
+
+## Earlier stylized study
+
+The original clerk uses Julien Kaspar’s **Body Male - Stylized**, `GEO-body_male_stylized`, with its own head, eyes, hands and legs. The collection metadata in Blender’s [Human Base Meshes bundle v1.0.0](https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.0.0.zip) identifies the source as [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The clerk is a fictional adult. The postal room and clothing are a visual study.
 
 - Original ZIP SHA-256 `46a912c0524072ac3b78c35d5d2471df7b8df102394a050ca8cd7184e3393648`
 - Original Blender file SHA-256 `660e245812ef56768bc71293bd4c8bc1fd19a63710e16aafc8258a7351cbc35e`
 
-## Reusable character source
+## Earlier VF06 reusable character source
 
 Follow the [character creation standard](../docs/engineering/3d-modeling.md#character-creation). Open [Clerk-06c.blend](./blender/letter-clerk/Clerk-06c.blend) to edit the clothed A-pose before binding. The Body object retains the base figure's complete 12,502-vertex anatomy. Its mask hides the skin under clothing and can be disabled for fitting. The proportions are adapted for a fictional adult with eyes at approximately 1.61 m.
 
@@ -33,7 +41,7 @@ The clerk uses one 34-bone skeleton across 24 skinned meshes. The body and sleev
 | 31 | Desk pose used in the room |
 | 46 | Source-only stress test beyond the desk gesture |
 
-The [Unity resource](../NeverwasPrototype/Assets/Neverwas/Art/Resources/ClerkRig.fbx) contains frames 1–31 at 30 fps. The export copy applies the clothing mask and omits hidden skin. It has 39,684 triangles. Keep all mesh and bone names stable when re-exporting. The Unity importer retains the skeleton, vertex normals and an uncompressed legacy animation clip. [LetterArt](../NeverwasPrototype/Assets/Neverwas/Runtime/World/LetterArt.cs) turns the parent 180 degrees to face the player, disables automatic playback and samples the last frame. The hands pass below the mat during the isolated fitting sequence, so do not play that transition at the desk. Outcomes rotate the head over the stored desk orientation. Retry restores the original gaze.
+The earlier VF06e export had 39,684 triangles after masking and contained frames 1–31 at 30 fps. The [Unity resource](../NeverwasPrototype/Assets/Neverwas/Art/Resources/ClerkRig.fbx) now uses K. Keep all mesh and bone names stable when re-exporting. The Unity importer retains the skeleton, vertex normals and an uncompressed legacy animation clip. [LetterArt](../NeverwasPrototype/Assets/Neverwas/Runtime/World/LetterArt.cs) turns the parent 180 degrees to face the player, disables automatic playback and samples the last frame. The hands pass below the mat during the isolated fitting sequence, so do not play that transition at the desk. Outcomes rotate the head over the stored desk orientation. Retry restores the original gaze.
 
 The navy waistcoat separates the ivory sleeves and shirt from the warm counter. Red picks out the bow, with brass accents at the buttons. Material assignments use the mesh names and the room shader. No additional Unity geometry is needed for the face or clothing.
 
@@ -65,4 +73,4 @@ VF05 applied materials, hair and facial accents, collar, bow tie and buttons. Th
 
 Open [LetterRoom](../NeverwasPrototype/Assets/Neverwas/Scenes/LetterRoom.unity) and press Play. The desk obscures the lower body during gameplay. The development player’s `-vfSmoke` camera captures also isolate the full figure at four angles, a three-quarter portrait, the A-pose and three intermediate bends, then restore the gameplay camera. All images use the same Unity meshes and shader.
 
-See [the task record](../docs/tasks/visual-foundation.md) for pose revisions and measured Unity checks.
+See [the current comparison](../docs/tasks/letter-realism.md) for measured Unity checks and [the visual foundation record](../docs/tasks/visual-foundation.md) for the earlier pose revisions.

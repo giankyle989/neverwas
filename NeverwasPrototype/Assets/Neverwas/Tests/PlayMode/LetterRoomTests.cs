@@ -70,15 +70,58 @@ namespace Neverwas.Tests
             foreach (string name in new[] { "Root", "Hips", "Spine", "Chest", "Neck", "Head",
                 "Clavicle_L", "UpperArm_L", "Forearm_L", "Hand_L", "Clavicle_R", "UpperArm_R", "Forearm_R", "Hand_R" })
                 Assert.AreEqual(1, bones.Count(t => t.name == name), name);
+            var atlas = Resources.Load<Texture2D>("ClerkSurfaces");
+            Assert.IsNotNull(atlas);
+            Assert.IsFalse(atlas.isDataSRGB, "The shader expects linear texture data");
+            Assert.GreaterOrEqual(atlas.mipmapCount, 6);
             var meshes = source.GetComponentsInChildren<SkinnedMeshRenderer>().Select(r => r.sharedMesh).ToArray();
             CollectionAssert.AreEquivalent(meshes, parts.Select(r => r.sharedMesh), "Visible ClerkRig layers");
             foreach (var part in parts)
             {
                 Assert.IsTrue(part.enabled, part.name);
+                // UV0 and UV1 store undeformed coordinates in metres for the surface texture.
+                var mesh = part.sharedMesh;
+                if (part.name is "Body" or "Sleeves" or "Waistcoat" or "FaceFringe" or "Nails")
+                {
+                    Assert.IsTrue(mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0), part.name);
+                    Assert.IsTrue(mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord1), part.name);
+                    Assert.AreSame(atlas, part.sharedMaterial.GetTexture("_ClerkSurfaces"), part.name);
+                    if (part.name is "Body" or "FaceFringe" or "Nails")
+                        Assert.IsTrue(mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord2), part.name);
+                }
                 var bound = part.bones;
                 Assert.IsNotEmpty(bound, part.name);
                 Assert.IsTrue(bound.All(b => b && b.IsChildOf(skeleton)), part.name + " must share the clerk skeleton");
             }
+        }
+
+        static void CheckOfficeSurfaces(SkinnedMeshRenderer[] parts)
+        {
+            var atlas = Resources.Load<Texture2D>("OfficeSurfaces");
+            Assert.IsNotNull(atlas);
+            Assert.IsFalse(atlas.isDataSRGB, "The shader expects linear texture data");
+            Assert.GreaterOrEqual(atlas.mipmapCount, 6);
+            foreach (var part in parts)
+            {
+                var texture = part.sharedMaterial.GetTexture("_OfficeSurfaces");
+                if (part.name is "Boots" or "Soles" or "UniformButtons")
+                    Assert.AreSame(atlas, texture, part.name);
+                else
+                    Assert.AreNotSame(atlas, texture, part.name);
+            }
+            var office = GameObject.Find("Post office").GetComponentsInChildren<MeshRenderer>();
+            Assert.IsNotEmpty(office);
+            foreach (var part in office)
+            {
+                Assert.AreSame(atlas, part.sharedMaterial.GetTexture("_OfficeSurfaces"), part.name);
+                Assert.That(part.sharedMaterial.GetFloat("_Finish"), Is.InRange(0f, 9f), part.name);
+            }
+            var envelope = GameObject.Find("Registered letter").GetComponentsInChildren<MeshRenderer>();
+            foreach (var part in envelope)
+                Assert.AreSame(atlas, part.sharedMaterial.GetTexture("_OfficeSurfaces"), part.name);
+            // Paper, flap edges, two wax layers, gold imprint in construction order.
+            CollectionAssert.AreEqual(new[] { 17f, 0f, 0f, 16f, 16f, 2f },
+                envelope.Select(r => r.sharedMaterial.GetFloat("_Finish")));
         }
 
         [Test]
@@ -136,13 +179,19 @@ namespace Neverwas.Tests
             Object.Destroy(reference);
             var parts = actor.GetComponentsInChildren<SkinnedMeshRenderer>();
             CheckRig(actor, parts);
+            CheckOfficeSurfaces(parts);
             var pose = parts.ToDictionary(r => r.name, Bake);
             foreach (string name in new[] { "Body", "EyeL", "EyeR", "Soles", "Boots", "Trousers",
-                "Sleeves", "Cuffs", "UnderShirt", "Shirt", "Waistcoat", "Piping", "FaceHair", "UniformBow" })
+                "Sleeves", "Cuffs", "UnderShirt", "Shirt", "Waistcoat", "Piping", "FaceHair", "UniformBow",
+                "Eyelashes", "Lapels", "ShirtPlacket", "ShirtButtons", "HairWisps", "Nails" })
                 Assert.IsTrue(pose.ContainsKey(name), name);
             Assert.That(pose["Body"].bounds.max.y / metre, Is.InRange(1.68f, 1.85f));
             foreach (var eye in new[] { "EyeL", "EyeR" })
                 Assert.That(pose[eye].bounds.center.y / metre, Is.InRange(1.56f, 1.66f));
+            // Preserve VF06's counter sightline and hand contact during refits.
+            var eyes = new[] { pose["EyeL"].bounds.center, pose["EyeR"].bounds.center }.OrderBy(p => p.x).ToArray();
+            Assert.LessOrEqual(Vector3.Distance(eyes[0], new Vector3(.28925f,1.61015f,.77490f)), .020f);
+            Assert.LessOrEqual(Vector3.Distance(eyes[1], new Vector3(.35395f,1.60675f,.77005f)), .020f);
             Assert.Greater(pose["Trousers"].bounds.size.y, .6f * metre);
             Assert.Greater(pose["Sleeves"].bounds.size.x, .38f * metre);
 
@@ -152,6 +201,7 @@ namespace Neverwas.Tests
             var hands = skin.Where(p => p.z < actor.position.z - .22f * metre).ToArray();
             Assert.IsNotEmpty(hands);
             Assert.Greater(hands.Max(p => p.x) - hands.Min(p => p.x), .25f * metre);
+            Assert.GreaterOrEqual(pose["Nails"].bounds.min.y, mat.max.y, "Nails penetrate the mat");
             Assert.GreaterOrEqual(hands.Min(p => p.y), mat.max.y, "Skin penetrates the mat");
             foreach (int side in new[] { -1, 1 })
             {
@@ -161,6 +211,12 @@ namespace Neverwas.Tests
                 Assert.IsNotEmpty(fingers, $"Hand {side} must reach the letter");
                 var touch = fingers.OrderBy(p => p.y).First();
                 TestContext.WriteLine($"Side {side} sole {foot:F4}, fingertips {touch:F4}, mat {mat.max.y:F4}");
+                var control = side < 0 ? new Vector3(.1353f,.9958f,.4004f) : new Vector3(.5248f,.9958f,.4216f);
+                // Adjacent fingertips share the contact plane. Vertex reordering can
+                // change which of the coplanar vertices sorts first after FBX import.
+                var landmark = fingers.Where(p => p.y <= touch.y + .0005f)
+                    .OrderBy(p => Vector3.Distance(p, control)).First();
+                Assert.LessOrEqual(Vector3.Distance(landmark, control), .005f, $"Hand {side} shifted");
                 Assert.AreEqual(0, foot.y, .01f * metre);
                 Assert.That(touch.y, Is.InRange(mat.max.y, mat.max.y + .01f * metre));
                 Assert.IsTrue(fingers.All(p => p.x >= mat.min.x && p.x <= mat.max.x &&
@@ -210,13 +266,15 @@ namespace Neverwas.Tests
             Assert.IsTrue(Visible("Paused"));
             Assert.IsFalse(Visible("In play"));
             Call("Pause", false);
-            var body = actor.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r => r.name == "Body");
-            var fingers = Bake(body).points.Where(p => p.y < 1.03f).ToArray();
-            Assert.IsNotEmpty(fingers);
+            var parts = actor.GetComponentsInChildren<SkinnedMeshRenderer>();
+            var body = parts.Single(r => r.name == "Body");
+            var nails = parts.Single(r => r.name == "Nails");
             for (int frame = 0; frame < 28; frame++)
             {
                 Call("Advance", 1f/60);
-                foreach (var vertex in fingers)
+                var fingers = Bake(body).points.Where(p => p.y < 1.03f).ToArray();
+                Assert.IsNotEmpty(fingers);
+                foreach (var vertex in fingers.Concat(Bake(nails).points))
                 {
                     var local = letter.InverseTransformPoint(vertex);
                     if (Mathf.Abs(local.x) <= .1385f && Mathf.Abs(local.y) <= .004f && Mathf.Abs(local.z) <= .084f)
@@ -228,8 +286,7 @@ namespace Neverwas.Tests
             Assert.IsTrue(Visible("In play/Retry option"));
             Assert.IsFalse(Visible("In play/Letter choices"));
             Assert.AreNotEqual(initial.Item4, face.rotation);
-            var skin = actor.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r => r.name == "Body");
-            var returned = Bake(skin).points;
+            var returned = Bake(body).points.Concat(Bake(nails).points).ToArray();
             var envelope = letter.GetComponentsInChildren<Renderer>();
             Assert.IsNotEmpty(envelope);
             foreach (var part in envelope)

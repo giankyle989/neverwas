@@ -2,7 +2,7 @@
 
 **Current prototype · [The Last Letter](../tasks/visual-foundation.md)**
 
-A clerk waits behind a post office counter. A sealed letter sits between you. Send it or slide it back. Try again and watch where the clerk looks. The [post office source](../../art/letter-office.md) and [approved clerk](../../art/letter-clerk.md) are the current visual references. One room lets us judge the character, light, materials and interface together before committing to a full chapter.
+A clerk waits behind a post office counter. A sealed letter sits between you. Send it or slide it back. Try again and watch where the clerk looks. The [post office](../../art/letter-office.md) and [clerk](../../art/letter-clerk.md) establish the [semi-realistic art standard](../design/art-bible.md#picture-and-space). One room lets us judge the character, light, materials and interface together before committing to a full chapter.
 
 ## Pick up work
 
@@ -14,7 +14,7 @@ Use `python tools/nw.py status` for the current record. Check [task ownership](.
 
 | Stage | What changes | Evidence for moving on |
 | --- | --- | --- |
-| **Now · Visual prototype** | Set the visual standard in one playable room. | Review matched doorway, counter, choice and retry views. Confirm that the clerk’s gaze, seal and destination read in motion and on the target hardware. |
+| **Now · Visual prototype** | Verify how far we can simplify the clerk while preserving the semi-realistic look. | Review matched doorway, counter, choice and retry views. Confirm that the clerk’s gaze, seal and destination read in motion and on the target hardware. |
 | Production foundation | Apply the approved approach to another character and location. | Measure art and runtime costs, rehearse a full historical decision, and test whether understanding someone changes the player's next choice. |
 | Campaign | Build approved historical chapters and connect their consequences. | Finish from a fresh profile and verify that replay preserves accepted outcomes. |
 | Release and support | Verify the package, launch and maintain it. | Check installation, upgrades, accessibility, performance, save recovery and rollback on supported machines. |
@@ -29,7 +29,7 @@ Use the [art bible](../design/art-bible.md) and [clerk mesh provenance](../../ar
 - **At the counter** inspect the eyes, hands, collar and letter edge from both sides. Check for floating props, intersecting forms and text covering the choice.
 - **After each action** follow the letter to the tray or the clerk. Retry must restore the original framing, gaze and letter. Repeat with keyboard input alone.
 
-Record the creator's decision on the actual captures before scaling up the visual style. A successful build alone cannot establish readability.
+The creator selected semi-realism in [The Last Letter](../tasks/letter-realism.md). Record the camera distance, visual trade-offs and measured cost of each optimized version. A successful build alone cannot establish readability.
 
 ## Decide after playtesting
 

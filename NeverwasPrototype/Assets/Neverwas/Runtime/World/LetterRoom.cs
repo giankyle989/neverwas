@@ -45,7 +45,9 @@ namespace Neverwas
             camera.nearClipPlane = .04f;
             camera.farClipPlane = 50;
             var data = camera.GetUniversalAdditionalCameraData();
-            data.renderPostProcessing = false;
+            data.renderPostProcessing = true;
+            data.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+            data.antialiasingQuality = AntialiasingQuality.High;
             data.requiresColorTexture = false;
             data.requiresDepthTexture = false;
             eye = camera.transform;
@@ -469,20 +471,40 @@ namespace Neverwas
                 camera.fieldOfView = 39;
                 CaptureRoom(System.IO.Path.GetFullPath("clerk-counter.png"),1620,1080);
 
-                Advance(2.28f);
+                // Inspect the physical mesh, materials and contact at a second distance.
+                var counter = (eye.position, eye.rotation);
+                eye.position = new Vector3(.06f,1.61f,-.026f);
+                eye.LookAt(new Vector3(.32f,1.58f,.75f));
+                camera.fieldOfView = 27;
+                CaptureRoom(System.IO.Path.GetFullPath("portrait-detail.png"),1440,1200);
+                eye.position = new Vector3(.225f,1.31f,-.16f);
+                eye.LookAt(new Vector3(.32f,1.04f,.46f));
+                camera.fieldOfView = 32;
+                CaptureRoom(System.IO.Path.GetFullPath("tailoring-detail.png"),1620,900);
+                eye.SetPositionAndRotation(counter.position,counter.rotation);
+                camera.fieldOfView = 39;
+                Advance(2.2425f);
                 yield return null;
-                CaptureRoom(System.IO.Path.GetFullPath("acting-blink.png"));
+                CaptureRoom(System.IO.Path.GetFullPath("acting-half.png"),1620,1080);
+                Advance(.0375f);
+                yield return null;
+                CaptureRoom(System.IO.Path.GetFullPath("acting-blink.png"),1620,1080);
                 foreach (var choice in new[] { LetterOutcome.Dispatched, LetterOutcome.Returned })
                 {
                     Retry();
                     Decide(choice);
-                    Advance(1.4f);
+                    Advance(.215f);
                     eye.position = new Vector3(.15f,1.54f,-.72f);
                     eye.LookAt(new Vector3(.32f,1.355f,.74f));
                     yield return null;
-                    CaptureRoom(System.IO.Path.GetFullPath($"acting-{choice}.png"));
+                    CaptureRoom(System.IO.Path.GetFullPath($"acting-{choice}-notice.png"),1620,1080);
+                    Advance(1.185f);
+                    yield return null;
+                    CaptureRoom(System.IO.Path.GetFullPath($"acting-{choice}.png"),1620,1080);
                 }
                 Retry();
+                // Let the skinned pose catch up with the reset face uniforms.
+                yield return null;
                 foreach (var part in pieces) part.gameObject.layer = 31;
                 camera.cullingMask = 1 << 31;
                 camera.clearFlags = CameraClearFlags.SolidColor;

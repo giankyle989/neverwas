@@ -7,7 +7,9 @@ namespace Neverwas
     internal static class LetterArt
     {
         const int Gold = 0xCC9146, Ivory = 0xF9E9C2;
+        const int Wax = 16, EnvelopePaper = 17;
         static Transform root, letter, clerk, head;
+        static Texture2D clerkSurfaces, officeSurfaces;
         static readonly Dictionary<(int, int, int), Material> paints = new();
 
         static Transform Part(string name, Transform parent, Vector3 position)
@@ -25,6 +27,18 @@ namespace Neverwas
             mat.SetColor("_Tint", new Color32((byte)(hex >> 16), (byte)(hex >> 8), (byte)hex, 255));
             mat.SetFloat("_Finish", finish);
             mat.SetFloat("_FacePart", facePart);
+            if (facePart == 0 && (finish <= 9 || finish is Wax or EnvelopePaper))
+            {
+                if (!officeSurfaces) officeSurfaces = Resources.Load<Texture2D>("OfficeSurfaces");
+                if (!officeSurfaces) throw new System.InvalidOperationException("Missing office material atlas");
+                mat.SetTexture("_OfficeSurfaces",officeSurfaces);
+            }
+            else
+            {
+                if (!clerkSurfaces) clerkSurfaces = Resources.Load<Texture2D>("ClerkSurfaces");
+                if (!clerkSurfaces) throw new System.InvalidOperationException("Missing clerk material atlas");
+                mat.SetTexture("_ClerkSurfaces",clerkSurfaces);
+            }
             paints[(hex,finish,facePart)] = mat;
             return mat;
         }
@@ -51,6 +65,14 @@ namespace Neverwas
         internal static void Build()
         {
             root = Part("The Last Letter",null,Vector3.zero);
+            // The window frames are part of the painted room shell. Let daylight
+            // through its opaque panes and cast real shadows from the furniture.
+            var daylight = Part("Sash daylight",root,Vector3.zero).gameObject.AddComponent<Light>();
+            daylight.type=LightType.Directional;
+            daylight.transform.rotation=Quaternion.LookRotation(new Vector3(1,-.55f,.68f));
+            daylight.shadows=LightShadows.Soft;
+            daylight.shadowBias=.22f;
+            daylight.shadowNormalBias=.38f;
             Interior();
             Envelope();
             Clerk();
@@ -72,18 +94,20 @@ namespace Neverwas
                 int finish=int.Parse(part.name.Substring(marker+9),System.Globalization.CultureInfo.InvariantCulture);
                 part.sharedMaterial=Paint(System.Convert.ToInt32(pigment,16),finish);
                 part.name=part.name.Substring(0,marker);
+                if (part.name is "Shell" or "Architecture" or "Ceiling" or "Window")
+                    part.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
             }
         }
 
         static void Envelope()
         {
             letter=Part("Registered letter",root,Vector3.zero);
-            Box(letter,Ivory,0,0,0,.277f,.008f,.168f,5);
+            Box(letter,Ivory,0,0,0,.277f,.008f,.168f,EnvelopePaper);
             foreach(int side in new[]{-1,1})
                 Box(letter,0xB49465,.066f*side,.0045f,.031f,.155f,.001f,.002f)
                     .localRotation=Quaternion.Euler(0,-side*31,0);
-            Round(letter,0x9E1E20,0,.008f,-.009f,.047f,.009f,5);
-            Round(letter,0xD84230,0,.013f,-.009f,.036f,.002f);
+            Round(letter,0x9E1E20,0,.008f,-.009f,.047f,.009f,Wax);
+            Round(letter,0xD84230,0,.013f,-.009f,.036f,.002f,Wax);
             Box(letter,Gold,0,.015f,-.009f,.013f,.002f,.013f,2).localRotation=Quaternion.Euler(0,45,0);
         }
 
@@ -107,26 +131,32 @@ namespace Neverwas
             {
                 group.sharedMaterial=group.name switch
                 {
-                    "Body" => Paint(0xCB8260,0,1),
-                    "EyeL" or "EyeR" => Paint(0xF4E1C6,0,2),
-                    "FaceIris" => Paint(0x455547,0,3),
-                    "FacePupil" => Paint(0x211721,0,3),
+                    "Body" => Paint(0xBF7D5A,0,1),
+                    "Nails" => Paint(0xE9A486,13),
+                    "HairWisps" => Paint(0x40271D,12),
+                    "Eyelashes" => Paint(0x281916,0,6),
+                    "Lapels" => Paint(0x222D3D,10),
+                    "ShirtPlacket" => Paint(0xEEDCBD,11),
+                    "ShirtButtons" => Paint(0xCDB791,14),
+                    "EyeL" or "EyeR" => Paint(0xE6D4C4,0,2),
+                    "FaceIris" => Paint(0x67452F,0,3),
+                    "FacePupil" => Paint(0x130F11,0,3),
                     "FaceGlint" => Paint(Ivory,3,3),
-                    "FaceBrows" => Paint(0x38211D,0,4),
-                    "FaceHair" => Paint(0x38211D,0),
-                    "FaceFringe" => Paint(0x48281F,0),
-                    "FaceLocks" => Paint(0x512E23,0),
-                    "FaceMouth" => Paint(0x672C26,0,5),
+                    "FaceBrows" => Paint(0x301F19,0,4),
+                    "FaceHair" => Paint(0x2A1914,12),
+                    "FaceFringe" => Paint(0x362119,12),
+                    "FaceLocks" => Paint(0x40261B,12),
+                    "FaceMouth" => Paint(0x5F2A21,0,5),
                     "UniformButtons" => Paint(Gold,2),
-                    "UniformBow" => Paint(0x902E22,0),
-                    "UniformKnot" => Paint(0x65201E,0),
-                    "Waistcoat" => Paint(0x203541,0),
-                    "Shirt" or "UnderShirt" or "Cuffs" or "UniformCollar" => Paint(Ivory,0),
-                    "Sleeves" => Paint(0xE8D2B0,0),
-                    "Piping" => Paint(0x425967,0),
+                    "UniformBow" => Paint(0x761E19,15),
+                    "UniformKnot" => Paint(0x611714,15),
+                    "Waistcoat" => Paint(0x192230,10),
+                    "Shirt" or "UnderShirt" or "Cuffs" or "UniformCollar" => Paint(0xF3E4C8,11),
+                    "Sleeves" => Paint(0xE4D2B5,11),
+                    "Piping" => Paint(0x2B3541,10),
                     "Soles" => Paint(0x241713,0),
-                    "Trousers" => Paint(0x263138,0),
-                    "Boots" => Paint(0x3F251E,1),
+                    "Trousers" => Paint(0x263138,10),
+                    "Boots" => Paint(0x3F251E,8),
                     _ => throw new System.InvalidOperationException("Unassigned clerk part: " + group.name)
                 };
             }

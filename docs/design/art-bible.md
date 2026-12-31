@@ -1,8 +1,8 @@
 # NEVERWAS · Art Bible
 
-**Current visual study** · [The Last Letter](../planning/roadmap.md#visual-review) tests a single clerk and counter under cool daylight and a warm desk lamp. Use the [Blender full-body reference](../../art/letter-clerk.md) to check scale and expression. London and Before Midnight examples below describe earlier studies.
+**Art standard · Semi-realism.** Use [The Last Letter](../tasks/letter-realism.md) as the reference for characters, clothing, props, interiors and lighting. The [full-body clerk](../../art/letter-clerk.md) and [post office](../../art/letter-office.md) show the intended level of detail at the counter and across the room. London and Before Midnight examples below describe earlier studies.
 
-**Creative direction for review · Edition 1**
+**Creative direction · Edition 2**
 [Before Midnight in practice](../chapters/before-midnight-art.md) · [Game concept §7](./game-concept.md#7-art-and-audio-direction) · [Title and HUD study](./interface/README.md)
 
 A man lifts his hand in a crowded room. Across the room a woman takes a little too long to wave back. We need to see the joke from a doorway, hear the room continuing around them and recognize that same hesitation hours later, when the two might never meet again.
@@ -13,9 +13,9 @@ That is the scale of a performance in NEVERWAS. An entire street, hall or ship c
 
 | Status | Direction |
 | --- | --- |
-| **Chosen** | First-person historical play. The Vanishing Record as the face-free title. A quiet contextual HUD with numbered actions and a visible countdown for brief opportunities. Players can act on what they remember, including on a first visit. |
-| **Current reference** | [Passage 12 Native](../tasks/passage-12.md) sets the visual comparison for the moving crowd and hall. The [offline study](./interface/index.html) establishes the menu composition, focus and type treatment. Each demonstrates part of the experience. |
-| **Proposed here** | The precise degree of stylization, world colors, lenses, performance detail, audio palette, mix priorities and quality targets below. Review them against a face, a working room and the return to that room. |
+| **Chosen** | First-person historical play in semi-realism. The Vanishing Record as the face-free title. A quiet contextual HUD with numbered actions and a visible countdown for brief opportunities. Players can act on what they remember, including on a first visit. |
+| **Current reference** | [The Last Letter](../planning/roadmap.md#visual-review) sets the standard for a close interaction. [Passage 12 Native](../tasks/passage-12.md) sets the visual comparison for the moving crowd and hall. The [offline study](./interface/index.html) establishes the menu composition, focus and type treatment. Each demonstrates part of the experience. |
+| **Proposed here** | Chapter-specific colors, lenses, performance detail, audio palette, mix priorities and quality targets below. Review them against a face, a working room and the return to that room. |
 | **Still open** | Final hardware floor, production budgets, casting, languages, typography licenses, art for each era and the treatment of later returns. The [concept](./game-concept.md#decision-status) owns player promises. |
 
 ### The Vanishing Record
@@ -40,7 +40,11 @@ These are composition exercises. Take the period, actions and costs from the cha
 
 ## Picture and space
 
-**Proposed target · stylized historical realism.** Use human proportions and convincing weight. Simplify small shapes until the direction of a glance, the construction of a tool and the edge of a stair survive movement at play distance. Keep asymmetry in faces, tailoring and posture. Reserve the finest detail for things that come close enough to handle. A player should be able to tell linen from painted wood at arm’s length and a familiar walk from across a hall.
+**Semi-realism across eras.** Use human proportions and convincing weight. Simplify small shapes until the direction of a glance, the construction of a tool and the edge of a stair survive movement at play distance. Keep asymmetry in faces, tailoring and posture. Reserve the finest detail for things that come close enough to handle. A player should be able to tell linen from painted wood at arm’s length and a familiar walk from across a hall.
+
+The player sees a person and the things they handle in the same light. In The Last Letter, follow the window reflection along the walnut, the brass lip of the tray and the clerk’s cuff. Keep the red seal distinct as the paper moves between the hands. In another era, choose the materials, light sources and signs of use that fit that place.
+
+**Choosing what to simplify.** Start with the [layered A-pose source](../engineering/3d-modeling.md#character-creation). Make lighter copies for the distances where each figure appears. Protect the eyelids, mouth, fingers, garment edges and silhouette. Use surface detail for fine grain, weave and wear. Compare each copy to the full model at the same camera distance, resolution, light and point in the gesture. A broken blink or a gap between hand and prop disqualifies that copy at that distance. Record exported triangles for the entire dressed figure and measure the cost in the scene.
 
 ### Palette and light
 
@@ -129,4 +133,4 @@ Set triangle, texture, material, rig, voice and memory budgets from the closest 
 
 **Production handoff.** For each approved model use the [15 stages and 10 checkpoints](../engineering/3d-modeling.md#quality-checkpoints), with a [checklist](../templates/model-checklist.md), source references and a named delivery scope. Review the blockout at C02 before detailing. Check material under neutral and scene light at C08, deformation at C09 where applicable and the reopened result at C10. For a cut, use the [nine production stages](../engineering/cutscenes.md#production-stages) and compare watch, skip and interruption at the same state. Save the references, revision, cost, unchanged control and remaining uncertainty together.
 
-**First creative review.** Compare two versions of the same glance, one with more surface detail and one with simpler shapes. View each in motion from the doorway, then close up and muted. Choose the treatment that lets someone describe who was waiting for whom. Repeat with a different era before making the treatment universal.
+**Review in each era.** Compare two versions of the same glance, one with more surface detail and one with simpler shapes. View each in motion from the doorway, then close up and muted. Choose the treatment that lets someone describe who was waiting for whom. Check how local clothing, architecture and daylight affect that reading in each new setting.

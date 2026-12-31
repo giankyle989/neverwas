@@ -185,9 +185,9 @@ Separate documented events from fictional characters and speculative interventio
 
 ## 7. Art and Audio Direction
 
-The [Art Bible](./art-bible.md) separates the chosen title and HUD from proposed treatments across eras. [Before Midnight](../chapters/before-midnight-art.md) applies them to a single voyage.
+The [Art Bible](./art-bible.md) sets the standard for the world, title and HUD across eras. [Before Midnight](../chapters/before-midnight-art.md) applies them to a single voyage.
 
-**Proposed visual direction.** Stylized historical realism with grounded proportions, atmospheric lighting, distinctive silhouettes, and restrained color. Use architecture, clothing, tools, and daily activity to convey social position and make places easy to recognize.
+**Chosen visual direction · Semi-realism.** Give characters and environments grounded proportions, atmospheric lighting, distinctive silhouettes and restrained color. Use architecture, clothing, tools, and daily activity to convey social position and make places easy to recognize.
 
 Give the player an opportunity to hear and see ordinary life before it changes. Reuse familiar sounds, routines, and gathering places in the aftermath so players can notice who is present, who is missing, and what their intervention changed. Keep depictions of suffering restrained.
 
@@ -266,6 +266,6 @@ You know what is coming. The people around you have every reason to carry on wit
 
 ### Decision status
 
-**Confirmed foundations** include the title, core premise, Unity 6 LTS with URP and C#, the absence of a minimap and automatic journal, and optional physical maps where appropriate to the setting.
+**Confirmed foundations** include the title, core premise, semi-realistic art direction, Unity 6 LTS with URP and C#, the absence of a minimap and automatic journal, and optional physical maps where appropriate to the setting.
 
-**Proposals to test** include the timing of conversations, alternatives to gathering proof again, the conditions for accepting an imperfect outcome, replay behavior, and the scope of the first Unity build. The narrative explanation, chapter settings, presentation, and commercial plan remain open.
+**Proposals to test** include the timing of conversations, alternatives to gathering proof again, the conditions for accepting an imperfect outcome, replay behavior, and the scope of the first Unity build. The narrative explanation, chapter settings, individual chapter palettes and commercial plan remain open.

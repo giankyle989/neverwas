@@ -1,6 +1,8 @@
 Shader "Neverwas/LetterLight"
 {
     Properties {
+        _OfficeSurfaces ("Office material atlas", 2D) = "white" {}
+        _ClerkSurfaces ("Clerk material atlas", 2D) = "white" {}
         _Tint ("Pigment", Color) = (1,1,1,1)
         _Finish ("Surface", Float) = 0
         _FacePart ("Facial region", Float) = 0
@@ -8,11 +10,7 @@ Shader "Neverwas/LetterLight"
     SubShader
     {
         Tags { "RenderPipeline" = "UniversalPipeline" "RenderType" = "Opaque" }
-        Pass
-        {
-            HLSLPROGRAM
-            #pragma vertex Vert
-            #pragma fragment Frag
+        HLSLINCLUDE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "LetterPerformance.hlsl"
             CBUFFER_START(UnityPerMaterial)
@@ -21,6 +19,69 @@ Shader "Neverwas/LetterLight"
                 float _FacePart;
             CBUFFER_END
             float3 _LetterCenter;
+            struct Varyings { float4 pos:SV_POSITION; float3 world:TEXCOORD0; float3 normal:TEXCOORD1;
+                float3 rest:TEXCOORD2; float2 detail:TEXCOORD3; };
+            Varyings Vert(float3 p:POSITION, float3 n:NORMAL, float2 xz:TEXCOORD0,
+                          float2 depth:TEXCOORD1, float2 detail:TEXCOORD2)
+            {
+                Varyings v;
+                v.world = PerformClerk(TransformObjectToWorld(p),_FacePart);
+                v.normal = TransformObjectToWorldNormal(n);
+                if (_FacePart == 2 || _FacePart == 3)
+                {
+                    float3x3 face = (float3x3)_ClerkFaceFrame;
+                    float3 local = mul(v.normal,face);
+                    v.normal = mul(face,mul((float3x3)_ClerkEyeRotation,local));
+                }
+                v.rest = float3(xz,depth.x);
+                v.detail = detail;
+                v.pos = TransformWorldToHClip(v.world);
+                return v;
+            }
+        ENDHLSL
+
+        // Keep the blink and the other skinned silhouettes identical in all passes.
+        Pass
+        {
+            Tags { "LightMode"="DepthNormalsOnly" }
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Normals
+            half4 Normals(Varyings v):SV_Target { return half4(normalize(v.normal),0); }
+            ENDHLSL
+        }
+        Pass
+        {
+            Tags { "LightMode"="ShadowCaster" }
+            ColorMask 0
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Shadow
+            #pragma fragment Depth
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+            float3 _LightDirection;
+            float4 Shadow(float3 p:POSITION, float3 n:NORMAL):SV_POSITION
+            {
+                Varyings v = Vert(p,n,0,0,0);
+                float3 world = ApplyShadowBias(v.world, v.normal, _LightDirection);
+                return ApplyShadowClamping(TransformWorldToHClip(world));
+            }
+            half4 Depth():SV_Target { return 0; }
+            ENDHLSL
+        }
+        Pass
+        {
+            Tags { "LightMode"="UniversalForwardOnly" }
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
 
             float falloff(float2 offset, float2 size)
             {
@@ -43,6 +104,9 @@ Shader "Neverwas/LetterLight"
                             lerp(hash(i+float2(0,1)), hash(i+1), f.x), f.y);
             }
 
+            #include "ClerkSurfaces.hlsl"
+            #include "OfficeSurfaces.hlsl"
+
             // Project the arched windows onto the plaster in room coordinates.
             float sash(float3 p)
             {
@@ -51,17 +115,7 @@ Shader "Neverwas/LetterLight"
                 float arch = length(float2(u/.725,max(0,y-2.565)/.47));
                 float glass = (1-smoothstep(.84,1.08,arch))*smoothstep(1.08,1.26,y);
                 float bars = min(abs(y-1.84),abs(y-2.565));
-                return glass*lerp(.26,1,smoothstep(.0,.13,min(bars,u)));
-            }
-
-            struct Varyings { float4 pos:SV_POSITION; float3 world:TEXCOORD0; float3 normal:TEXCOORD1; };
-            Varyings Vert(float3 p:POSITION, float3 n:NORMAL)
-            {
-                Varyings v;
-                v.world = PerformClerk(TransformObjectToWorld(p),_FacePart);
-                v.normal = TransformObjectToWorldNormal(n);
-                v.pos = TransformWorldToHClip(v.world);
-                return v;
+                return glass*lerp(.06,1,smoothstep(.016,.083,min(bars,u)));
             }
 
             // Analytic pools of light keep the tiny brass fittings legible in both quality presets.
@@ -71,68 +125,130 @@ Shader "Neverwas/LetterLight"
                 float3 n = normalize(v.normal);
                 float3 view = normalize(_WorldSpaceCameraPos - p);
                 float3 lamp = float3(-.64, 1.435, .24) - p;
-                float3 sky = float3(-2.47, 2.25, -.56) - p;
-                float3 l = normalize(lamp), w = normalize(sky);
-                float fall = 1.65 / (.55 + 1.65*dot(lamp,lamp));
-                float3 amber = float3(1.4, .70, .32)*fall;
-                float3 blue = float3(.36, .76, 1.20) * (5 / (2 + dot(sky,sky)));
-                float3 light = float3(.105,.143,.19) + n.y*.06;
-                light += amber*saturate(dot(n,l)*.8 + .22) + blue*saturate(dot(n,w)*.88 + .15);
-                light += float3(.24,.14,.085)*saturate(dot(n,normalize(float3(1,1,.35))));
+                float3 l = normalize(lamp);
+                float3 w = normalize(float3(-1,.55,-.68));
+                float3 h = normalize(w+view);
+                float facing = saturate(dot(n,view));
+                float rim = pow(1-facing,3);
+                float2 uv = GetNormalizedScreenSpaceUV(v.pos);
+                float ao = GetScreenSpaceAmbientOcclusion(uv).indirectAmbientOcclusion;
+                float sun = MainLightRealtimeShadow(TransformWorldToShadowCoord(p));
+                // The far plaster also receives broad diffuse light through the frosted panes.
+                if (_Finish == 7) sun = lerp(.45,1,sun);
                 float pane = sash(p);
-                float wallLight = saturate((p.z-1.85)*2.3)*saturate(-n.z+.2);
-                light += float3(.64,.88,1.04)*pane*wallLight;
-                // Soft daylight on the public floor, reflected light above the lamp.
-                light += float3(.36,.50,.64)*pane*saturate(-p.z)*saturate(n.y);
-                light += float3(.22,.115,.04)*saturate(-n.y)*saturate(1.4-abs(p.x+.64));
-                float rim = pow(1-saturate(dot(n,view)),3);
-                light += float3(.7,.94,1.16)*rim*saturate(dot(n,w))*1.6;
+                float3 amber = float3(1.0,.55,.28) / (.38 + 4*dot(lamp,lamp));
+                float3 sky = float3(1.04,1.09,1.13) * (.22+.78*sun);
+                float3 light = float3(.094,.093,.113) + n.y*.04;
+                light += amber * saturate(dot(n,l)*.82+.18);
+                light += sky * saturate(dot(n,w)*.88+.12);
+                light += float3(.23,.145,.085)*saturate(dot(n,normalize(float3(1,.42,.18))));
+                light += float3(1.36,1.29,1.13)*pane*sun*saturate((p.z-1.84)*2.4)*saturate(-n.z+.25);
+                light += float3(.67,.72,.80)*pane*saturate(-p.z)*saturate(n.y);
+                light += float3(.54,.65,.8)*rim*saturate(dot(n,w));
+                // Daylight from the window reaches the notices behind the player.
+                light += float3(.32,.29,.25)*smoothstep(2.8,3.43,-p.z)*saturate(.6+.45*n.z);
                 float3 c = _Tint.rgb;
                 float2 surface = abs(n.x) > .6 ? p.zy : (abs(n.y) > .6 ? p.xz : p.xy);
                 bool wood = _Finish == 1 || _Finish == 9;
-                if (wood)
-                {
-                    float2 q = _Finish == 9 ? surface.yx : surface;
-                    float warp = noise2(q*float2(4,17))-.5;
-                    float grain = 325*q.y + 4.5*warp + 1.8*sin(6*q.x+16*q.y);
-                    float streaks = noise2(q*float2(1.8,88)+warp*.2);
-                    float fibers = (.095*sin(grain)+.045*sin(2.4*grain))*saturate(1-fwidth(grain)*.22);
-                    c *= .89+.18*streaks+.16*warp+fibers*.55;
-                }
-                if (_Finish == 7) // uneven lime plaster
-                {
-                    float cloud = .56*noise2(surface*3.6)+.29*noise2(surface*13)+.15*noise2(surface*60);
-                    c *= .83+.38*cloud;
-                    c *= 1-.27*saturate((p.y-2.83)*2.4);
-                }
+                float spec = .012;
+                float3 reflected = reflect(-view,n);
+                float window = pow(saturate(dot(h,n)),36);
+                float glass = ReflectedPane(reflected,p);
                 if (_Finish == 8)
-                    c *= .88+.18*noise2(surface*380)+.08*noise2(surface*11);
-                float spec = _Finish == 2 ? .85 : (wood ? .065 : (_Finish == 8 ? .045 : .012));
-                float3 shine = amber*pow(saturate(dot(n,normalize(l+view))),32)
-                             + blue*pow(saturate(dot(n,normalize(w+view))),24);
-                float edge = pow(1-saturate(dot(view,n)),3);
-                c = c*light + spec*(shine + edge*.26);
+                {
+                    float pores = lerp(noise2(surface*326),.5,saturate(length(fwidth(surface))*118));
+                    float dye = OfficeSample(float2(1,1),surface*2.33).g;
+                    c *= .11+.68*pores+1.46*dye;
+                    spec = .024+.05*pores;
+                }
+                float3 shine = amber*pow(saturate(dot(n,normalize(l+view))),28) + sky*window;
+                // Broad warm light from the side window catches the groom,
+                // cheekbones and raised folds of the uniform.
+                if ((_Finish >= 10 && _Finish <= 15) || _FacePart > 0)
+                {
+                    float key = saturate(dot(n,normalize(float3(-1,.47,-.32))));
+                    light += float3(.54,.42,.29)*key*(.65+.35*sun);
+                }
+                float3 pigment = c;
+                c = c*light + spec*(shine + rim*.21);
+                if (_Finish == 10 || _Finish == 11 || _Finish == 15)
+                    c = Cloth(v.rest,n,h,rim,light,pigment,_Finish);
+                if (_Finish == 12)
+                    c = Hair(v,n,h,sky,light,pigment);
+                if (_Finish == 13)
+                {
+                    float2 nail = v.detail;
+                    float edge = abs(nail.x-.5)*2;
+                    float tip = smoothstep(.915,.99,nail.y+.043*edge*edge);
+                    float root = 1-smoothstep(.04,.21,nail.y);
+                    float gloss = pow(saturate(dot(n,h)),61);
+                    c = lerp(pigment*float3(.95,.87,.94),float3(.80,.58,.49),tip*.51);
+                    c *= (light+.085)*(1-.34*root-.28*edge*edge);
+                    float crescent = Bell(nail.y-.14+.21*edge*edge,.09);
+                    c += .042*crescent*(1-edge);
+                    float reflection = Bell(nail.x-.36,.092)*Bell(nail.y-.56,.33);
+                    c += sky*(.13*gloss+.03*window+.078*reflection);
+                }
+                if (_Finish == 14) c += .25*shine;
+                if (_FacePart == 1)
+                    c = Skin(v.rest,v.detail,p,n,h,sky,light,pigment);
+                if (_FacePart == 2 || _FacePart == 3)
+                    c = Eye(p,c,_FacePart,window);
+                if (_FacePart == 4) c = Brow(ClerkFacePoint(p),light,pigment);
+                // The mouth seam sits in occlusion under the upper lip.
+                if (_FacePart == 5) c = pigment*(.23+.13*light);
+                if (wood) c = Walnut(surface,p,n,light,shine,rim,glass,pigment);
+                if (_Finish == 7) c = Wall(surface,p,light,pigment);
+                if (_Finish == 0 && _FacePart == 0)
+                    c = Stationery(surface,p,light,shine,pigment,rim);
+                if (_Finish == 16)
+                    c = SealingWax(TransformWorldToObject(p).xz,light,shine,pigment,rim);
+                if (_Finish == 17)
+                    c = LetterPaper(TransformWorldToObject(p).xz,light,pigment);
                 if (_Finish == 2)
                 {
-                    float3 reflected = reflect(-view,n);
-                    float glint = exp2(-abs(reflected.y-.16)*9);
-                    c += _Tint.rgb*(.14+.65*glint+.4*rim);
+                    c = Metal(surface,n,reflected,glass,rim,shine,sky,pigment,light);
+                    // The tray plaque and gold signage need a readable diffuse floor.
+                    if ((abs(p.x-.932)<.12 && abs(p.z+.122)<.012 && abs(p.y-1.037)<.03)
+                        || (abs(p.x-1.71)<.76 && abs(p.y-2.704)<.075 && p.z>1.90))
+                        c += .38*pigment;
                 }
-                if (_Finish == 3) c = _Tint.rgb*1.42;
+                if (_Finish == 3) c = _Tint.rgb*(_FacePart == 3 ? .86 : 1.42);
                 if (_Finish == 4) // seeded frosted lights
                 {
                     float frost = noise2(p.zy*165);
                     float haze = noise2(p.zy*float2(3,1.8));
                     float glow = smoothstep(1.22,2.64,p.y+.14*haze);
                     c = _Tint.rgb*(.52 + .18*haze + .38*glow + .055*frost);
-                    c += float3(.28,.12,.025)*glow;
+                    float rain = noise2(p.zy*float2(290,16));
+                    c *= (.91+.15*rain)*(.76+.5*glow);
+                    c += float3(.44,.28,.14)*glow;
                 }
                 if (_Finish == 5) c = _Tint.rgb*(.6 + .4*light);
                 if (_Finish == 6)
                 {
-                    float streak = pow(saturate(dot(n,normalize(float3(-.44,.54,-1)))),34);
-                    c = _Tint.rgb*(.32+1.76*saturate(-n.y+.19)+.42*rim) + .38*streak;
-                    c += float3(.024,.15,.065)*falloff(p.xy-float2(-.64,1.45),float2(.17,.055));
+                    // Smooth elliptical cross section of the opaline shade.
+                    float height = saturate((p.y-1.431)/.137);
+                    float endCap = smoothstep(.167,.219,abs(p.x+.64));
+                    float3 curved = normalize(float3(0,height,(p.z-.24)/.126));
+                    float3 shell = normalize(lerp(curved,n,endCap));
+                    float3 ray = reflect(-view,shell);
+                    float sheen = Bell(ray.y-.54,.064)*Bell(p.x+.73,.10)*smoothstep(-.49,.24,-ray.x);
+                    float spill = Bell(p.y-1.431,.052);
+                    float ripple = noise2(p.xy*float2(8,97));
+                    c = _Tint.rgb*(.10+.66*spill+.26*height*height+.08*ripple);
+                    c += float3(.68,.88,.93)*(.13*ReflectedPane(ray,p)+.21*sheen);
+                    c += float3(.13,.16,.037)*Bell(p.y-1.436,.006);
+                }
+                // Oblique daylight grazes the counter and falls off beyond the lamp.
+                if (_FacePart == 0 && _Finish < 10 && _Finish != 3 && _Finish != 4)
+                {
+                    float wash = falloff(p.xy-float2(-1.04,1.09),float2(1.17,.69));
+                    float pool = wash*Bell(p.z-.16,1.02)*saturate(.38+n.y-.44*n.z);
+                    c *= 1+float3(.89,.75,.54)*pool;
+                    float back = smoothstep(1.91,2.35,p.z);
+                    float vignette = saturate(.34+.46*pane+.2*sun);
+                    c *= lerp(1,.43+.69*vignette,back);
                 }
                 // Soft contact shadows at the writing surface and in the sorting bays.
                 if (abs(p.y-.992)<.0048 && n.y>.9)
@@ -145,7 +261,8 @@ Shader "Neverwas/LetterLight"
                     shadow += .70*falloff(p.xz-float2(1.45,.06),float2(.21,.13));
                     shadow += .84*falloff(float2(abs(p.x)-1.99,p.z-.29),float2(.30,.24));
                     float2 hand = float2(abs(p.x-.32)-.185,p.z-.47);
-                    shadow += .56*falloff(hand,float2(.064,.109));
+                    shadow += .38*falloff(hand,float2(.068,.078));
+                    shadow += .57*falloff(hand+float2(0,.049),float2(.052,.026));
                     shadow += .8*falloff(p.xz-_LetterCenter.xz,float2(.165,.098))*saturate((1.18-_LetterCenter.y)*5.6);
                     c *= 1-min(.84,shadow);
                 }
@@ -155,7 +272,7 @@ Shader "Neverwas/LetterLight"
                     c *= .42+.58*smoothstep(.02,.27,lip)*smoothstep(0,.29,1-lip);
                 }
                 if (p.z>2.61 && p.y>1.2)
-                    c *= 1-.58*falloff(p.xy-float2(-.87,2.41),float2(.44,.45));
+                    c *= 1-.38*falloff(p.xy-float2(-.87,2.41),float2(.44,.45));
                 if (p.z>2.60)
                     c *= .53+.47*smoothstep(.0,.28,max(abs(p.x-1.71)-.72,p.y-2.78));
                 if (p.z<-.12 && p.z>-.3 && p.y<.91 && n.z<-.99)
@@ -164,8 +281,11 @@ Shader "Neverwas/LetterLight"
                     c *= .46+.54*smoothstep(0,.49,abs(p.z-.22)-.35);
                 float wall = min(2.57-abs(p.x),min(2.65-p.z,p.z+3.55));
                 c *= .72 + .28*saturate(min(p.y,wall+.06)*4);
-                float2 uv = v.pos.xy/_ScaledScreenParams.xy-.5;
-                c *= 1-.78*dot(uv,uv);
+                // Keep daylight bounce, especially around eyelids and small brass fittings.
+                float contact = lerp(1,ao,_FacePart > 0 ? .6 : .86);
+                c *= contact*lerp(1,contact,.36);
+                uv -= .5;
+                c *= 1-.87*dot(uv,uv);
                 c = ClerkLids(c, p, _FacePart);
                 // A small amber halo is visible only on rays that reach the shade.
                 float toLamp = dot(lamp,view);

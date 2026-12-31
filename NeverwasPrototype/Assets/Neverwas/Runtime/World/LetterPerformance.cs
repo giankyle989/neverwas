@@ -9,8 +9,8 @@ namespace Neverwas
         static readonly int FaceFrame = Shader.PropertyToID("_ClerkFaceFrame");
         static readonly int EyeRotation = Shader.PropertyToID("_ClerkEyeRotation");
         static readonly int Expression = Shader.PropertyToID("_ClerkExpression");
-        // VF06 eye midpoint relative to the Head pivot, in room axes at rest.
-        static readonly Vector3 Eyes = new(0, .148f, -.065f);
+        // Realistic bundle eye midpoint relative to the Head pivot, in room axes at rest.
+        static readonly Vector3 Eyes = new(0, .148f, -.075f);
         static readonly Vector3 Waiting = new(-2, 5, -3);
 
         readonly Transform head, chest, left, right;
@@ -87,7 +87,7 @@ namespace Neverwas
             // On return the brow releases and the corners of the mouth lift.
             float blink = Blink(t, .215f) + Blink(t % 4.6f, 3.35f);
             var expression = dispatch ? new Vector4(blink, 4.6f * settle, -1.6f * settle, -6.5f * settle)
-                                      : new Vector4(blink, -1.2f * settle, 2.3f * settle, 4.6f * settle);
+                                      : new Vector4(blink, .85f * settle, .65f * settle, 1.65f * settle);
             expression.y += 2 * (notice - settle);
             expression.z += 2.5f * (notice - settle);
             return new Sample { turn = turn, gaze = gaze, expression = expression, breath = breath };
