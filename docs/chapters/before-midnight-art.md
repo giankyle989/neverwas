@@ -1,5 +1,7 @@
 # Before Midnight · Scenario art direction
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 **Creative proposal 1 · Titanic · Evening of 14 April into 15 April 1912**
 [NEVERWAS Art Bible](../design/art-bible.md) · [The Reply, G01 r7](./phase-2-first.md#a--the-reply) · [Six-act flow](./before-midnight-flow.md) · [Production list](#consolidated-production-list)
 

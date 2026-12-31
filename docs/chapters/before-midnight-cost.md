@@ -1,5 +1,7 @@
 # Before Midnight · B10 production estimate
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 **S19 · [Worksheet r12](./phase-2-first.md#3-route-rehearsal) · 1c93bc9**
 
 Budget **28–53 person-days** for the [first development build](../planning/phase-2-tasks.md#c--first-development-build-and-debug-menu). Across C through H09, including that build, the estimate is **384–784 person-days**. The largest single art cost is making five people recognizable across supper, crowds and daylight. Test the relationships with stand-ins before finishing any of them.

@@ -1,0 +1,69 @@
+{
+  "id": "letter-pilot",
+  "goal": "Verify the identity and status of four prototype briefs and assemble one review document.",
+  "limits": {
+    "concurrency": 2,
+    "timeout": 30,
+    "max_attempts": 5,
+    "max_seconds": 150,
+    "max_agent_calls": 0
+  },
+  "jobs": [
+    {
+      "id": "visual-foundation",
+      "kind": "context",
+      "task": "visual-foundation",
+      "requires": [
+        "Task visual-foundation | docs/tasks/visual-foundation.md",
+        "Status | ",
+        "Revision | "
+      ]
+    },
+    {
+      "id": "letter-realism",
+      "kind": "context",
+      "task": "letter-realism",
+      "requires": [
+        "Task letter-realism | docs/tasks/letter-realism.md",
+        "Status | ",
+        "Revision | "
+      ]
+    },
+    {
+      "id": "letter-cost",
+      "kind": "context",
+      "task": "letter-cost",
+      "requires": [
+        "Task letter-cost | docs/tasks/letter-cost.md",
+        "Status | ",
+        "Revision | "
+      ]
+    },
+    {
+      "id": "letter-1080",
+      "kind": "context",
+      "task": "letter-1080",
+      "requires": [
+        "Task letter-1080 | docs/tasks/letter-1080.md",
+        "Status | ",
+        "Revision | "
+      ]
+    },
+    {
+      "id": "prototype",
+      "kind": "report",
+      "deps": [
+        "visual-foundation",
+        "letter-realism",
+        "letter-cost",
+        "letter-1080"
+      ],
+      "requires": [
+        "## visual-foundation\n",
+        "## letter-realism\n",
+        "## letter-cost\n",
+        "## letter-1080\n"
+      ]
+    }
+  ]
+}

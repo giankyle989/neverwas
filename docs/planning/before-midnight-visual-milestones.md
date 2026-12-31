@@ -1,5 +1,7 @@
 # Before Midnight · Visual quality milestones
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 > Archived prototype. See the [current roadmap](./roadmap.md) for active work.
 
 **Milestone 1 approved · [Milestone 2 in progress](../tasks/bm-vq02-spill.md).** The creator approved Marta and the dining saloon after the [thumb correction](../tasks/bm-supper-thumb.md). This sets the standard for posed Blender art. [Chapter completion](./phase-2-tasks.md#g--finish-the-chapter), movement, live lighting, performance and H09 still need their own evidence. H02 remains withdrawn.

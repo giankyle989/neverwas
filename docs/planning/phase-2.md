@@ -1,5 +1,7 @@
 # Phase 2 · One finished chapter
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 > Archived prototype. See the [current roadmap](./roadmap.md) for active work.
 
 ## Scenario one · Before Midnight

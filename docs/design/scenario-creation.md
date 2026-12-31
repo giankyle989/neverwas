@@ -2,7 +2,7 @@
 
 **Whose decision might the player change after getting to know them?** Start with someone who has something to lose today. If the only reason to return is a faster route, revisit the relationship.
 
-Use the [concept](./game-concept.md#3-design-pillars) for the player experience and the [prototype plan](../planning/prototype-plan.md#3-scenario-design) for the first chapter’s rules, cast, timing and scope. Later chapters can change those particulars. Keep the tests of human motivation, agency and consequences.
+Use the [concept](./game-concept.md#3-design-pillars) for player promises and the assigned chapter for cast, timing and scope.
 
 ## What can change?
 
@@ -12,7 +12,7 @@ Use the [player promise](./game-concept.md#prevention-and-mitigation) for every 
 - **G03–G05** · Trace a direct action or a request through to the person who can act. Give that person an independent reason to agree or refuse. Separate early warning, verification, effective action and news of the result. Show how the player can recover after a refusal or use existing preparations to protect people after a miss.
 - **G06–G08** · Rehearse the alternatives from the same start. Follow a familiar person through each result, including an ordinary day after prevention. Compare who benefits and who loses an opportunity even when the totals match. In play, check whether the player understands why the event happened or why it never came.
 
-The numbered tasks, P/Q/R cast, A/B routes and four rescue combinations below belong to London. For later chapters retain the checks and substitute the chapter’s actual roles, commitments and reachable outcomes. Prevention can remove the need for rescue entirely.
+Replace placeholder roles and routes with the actual commitments and reachable outcomes. Prevention can remove the need for rescue entirely.
 
 ## Where to start
 
@@ -20,22 +20,22 @@ Copy sections 1–4 of the [worksheet](../templates/prototype-worksheet.md) into
 
 The lead uses [neverwas-scenario](../../.agents/skills/neverwas-scenario/SKILL.md) to select work. Give each specialist the same starting revision, one question, the relevant stage instructions and an expected output. Run independent work together. One writer integrates the chapter before reviewers challenge it. Record the assumption, evidence, result and remaining risk for each assigned stage. For a revision, [start at the earliest affected stage](#revising-a-scenario).
 
-**First playable order.** Follow the [backlog](../planning/prototype-plan.md#5-build-backlog). In 0.1 compare pitches and choose the setting. In 0.2 sketch G04 with provisional roles from the plan. In 0.3 develop G03 and reconcile the sketch with the named cast. Repeat affected G04 checks before rehearsing. In 0.4 review G05 and G06 and estimate S19 costs before opening Unity. G07 spans production through candidate verification. G08 needs player evidence.
+Review the premise and sources first. Recheck provisional routes after casting. Rehearse the consequences and estimate production costs before opening Unity.
 
 ## Quality checkpoints
 
 | Checkpoint | Stages | Review at | Independent check before handoff |
 | --- | --- | --- | --- |
-| G01 | S01 S02 | 0.1 · Concept | Compare two pitches. What can be prevented? What would someone do differently out of care even knowing the quickest route? |
-| G02 | S03 S04 S05 | 0.1 · Historical foundation | Challenge the limit on prevention as well as each proposed intervention. Check knowledge, authority, access and time without the weakest assumption. |
-| G03 | S06 S07 S08 | 0.3 · Narrative architecture | Explain each refusal and one relationship that matters without the player. Reconcile the named cast with the provisional day. |
-| G04 | S09 S10 S11 | 0.2 · Living world | Miss a meeting, follow the spoken directions from both approaches and trace how separated people could coordinate. |
-| G05 | S12 S13 S14 S15 | 0.4 · Interactive narrative | Reconstruct an intervention using only player-visible information after losing a source. Test a mistaken claim and an informed shortcut. |
-| G06 | S16 S17 S18 | 0.4 · Consequences | Recalculate commitments on the same clue and route revision. Account for each aftermath, exact cutoffs and a useful late recovery. |
-| G07 | S19 S20 | 7.3 · Production | Match the scoped work, measured routes and T01–T14 evidence to the frozen build. Resolve blockers before handing off the candidate. |
-| G08 | S21 S22 | 8.4 · Validation | Challenge the recommendation against unaided choices, eligible counts, build differences and a competing explanation. |
+| G01 | S01 S02 | Concept | Compare two pitches. What can be prevented? What would someone do differently out of care even knowing the quickest route? |
+| G02 | S03 S04 S05 | Historical foundation | Challenge the limit on prevention as well as each proposed intervention. Check knowledge, authority, access and time without the weakest assumption. |
+| G03 | S06 S07 S08 | Narrative architecture | Explain each refusal and one relationship that matters without the player. Reconcile the named cast with the provisional day. |
+| G04 | S09 S10 S11 | Living world | Miss a meeting, follow the spoken directions from both approaches and trace how separated people could coordinate. |
+| G05 | S12 S13 S14 S15 | Interactive narrative | Reconstruct an intervention using only player-visible information after losing a source. Test a mistaken claim and an informed shortcut. |
+| G06 | S16 S17 S18 | Consequences | Recalculate commitments on the same clue and route revision. Account for each aftermath, exact cutoffs and a useful late recovery. |
+| G07 | S19 S20 | Production | Match the scoped work, measured routes and T01–T14 evidence to the frozen build. Resolve blockers before handing off the candidate. |
+| G08 | S21 S22 | Validation | Challenge the recommendation against unaided choices, eligible counts, build differences and a competing explanation. |
 
-Use **Unverified** for missing evidence and **Rework** for a demonstrated problem. Record where the check failed. Revise, then have someone independent repeat the failure and a nearby successful case. Mark **Pass** only when every stage in the group has supporting evidence for the reviewed revision. G08 can pass with a justified decision to revise or stop. Expansion depends on the [playtest criteria](../planning/prototype-plan.md#decide-what-to-change).
+Use **Unverified** for missing evidence and **Rework** for a demonstrated problem. Record where the check failed. Revise, then have someone independent repeat the failure and a nearby successful case. Mark **Pass** only when every stage in the group has supporting evidence for the reviewed revision. G08 can pass with a justified decision to revise or stop. Expansion depends on the [playtest criteria](../planning/roadmap.md#decide-after-playtesting).
 
 ## Choose the human problem
 
@@ -73,7 +73,7 @@ Turn the roles into named people with habits, fears and obligations. Separate **
 
 ### S08. Relationship mapping
 
-Draw who relies on whom, what each owes and what happens if a promise is broken. Include an exchange between Q and R that takes place if the player walks away. Explain how helping one person changes another’s options. For London check that the [two plans](../planning/prototype-plan.md#two-interventions-and-four-outcomes) still work independently. Reconcile the relationships with S09–S11.
+Draw who relies on whom, what each owes and what happens if a promise is broken. Include an exchange between Q and R that takes place if the player walks away. Explain how helping one person changes another’s options. Test independent plans separately and together. Reconcile the relationships with S09–S11.
 
 ## Map the day before intervention
 
@@ -111,7 +111,7 @@ Write exchanges for an early request, an unsupported warning, a refusal and a re
 
 ### S16. Outcome and aftermath design
 
-In §3 compare the unaided day, partial intervention and fullest credible change. Include distinct costs and beneficiaries within each. For London retain neither rescue, A alone, B alone and both. Show how a familiar detail changed and why. An unchanged result offers retry. A changed result also offers explicit acceptance. Keep grades, rescue totals and internal route names out of the experience.
+In §3 compare the unaided day, partial intervention and fullest credible change. Include distinct costs and beneficiaries within each. Show how a familiar detail changed and why. An unchanged result offers retry. A changed result also offers explicit acceptance. Keep grades, rescue totals and internal route names out of the experience.
 
 ### S17. Edge cases and alternate solutions
 
@@ -121,7 +121,7 @@ Attempt a plausible mistake, a shortcut and an unexpected action. For each, reco
 
 Time each route on foot. Hold a timely action fixed and delay only the reply. The outcome should stand. Delay the action itself past the cutoff, then trace the remaining help from that position. Test both informed action on a blank profile and a newcomer’s path from the first observation. Label paper results as predictions.
 
-For London use the [timing assumptions](../planning/prototype-plan.md#first-timing-pass). Rehearse all four outcomes, including B then A uninterrupted, missed information and recovery from a late B to A.
+Test each outcome at walking speed, vary the order of independent actions and rehearse recovery from missed information.
 
 **Slack = cutoff − completion time.** Count travel, completed exchanges, physical tasks and waits once each. Exclude reading. At zero slack the action succeeds. One tick late it fails. Check each cutoff separately. If a fallback clue first appears at 05:45 and preparation still takes 60 seconds, even zero travel misses a 06:30 cutoff by 15 seconds. Revise availability, travel or the window and repeat the affected runs.
 
@@ -133,15 +133,15 @@ Before building, list the people, locations, props, animations, cues, interactio
 
 ### S20. Playable prototyping
 
-Start with a paper exchange or rough encounter. In M1–M6 measure walks, close the personal loop first, then add routines, evidence and the coordinated rescue. Compare §3 predictions with a fresh profile and retry. Record the first divergence and fix it at its [source](../engineering/architecture.md). Keep developer rehearsals and any authorized early player pilots separate from M8 results.
+Start with a paper exchange or rough encounter. Measure walks and test one complete decision before adding more routes. Compare §3 predictions with a fresh profile and retry. Record the first divergence and fix it at its [source](../engineering/architecture.md). Keep developer rehearsals and any authorized early player pilots separate from formal playtest results.
 
-At M7 link the exact build, clean profile procedure and [T01–T14 results](../planning/prototype-plan.md#6-verification). Verify the extracted candidate with all reachable results (four for London), muted audio, enlarged text, retry, acceptance and replay. Resolve blockers and repeat affected tests. A developer run establishes reachability. Understanding requires player observation.
+At G07 link the exact build, clean profile procedure and [T01–T14 results](../templates/prototype-worksheet.md). Verify the extracted candidate with all reachable results, muted audio, enlarged text, retry, acceptance and replay. Resolve blockers and repeat affected tests. A developer run establishes reachability. Understanding requires player observation.
 
 ## Decide from player behavior
 
 ### S21. Blind playtesting
 
-Use §5 privately for each [blind session](../planning/prototype-plan.md#recruit-and-run). Record the first prediction, action, response and choice. Ask afterward whose concern mattered. Separate assisted progress, forced returns, voluntary retries and informed acceptance. Record a competing explanation for what happened.
+Use §5 privately for each [blind session](../playtesting/sessions.md). Record the first prediction, action, response and choice. Ask afterward whose concern mattered. Separate assisted progress, forced returns, voluntary retries and informed acceptance. Record a competing explanation for what happened.
 
 ### S22. Refinement and approval
 

@@ -18,7 +18,7 @@ Find the earliest affected stage in [scenario creation](../../../docs/design/sce
 | G07 | [feasibility](../scenario-feasibility/SKILL.md), [neverwas-unity](../neverwas-unity/SKILL.md) |
 | G08 | [neverwas-playtest](../neverwas-playtest/SKILL.md) |
 
-The lead dispatches independent specialists together. Separate draft assumptions from approved inputs. One writer merges the [worksheet](../../../docs/templates/prototype-worksheet.md) in `docs/chapters/<chapter>.md`. Obtain a fresh independent challenge after integration. For London keep the [plan](../../../docs/planning/prototype-plan.md#3-scenario-design) authoritative for rules and timing.
+The lead dispatches independent specialists together. Separate draft assumptions from approved inputs. One writer merges the [worksheet](../../../docs/templates/prototype-worksheet.md) in `docs/chapters/<chapter>.md`. Obtain a fresh independent challenge after integration.
 
 Carry the [prevention and mitigation decision](../../../docs/design/scenario-creation.md#what-can-change) through the assigned stages. Trace what causes harm, who can change it and by when. If prevention is credible, test it on a first visit. If the hazard is fixed, challenge the assumed limit and identify the losses still in reach. After a miss, preserve a useful intervention.
 

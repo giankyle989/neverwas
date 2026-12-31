@@ -5,7 +5,7 @@ description: Implement or fix NEVERWAS Unity behavior, scene wiring, model impor
 
 # Build and verify a playable change
 
-Identify the smallest observable change and its owner in [Architecture](../../../docs/engineering/architecture.md). Inspect the actual Unity project before assuming a planned assembly or scene exists. If the task includes M1 setup, create the project using the [development guide](../../../docs/engineering/development-guide.md). Keep pre-production work free of stub Unity assets.
+Identify the smallest observable change and its owner in [Architecture](../../../docs/engineering/architecture.md). Inspect the actual Unity project before assuming a planned assembly or scene exists. Keep pre-production work free of stub Unity assets.
 
 - For a rule, write the smallest command sequence that distinguishes success from failure. Check a fresh state and a reset state. For time changes compare stepped and jumped time and both sides of the cutoff.
 - For a view or interaction, trace player input through one command to a visible result. Check interrupted dialogue, repeated input, and disposal on reset. Move assets with their metadata. Avoid rewriting unrelated scene serialization.

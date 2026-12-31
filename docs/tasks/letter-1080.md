@@ -1,6 +1,6 @@
 # Windows 1080p comparison
 ## Current state
-**Owner** · Lead on task/letter-1080 at C:\GameDev\neverwas-letter-1080
+**Owner** · Benchmark recorded on task/letter-1080. Verify the current assignment before resuming.
 **Revision** · f96e926 against c23aa24
 **Status** · Windows builds and GTX 1660 runs complete. Vega 11 unavailable.
 **Next** · Profile the pinned standalone regression and retry Vega once Windows exposes it.

@@ -5,14 +5,14 @@
 **Status** · VF07 post office, lighting, animated reactions, letter and contextual HUD built and verified. VF06 clerk and workflow approved in Unity.
 **Owner** · Lead 01a2c595-83c0-7563-811b-54aa411cce37 in C:\GameDev\neverwas-visual-foundation on task/visual-foundation.
 **Revision** · Base 223ae245a665f40c3edb7574c6723fd1ddd35404. VF07 uses PostOffice-07d and the approved VF06 clerk. The project stays pinned to Unity 6000.3.30f1. Private verification uses 6000.7.1f1 on Local/VF01.
-**Next** · Use Builds/The-Last-Letter-VF07/Neverwas.exe for visual review. Preserve 07d and the matched HUD and clean views for comparison.
+**Next** · Keep VF07 as comparison evidence. Follow the current roadmap and letter-1080 handoff for the next review.
 **Limits** · The camera now captures the actual HUD. Virtual controls passed. Physical input was not verified. The installed editor differs from the pinned version. Main and both tutorial folders were untouched.
 
 ## Specification
 
-**Goal** · Make one new visual prototype the active playable and planning target. Fold the visual slice into this prototype. Retire London and Titanic from defaults and preserve prior work in Git history at 223ae24.
+**Goal** · Establish The Last Letter as the single playable visual prototype.
 
-**Starting point and scope** · [Roadmap](../planning/roadmap.md), [art bible](../design/art-bible.md), [architecture](../engineering/architecture.md). London is the default build. Titanic has its own builder. The project targets 6000.3.30f1 and this PC has 6000.7.1f1. Keep the historical checks accessible. Do not alter existing outcomes.
+**Starting point and scope** · [Roadmap](../planning/roadmap.md), [art bible](../design/art-bible.md), [architecture](../engineering/architecture.md). The project targets 6000.3.30f1. Record deviations in private verification.
 
 **Expected behavior** · The Last Letter, a fictional period postal room. One clerk, a brass lamp, a letter and tall sash windows. A player can look and move, see the clerk waiting and choose whether to dispatch a letter or give it back. Make each choice visible and retryable. Use a clothed character based on Blender's Human Base Meshes if verified. This is an early fit study.
 
@@ -36,7 +36,6 @@ blender_specialist | 3d-model, neverwas-blender, model-scene, model-blockout, mo
 asset_reviewer | neverwas-asset-review, model-compare | Independently check saved models, scale, silhouette, material separation and final game views. Read only.
 unity_integrator | neverwas-unity | Own only LetterPerformance.cs and its metadata for procedural gesture and facial motion of the approved clerk. No editor or source mesh changes. Preserve neutral pose and contacts on reset.
 verification_engineer | neverwas-evidence | Check HUD, outcomes, retry and test coverage independently. Read only.
-
 
 **VF06 creator review** · The lead records the creator’s Unity review here and in the project record. Documentation only, with one lead, no specialists, the existing planning skill and three tools (Git, PowerShell and nw.py). Self-check both records against the creator’s decision and preserve the existing model and test evidence.
 
@@ -74,11 +73,11 @@ unity_integrator | neverwas-unity | Own the additional Play Mode tests in Letter
 
 ## Creator clarification and second integration
 
-Delete London and Titanic source on this branch. Keep both tutorial folders in primary untouched. Maintain one original postal room with one clerk, lighting and a retryable choice. The lead owns all edits after specialist release, including the builder, the retired source, dependent tests, handoff and validation. Remove both scenes, their code, prototype assets, paired metadata, chapter Blender files and the Titanic evacuation mode. Keep independent Passage rendering benchmarks and project tooling. References to deleted files in historical records point to base Git objects. Preserve recorded test failures. Verify the exact source list before deletion. Check a clean asset set, build VF04, exercise both orders, compare reset and rerun independent review. Stop for unknown files, a mismatched branch or stale sources.
+Maintain one original postal room with one clerk, lighting and a retryable choice. Preserve independent Passage benchmarks. Verify the exact asset set, exercise both orders and compare reset.
 
 ## Evidence and handoff
 
-**Result** · The Last Letter is the only default scene in the builder and EditorBuildSettings. Use [controls](../../README.md#play-the-prototype). The initial plan to retain both chapters in the branch was superseded by creator confirmation. The initial deletion manifest has 151 paths in `Artifacts/retired-paths.txt`. VF05 reuses the two Art folder metadata files with their original GUIDs, leaving 149 deletions. No tutorial project was copied or deleted. Historical documentation remains. The existing Passage performance study is independent of the removed Titanic evacuation mode.
+**Result** · The Last Letter is the only default scene in the builder and EditorBuildSettings. Use [controls](../../README.md#play-the-prototype). The initial plan to retain both chapters in the branch was superseded by creator confirmation. The initial deletion manifest has 151 paths in `Artifacts/retired-paths.txt`. VF05 reuses the two Art folder metadata files with their original GUIDs, leaving 149 deletions. No tutorial project was copied or deleted.
 
 **VF05 handoff** · [Clerk-05c](../../art/letter-clerk.md) replaces the head-only study. The full-body asset has its own eyes, hands and legs. The body stays in a posed stance while the head turns with the selected action. A new Windows build is stored separately from the open VF04 player. VF05 passed the Windows smoke test, 2/2 Edit Mode and 10/10 selected Play Mode tests, including the character bounds against a one-metre cube and virtual keyboard and mouse input. Reports are `Artifacts/vf05-EditMode.xml`, `Artifacts/vf05-PlayMode.xml` and `Artifacts/vf05/player.log`. The unfocused test editor used the same ReadControls handler as Update. Physical keyboard, mouse and overlay review remain open because the desktop tool denied access to the game window. The first and retry frames differ by zero pixels.
 
@@ -88,7 +87,7 @@ Delete London and Titanic source on this branch. Keep both tutorial folders in p
 
 **Visual evidence** · The first hidden window yielded black frames and a Direct3D 12 capture timed out. VF02 added direct room-camera readback and blank-frame rejection. VF03 moved the shelves away from the face, refined the collar, added surface shadows and corrected a URP include in the shared Passage shader. VF04 rebuilt after the deletions without shader errors. Run `-vfSmoke -force-d3d11` from a new writable working directory. The original probe name VF01 remains in the logs and filenames. Windows exited 0. The five 1280 × 720 captures in `Artifacts/vf04/` match VF03 pixel for pixel. Retry exactly matches entry, while the dispatch and return show different positions and head turns. The interactive player started and initialized input. Computer Use could not control this application, so physical controls and the overlaid interface remain unverified. The interactive log reported a D3D12 debug queue query warning.
 
-**Independent review** · The reviewer caught old routing, the original London test dependency and outdated instructions. The London retry passed before deletion. Rechecks on VF04 found no blocking findings, no references to 75 removed Unity GUIDs and no chapter symbols remaining in Assets. The Unity and Blender writers are released. No merge, push or distribution. The next decision is whether the clerk and room establish the desired visual direction.
+**Independent review** · The reviewer caught old routing, an obsolete test dependency and outdated instructions. Rechecks on VF04 found no blocking findings, no references to 75 removed Unity GUIDs and no chapter symbols remaining in Assets. The Unity and Blender writers are released. No merge, push or distribution. The next decision is whether the clerk and room establish the desired visual direction.
 
 ### Model quality
 
@@ -200,7 +199,6 @@ Additional stages: 08 11 12 13 15
 
 **Handoff** · Independent code review found no blocking issue in entry, reactions, retry or the capture correction. The delivered scope is a rigged visual blockout. This verifies the desk interaction and tested bends only. The creator reviewed the Unity prototype and chose to keep the clerk and workflow. Preserve the complete anatomy in Blender and omit hidden skin on the export copy for fixed outfits. Production shading, general-purpose animation and wider hardware checks remain open. No merge, publication or push.
 
-
 ## VF07 · Post office and choice HUD
 
 **Goal** · Replace the procedural room with an original Blender postal interior. Retain the approved clerk, moving letter, input, viewpoint, warm lamp and cool daylight. Clarify the existing basic HUD with quiet typography, distinct numbered actions, outcomes and a pause guide. Show actual Unity views with and without the interface.
@@ -230,7 +228,6 @@ Additional stages: 07
 **Final comparison** · The approved clerk remains at the original counter. The camera sees a clear face and seal in the entry view and both hands in the side views. The 07d cabinet moves the brightest mail off the clerk’s silhouette. Final player views are in `Artifacts/vf07-final/`. The 15-second silent walkthrough in `Artifacts/vf07-final-tour/The-Last-Letter.mp4` contains 360 frames recorded from the Unity camera, encoded locally with FFmpeg and decoded for verification. It shows the dispatch, retry, return and reset. Capture advances in fixed 1/24 s increments. Use the separate performance probe for timing.
 
 **Tests** · `Artifacts/vf07-final-EditMode.xml` passed 2/2 and `Artifacts/vf07-final-PlayMode.xml` passed 11/11. The independent Passage control passed alongside the letter logic, scripted virtual keyboard and mouse, focus loss, intermediate pause, return clearance, retry, shared rig and mesh checks. Both soles are on the floor. Fingertips clear the mat by 1.3 mm. The waistcoat clears slab and trim by 12 and 22.1 mm. `Artifacts/vf07-final/player.log` confirms visible HUD, pause, both decisions and reset. Earlier capture failures remain separate. The last rebuild changes only the development benchmark.
-
 
 | ID | Production stage | Result | Target, observation and evidence |
 | --- | --- | --- | --- |

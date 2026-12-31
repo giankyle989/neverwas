@@ -1,10 +1,12 @@
 # Previous roadmap · archived
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 London and Titanic retain their original verification notes. Use the [current roadmap](./roadmap.md) for new decisions.
 
 ## Phase 0 · Review the browser prototype and setup
 
-Use the [Phase 0 record](../tasks/phase-0.md) to distinguish what the team observed from what the [concept](../design/game-concept.md#phase-0--existing-browser-prototype) describes. Run the first two checks in parallel.
+Use the [Phase 0 record](../tasks/phase-0.md) to distinguish what the team observed from what the [concept](../design/game-concept.md) describes. Run the first two checks in parallel.
 
 1. **Lead and playability reviewer.** From the same starting state, compare leaving a situation alone with intervening. Record the route, travel time, clock behavior during interaction, outcome and state after retry. If the build is unavailable, record the failed step and how to repeat it. Leave unobserved behavior open.
 2. **Verification engineer.** Run `python tools/nw.py status`, preview the next task with `python tools/nw.py plan` and run the [repository checks and harness tests](../engineering/development-guide.md#verification-by-change). Confirm strict review rejects missing evidence in a disposable fixture.

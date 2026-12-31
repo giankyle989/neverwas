@@ -1,5 +1,7 @@
 # NEVERWAS
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 > Archived prototype. See the [current roadmap](./roadmap.md) for active work.
 ## First playable Unity prototype · Development plan
 

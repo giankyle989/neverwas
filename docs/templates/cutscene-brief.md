@@ -1,6 +1,6 @@
 # Cutscene brief
 
-The lead copies the relevant sections into the existing task record. Keep the chapter as the authority for story and outcomes. Link its revision and any separate boards, animatic or player capture. Use the [London example](../engineering/cutscenes.md#worked-example--the-loose-cuff) for a paper comparison.
+The lead copies the relevant sections into the existing task record. Keep the chapter as the authority for story and outcomes. Link its revision and any separate boards, animatic or player capture.
 
 ## Specification insert
 

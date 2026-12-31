@@ -32,4 +32,4 @@ Replace this proposal with the agreed assignments before dispatch. Keep counts, 
 
 **Results** · [fill] After running the checks, record changed paths, expected versus observed behavior, test or build evidence, independent review, and any retests.
 
-**Decisions and next action** · [fill] Record deviations, open questions, blocked or skipped checks, and where to resume. Link consequential decisions in the [project record](../project-record.md). Track numbered completion in the [backlog](../planning/prototype-plan.md#5-build-backlog).
+**Decisions and next action** · [fill] Record deviations, open questions, blocked or skipped checks, and where to resume. Link consequential decisions in the [project record](../project-record.md).

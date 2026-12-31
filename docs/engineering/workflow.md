@@ -4,11 +4,11 @@ Run from the assigned repository root. Existing milestone assignments stay in fo
 
 ## Task worktrees
 
-Every new task that writes project files gets one linked Git worktree, including a single documentation edit. Use the backlog ID for numbered work and the brief slug otherwise. All specialists for that assignment share its tree. Use the [visual study procedure](./vq-parallel.md) for Before Midnight VQ3–6. Existing tasks underway in the primary checkout can finish there. Read-only checks and plan previews need no new tree.
+Every new task that writes project files gets one linked Git worktree, including a single documentation edit. Use the backlog ID for numbered work and the brief slug otherwise. All specialists for that assignment share its tree. Existing tasks underway in the primary checkout can finish there. Read-only checks and plan previews need no new tree.
 
 1. Check active sessions, the task record, `git status --short`, `python tools/nw.py status` and `python tools/nw.py worktree list`. Inspect the relevant project record and inputs. Reuse a task's verified branch and owner. If a path, branch or owner is uncertain, reconcile it before proceeding. Never force a second checkout or prune an unknown registration.
 2. From primary on main, prepare a new assignment once. The harness uses committed HEAD, creates a sibling directory named `<repo>-<key>` on `task/<key>`, and checks Git registration. It refuses a conflicting path, branch or unfinished primary task record. A linked tree has its own index and files. Uncommitted assets, local configuration, ignored evidence and Unity caches stay in their original checkout. Check for required dependencies before editing. Read explicitly approved local references at their original paths. Never copy the entire dirty tree.
-3. Switch to the printed root, verify it, repeat startup checks, then save the plan. The following example starts a documentation task. For numbered work use the same ID in prepare, verify and `plan 2.1 --save`, for example.
+3. Switch to the printed root, verify it, repeat startup checks, then save the plan. The following example starts a documentation task.
 
 ```powershell
 $key = 'repair-worksheet-link'
@@ -29,7 +29,7 @@ Use the task tree for code, evidence and checks. Worktrees do not authorize conc
 
 ## Fresh sessions and recovery
 
-Before handing off, save evidence on disk, release the assigned writers and editors, and check for an existing owner in the task record and session list. Recheck after a timeout. Verify the new session's Git root and ownership before edits. Outside Before Midnight visual quality, if the app cannot start a thread in this checkout, use a fresh child session here with `fork_turns="none"` for the milestone implementation. Keep the parent to coordination and verification. Record the fallback and leave any superseded approval pending. Never change permissions, use a different checkout or launch a duplicate. If blocked, record the blocker and recovery step.
+Before handing off, save evidence on disk, release the assigned writers and editors, and check for an existing owner in the task record and session list. Recheck after a timeout. Verify the new session's Git root and ownership before edits. If the app cannot start a thread in this checkout, use a fresh child session here with `fork_turns="none"` for the milestone implementation. Keep the parent to coordination and verification. Record the fallback and leave any superseded approval pending. Never change permissions, use a different checkout or launch a duplicate. If blocked, record the blocker and recovery step.
 
 An active or uncertain successor blocks a second launch. Only supersede a blocked request after verifying it has done no work and recording that it has no write assignment. A delayed session must recheck ownership on startup and stop if superseded.
 
@@ -95,7 +95,7 @@ python tools/nw.py dashboard --html
 python tools/nw.py --track visual-foundation check
 ```
 
-Default status follows the latest active project entry. Use `status --phase 1` for archived London tasks and `status --phase 2` for the historical Titanic delivery table and task files. A started record, a recorded next step and a successor record describe documents. Verify completion independently. Optionally add a single line `**Delivery** · blocked`, `ready` or `verified` under the milestone's evidence heading when supported by the evidence. HTML snapshots go to unique files in ignored Artifacts.
+Default status follows the first active heading in the [project record](../project-record.md). Verify the referenced build and owner. If status is empty, consult the [roadmap](../planning/roadmap.md) and report the missing handoff.
 
 Use `--track TASK` before a command for local execution time from script entry through command completion, including imports and parsing. Interpreter startup, log writing and parse failures are outside the measurement. Compare complete launches with an external timer. Command durations can overlap. The dashboard keeps them separate from task wall time.
 
@@ -119,26 +119,9 @@ Use two distinct PNG files or two flat folders with identical PNG names. Choose 
 
 ## Fresh handoff
 
-Use the [session instructions](../tasks/titanic-sessions.md#milestone-handoff). For new development revisions use a short unique ID such as `m3a`. Keep the executable in `Builds/Titanic-dev-m3a/Neverwas.exe` or pass `--build Titanic-m3a` for a different matching folder. Save both reports under Artifacts. In the existing milestone record, add these lines under Evidence and handoff after checking the final revision.
-
-```text
-**Delivery** · ready
-**Review** · m3a, m3a-EditMode.xml and m3a-PlayMode.xml, reviewer, result and build path
-**Limits** · Remaining uncertainty in one short line
-**Next** · First test for the next milestone and its unchanged control
-```
-
-After independent review, releasing all writers and editors, and checking session metadata for duplicates, run the equivalent of this example for the actual revision.
-
-```powershell
-python tools/nw.py handoff 3 m3a --reviewed --released --no-successor
-```
-
-The flags attest to checks only the lead can perform. Inspect the printed brief before starting a fresh session. Recheck duplicates after any timeout. The command checks local files, revision names, timestamps, distinct test identities, declared mode and revision when present, case counts, Titanic coverage, locks and milestone order. It cannot prove the executable came from the tested source or that a remote session is idle. A failure returns a nonzero status. Correct the underlying issue before passing work onward. Older deliveries with different artifact layouts retain their documented manual procedure. M5 ends the chain.
+Follow [fresh sessions and recovery](#fresh-sessions-and-recovery). Include the exact revision, the evidence reviewed, outstanding failures and the next authorized action.
 
 ## Specialist requirements
-
-For new Titanic work see the [fresh handoff](#fresh-handoff) for timed checks, captured frames and fresh handoff validation. Keep milestone sessions sequential outside the visual source exception and context limited to the task.
 
 For every Passage performance build, opening `Passage.exe` must run the [automatic test](../tasks/passage-auto.md) without key presses and produce one `data.csv` for the user to send. Keep manual controls available. Update the build identifier and stage descriptions with each release. Verify the extracted package and check that an interrupted run cannot publish partial results.
 

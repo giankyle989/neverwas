@@ -1,5 +1,7 @@
 # Phase 2 task list · Before Midnight
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 > Archived prototype. See the [current roadmap](./roadmap.md) for active work.
 
 **Visual quality · [Milestone 1 approved](../tasks/bm-supper-thumb.md).** Use corrected R2 `c152325e` for Marta and the saloon. [Visual Milestone 2 · The supper spill](./before-midnight-visual-milestones.md#milestone-2) is the proposed next study. Follow the [R2 review standard](./before-midnight-visual-milestones.md#r2-review-standard) in a fresh authorized session. H02 is withdrawn. The end-of-chapter review applies after replacement and revalidation.
