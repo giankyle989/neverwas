@@ -2,6 +2,12 @@
 
 Build small, playable changes. Does understanding a person change the player's next decision? The user's scope takes priority over the backlog.
 
+## Commits and branches
+
+Use Conventional Commits with a lowercase type, optional scope and short imperative summary, e.g. `docs(workflow): explain task branches`. Choose the type by intent (`feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `style` or `chore`). Check the full message before committing. Omit Codex signatures, generated-by lines and any `Co-authored-by` trailer for Codex. Preserve human attribution.
+
+Name new branches `<type>/<short-kebab-case-description>`, e.g. `docs/git-conventions` or `fix/retry-clock`. Pass `<type>-<description>` as the free-form worktree key. Keep numbered IDs and dedicated visual study assignments as described in the [workflow](./docs/engineering/workflow.md#task-worktrees). Never add a `task/` prefix or Codex branding to a new branch.
+
 ## Plan before editing
 
 The lead uses [neverwas-plan](./.agents/skills/neverwas-plan/SKILL.md). Check sessions, task ownership, `git status --short`, `python tools/nw.py status`, `python tools/nw.py worktree list`, relevant inputs and the [project record](./docs/project-record.md). For read-only work preview without `--save` and share the plan in chat.

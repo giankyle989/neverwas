@@ -52,7 +52,19 @@ def _target(main, slug, namespace):
         raise ValueError("Expected task or vq branch namespace.")
     if not isinstance(slug, str) or not re.fullmatch(r"[0-9]+\.[0-9]+", slug):
         planning.check_slug(slug)
-    return main.with_name(f"{main.name}-{slug}"), f"{namespace}/{slug}"
+    return main.with_name(f"{main.name}-{slug}"), branch_name(slug, namespace)
+
+
+def branch_name(slug, namespace="task"):
+    if namespace == "vq":
+        return f"vq/{slug}"
+    if "." in slug:
+        return f"feat/{slug}"
+    kind, _, description = slug.partition("-")
+    if description and kind in {"feat", "fix", "docs", "test", "refactor", "perf",
+                                "build", "ci", "style", "chore"}:
+        return f"{kind}/{description}"
+    return f"chore/{slug}"
 
 
 def validate(root, main, slug, *, namespace="task"):
@@ -61,10 +73,15 @@ def validate(root, main, slug, *, namespace="task"):
     target, branch = _target(main, slug, namespace)
     if root != target or primary(root) != main:
         raise ValueError(f"Run this task from the linked worktree at {target} on branch {branch}.")
+    head = _git(root, "symbolic-ref", "HEAD")
+    # Resume existing assignments without renaming another owner's branch.
+    if namespace == "task" and head == f"refs/heads/task/{slug}":
+        branch = f"task/{slug}"
     ref = f"refs/heads/{branch}"
     matches = [path for path, fields in _worktrees(main) if f"branch {ref}" in fields]
-    if matches != [root] or _git(root, "symbolic-ref", "HEAD") != ref:
+    if matches != [root] or head != ref:
         raise ValueError(f"Expected a unique registered worktree at {target} on branch {branch}.")
+    return branch
 
 
 def prepare(main, slug, *, namespace="task"):
@@ -81,6 +98,11 @@ def prepare(main, slug, *, namespace="task"):
     for path, fields in _worktrees(main):
         if path == target or f"branch refs/heads/{branch}" in fields:
             raise ValueError(f"Worktree already registered for {target} or branch {branch}.")
+    if namespace == "task":
+        if "codex" in branch.split("/", 1)[1].split("-"):
+            raise ValueError("Choose a task key without Codex attribution.")
+        if _git(main, "for-each-ref", "--format=%(refname)", f"refs/heads/task/{slug}"):
+            raise ValueError(f"Branch already exists: task/{slug}")
     if _git(main, "for-each-ref", "--format=%(refname)", f"refs/heads/{branch}"):
         raise ValueError(f"Branch already exists: {branch}")
     commit = _git(main, "rev-parse", "--verify", "HEAD^{commit}")
