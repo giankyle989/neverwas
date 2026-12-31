@@ -4,7 +4,7 @@
 
 **Goal** · Refine Marta and the supper saloon against matched R1 shots using the revised Blender quality checkpoints
 
-**Scope** · Refine the [R1-14 master](../../art/blender/bm-visual-supper/Marta-Saloon-R1-14.blend) in isolation. Preserve R1, identity, private folded wire, paired thumb contacts, warm supper and calm sea, seated camera and clear aisle. One seated still, no crowd, gameplay, import, system changes or expansion.
+**Scope** · Refine the R1-14 master (`223ae24:art/blender/bm-visual-supper/Marta-Saloon-R1-14.blend`) in isolation. Preserve R1, identity, private folded wire, paired thumb contacts, warm supper and calm sea, seated camera and clear aisle. One seated still, no crowd, gameplay, import, system changes or expansion.
 
 **Expected result** · Give Marta a listening expression, believable hands under pressure and tailored sleeves. Give the saloon signs of a service in progress, with physically convincing cloth and individual settings. Preserve clear focus on her face and action. Retain protected cameras, color management and lighting for matched comparisons.
 
@@ -58,7 +58,7 @@ R1 SHA-256 033b34ff93c44c5cdd4571914555d9bfbd4f598f7cc3b8fffa3bdd4ec5c04ced. Pri
 
 **13 preservation review** · r2_review, r2_tech and lead confirmed identical parts, light and camera controls, shader signature, grip and clearances. The R1 render-equivalent figure is calculated from the recorded viewport cost plus 104,676 head triangles. At 14 verify the isolated reopen before using the frames.
 
-**14 reopen** · [Source](../../art/blender/bm-supper-r2/Marta-Saloon-R2-14.blend) SHA-256 8af2843a8f0e52370571d3581e7c14728f5a161ddca560f92126ebfc6d28696c. 14/reopened.json confirms clean Cycles CPU, 430 geometry objects and same R1 cameras and lights. The GTX 1060 is present. The earlier isolated [R1 device test](./bm-visual-supper.md) rejected CUDA on the installed driver so CPU was selected deliberately. No preference or system changes. Render PID 34284 verified this saved file in a separate process. Only r2_studio manages renders.
+**14 reopen** · Source (`223ae24:art/blender/bm-supper-r2/Marta-Saloon-R2-14.blend`) SHA-256 8af2843a8f0e52370571d3581e7c14728f5a161ddca560f92126ebfc6d28696c. 14/reopened.json confirms clean Cycles CPU, 430 geometry objects and same R1 cameras and lights. The GTX 1060 is present. The earlier isolated [R1 device test](./bm-visual-supper.md) rejected CUDA on the installed driver so CPU was selected deliberately. No preference or system changes. Render PID 34284 verified this saved file in a separate process. Only r2_studio manages renders.
 
 **Technical verdict at 14** · r2_tech passed both assets after reopening. The 11b, 13 and 14 geometry, shader signature, controls, clearances and supports agree. Front L/R gaps 0.109 and 0.123 mm. Rear L/R gaps 0.095 and 0.015 mm. No paper crossings, clear fit (24) and adjacent (416) pairs, free swept aisle. Operator recorded CPU, OpenImageDenoise, 1920 × 1080, no cropped frame, linked library or external image in 14/technical.json. Seat projection retains globe, wire, wine and plate bounds. The corrected 14/proof-b assembly sheets show the window from inside. Original proof/ viewed the rear of the bay. r2_review verified all three sheet pairs. 131 parts shown individually and 299 identified as context in Key.json. No presentation objects saved in the master.
 

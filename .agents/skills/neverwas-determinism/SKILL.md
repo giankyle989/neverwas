@@ -5,7 +5,7 @@ description: Audit the NEVERWAS simulation for repeatable time advancement, caus
 
 # Trace the first difference between attempts
 
-Read the [simulation boundary](../../../docs/engineering/architecture.md) and [timing rules](../../../docs/planning/prototype-plan.md#4-unity-architecture). Review the relevant cases in T01–T10. Keep audits read-only unless separately assigned implementation work.
+Read the [simulation boundary](../../../docs/engineering/architecture.md) and timing rules. Review the relevant cases in T01–T10. Keep audits read-only unless separately assigned implementation work.
 
 Run `python tools/nw.py check` for static checks. When the simulation assembly exists, verify the check covers its engine-free boundary and inspect the assembly definition and dependencies. Look for wall time, scene callbacks, mutable shared assets, persisted clues, or unstable iteration order deciding outcomes. If the assembly or executable tests do not yet exist, mark runtime determinism unassessed. A paper rehearsal can still reveal conflicting rules.
 

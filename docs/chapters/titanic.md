@@ -1,5 +1,7 @@
 # NEVERWAS · Titanic
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 ## Where You Left Me
 
 **Original Phase 2 worksheet · M1–M5.** This design and its [review record](../tasks/phase-2-titanic.md) belong to the earlier candidate. For the new proposal see the [Phase 2 plan](../planning/phase-2.md). Spoilers follow.

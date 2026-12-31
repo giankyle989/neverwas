@@ -1,10 +1,14 @@
 # Before Midnight · Visual quality milestones
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
+> Archived prototype. See the [current roadmap](./roadmap.md) for active work.
+
 **Milestone 1 approved · [Milestone 2 in progress](../tasks/bm-vq02-spill.md).** The creator approved Marta and the dining saloon after the [thumb correction](../tasks/bm-supper-thumb.md). This sets the standard for posed Blender art. [Chapter completion](./phase-2-tasks.md#g--finish-the-chapter), movement, live lighting, performance and H09 still need their own evidence. H02 remains withdrawn.
 
 ## Approved reference
 
-Use [Marta-Saloon-Thumb-14.blend](../../art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend), scene `Supper Thumb 14`, collection `Supper R2`, frame 1. Preserve the original. The two thumb tips reach 7 mm less across the folded wire than in [the earlier R2 study](../tasks/bm-supper-r2.md). The other fingers, expression, clothing, glass, room and lighting are the controls.
+Use Marta-Saloon-Thumb-14.blend (`223ae24:art/blender/bm-supper-thumb/Marta-Saloon-Thumb-14.blend`), scene `Supper Thumb 14`, collection `Supper R2`, frame 1. Preserve the original. The two thumb tips reach 7 mm less across the folded wire than in [the earlier R2 study](../tasks/bm-supper-r2.md). The other fingers, expression, clothing, glass, room and lighting are the controls.
 
 | Local frame in `Artifacts/bm-supper-thumb/14/` | What to carry forward |
 | --- | --- |

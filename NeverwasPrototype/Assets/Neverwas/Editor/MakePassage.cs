@@ -82,51 +82,48 @@ public static class MakePassage
         Build();
     }
 
-    [MenuItem("Neverwas/Build Passage 03 study")]
+    [MenuItem("Neverwas/Archive/Build Passage 03 study")]
     public static void Build()
         => BuildStudy("Passage-03-Sound");
 
-    [MenuItem("Neverwas/Build Passage 04 reception")]
+    [MenuItem("Neverwas/Archive/Build Passage 04 reception")]
     public static void BuildReception()
         => BuildStudy("Passage-04","NW_RECEPTION");
 
-    [MenuItem("Neverwas/Build Passage 05 crowd comparison")]
+    [MenuItem("Neverwas/Archive/Build Passage 05 crowd comparison")]
     public static void BuildScale()
         => BuildStudy("Passage-05","NW_RECEPTION","NW_SCALE");
 
-    [MenuItem("Neverwas/Build Passage 06 detail menu")]
+    [MenuItem("Neverwas/Archive/Build Passage 06 detail menu")]
     public static void BuildMenu()
         => BuildStudy("Passage-06","NW_RECEPTION","NW_SCALE","NW_MENU");
 
-    [MenuItem("Neverwas/Build Passage 07 performance study")]
+    [MenuItem("Neverwas/Archive/Build Passage 07 performance study")]
     public static void BuildPerformance()
         => BuildStudy("Passage-07","NW_RECEPTION","NW_SCALE","NW_MENU","NW_PERFORMANCE");
 
-    [MenuItem("Neverwas/Build Passage 08 efficiency study")]
+    [MenuItem("Neverwas/Archive/Build Passage 08 efficiency study")]
     public static void BuildEfficiency() => BuildTimed("Passage-08",
         "NW_RECEPTION","NW_SCALE","NW_MENU","NW_PERFORMANCE","NW_EFFICIENCY");
 
-    [MenuItem("Neverwas/Build Passage 09 moving crowd")]
+    [MenuItem("Neverwas/Archive/Build Passage 09 moving crowd")]
     public static void BuildFlow() => BuildTimed("Passage-09",
         "NW_RECEPTION","NW_SCALE","NW_MENU","NW_PERFORMANCE","NW_EFFICIENCY","NW_FLOW");
 
-    [MenuItem("Neverwas/Build Passage 10 endurance")]
+    [MenuItem("Neverwas/Archive/Build Passage 10 endurance")]
     public static void BuildEndurance() => BuildTimed("Passage-10",
         "NW_RECEPTION","NW_SCALE","NW_MENU","NW_PERFORMANCE","NW_EFFICIENCY","NW_FLOW","NW_ENDURANCE");
 
-    [MenuItem("Neverwas/Build Passage 11 gallery")]
+    [MenuItem("Neverwas/Archive/Build Passage 11 gallery")]
     public static void BuildGallery() => BuildGalleryPlayer("Passage-11");
 
-    [MenuItem("Neverwas/Build Passage 11 automatic battery test")]
+    [MenuItem("Neverwas/Archive/Build Passage 11 automatic battery test")]
     public static void BuildGalleryAuto() => BuildGalleryPlayer("Passage-11-Auto");
 
-    [MenuItem("Neverwas/Build Passage 12 finish")]
+    [MenuItem("Neverwas/Archive/Build Passage 12 finish")]
     public static void BuildFinish() => BuildTimed("Passage-12",
         "NW_RECEPTION","NW_SCALE","NW_MENU","NW_PERFORMANCE","NW_EFFICIENCY","NW_FLOW","NW_ENDURANCE","NW_GALLERY","NW_FINISH");
 
-    [MenuItem("Neverwas/Build Evacuation 01")]
-    public static void BuildEvacuation() => BuildTimed("Evacuation-01",
-        "NW_RECEPTION","NW_SCALE","NW_MENU","NW_PERFORMANCE","NW_EFFICIENCY","NW_FLOW","NW_ENDURANCE","NW_GALLERY","NW_FINISH","NW_EVACUATION");
 
     static void BuildGalleryPlayer(string folder) => BuildTimed(folder,
         "NW_RECEPTION","NW_SCALE","NW_MENU","NW_PERFORMANCE","NW_EFFICIENCY","NW_FLOW","NW_ENDURANCE","NW_GALLERY");

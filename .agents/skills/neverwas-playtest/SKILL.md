@@ -5,7 +5,7 @@ description: Prepare or analyze NEVERWAS prototype QA, route regressions, or bli
 
 # Check routes and evaluate playtests
 
-Use the [verification matrix](../../../docs/planning/prototype-plan.md#6-verification) and [worksheet](../../../docs/templates/prototype-worksheet.md). Identify build, profile, affected T IDs, and what evidence is actually available.
+Use the [verification worksheet](../../../docs/templates/prototype-worksheet.md). Identify build, profile, affected T IDs, and what evidence is actually available.
 
 For technical QA, choose the shortest failing route and a contrasting control. Test a clean profile and a retry. Compare expected and actual time, fate, and decision options. Report the first divergence and reproducible steps. Keep unrun checks separate from passes.
 

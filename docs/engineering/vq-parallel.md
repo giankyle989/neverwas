@@ -1,5 +1,7 @@
 # Before Midnight parallel visual studies
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 Independent source studies for visual quality milestones 2–6 can overlap. Each runs in a separate NEVERWAS sidebar chat. M2 keeps its existing primary checkout. Each new study uses its own [linked worktree](./workflow.md#task-worktrees). The existing M2 chat continues at its current checkpoint. Only its operator may touch the default Blender MCP session. Keep the archived Titanic milestones and other work sequential.
 
 | Study | Task slug | Loopback port | Independent scope |

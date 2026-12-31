@@ -7,7 +7,7 @@ description: Independently review a NEVERWAS task’s acceptance evidence and re
 
 Review the actual result read-only. Read the assigned task’s specification and plan in `docs/tasks/` when available. Check them against the request. Identify changed files including new files, build or revision, and the expected behavior. When assigned during implementation, first derive a counterexample independently. Return to the integrated output after the writer finishes. Give the lead evidence to record against each acceptance criterion.
 
-For each affected criterion, connect the promise to an observable result. Use the [verification matrix](../../../docs/planning/prototype-plan.md#6-verification) for relevant T IDs. Keep one short line per criterion with the named test or artifact, expected versus observed result, and the gap if any.
+For each affected criterion, connect the promise to an observable result. Use the [verification matrix](../../../docs/templates/prototype-worksheet.md) for relevant T IDs. Keep one short line per criterion with the named test or artifact, expected versus observed result, and the gap if any.
 
 - **Rules** — Inspect the assertion. A route that ends without errors can still save the wrong person. Check who departed, when, why, and which decisions are available.
 - **Interaction** — Check the saved scene or build, including interruption and retry. Separate technical observations from a player’s own interpretation.

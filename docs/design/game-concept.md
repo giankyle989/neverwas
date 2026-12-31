@@ -153,15 +153,13 @@ Under the proposed campaign rule, preventing a meaningful loss for even one pers
 
 These comparisons guide authors. A chapter can have many outcomes and a player can reach prevention on a first visit. Keep survivor counts specific to the setting. Show who benefited and who bore the cost, especially when two plans protect different people. Leave grades, rescue totals and perfect-ending labels out of play.
 
-Make the decision explicit. **Try again** starts the day over and gives up the current result. In the Phase 1 prototype, **Continue** opens the outcome confirmation. In Before Midnight, **Keep this outcome** confirms acceptance, **Continue** recovers a saved session from the title and **Resume** leaves pause. After acceptance, allow chapter replays without silently replacing the recorded result. The first build needs only to demonstrate the decision and its consequences within one chapter.
+Make the decision explicit. **Try again** gives up the current result. Only explicit acceptance records an outcome. Replaying a chapter must preserve the accepted result until the player chooses to replace it.
 
 ## 6. Narrative Structure and Future Chapters
 
 ### The mystery behind the loops
 
 **Writers’ premise.** One consciousness moves between ordinary lives at different historical tragedies. A fragment from a future the player remembers can surface before they know whose life they are living. Let recognition, intervention and the first return be separate discoveries. Keep the source of that knowledge a mystery.
-
-In [Before Midnight](../chapters/before-midnight-flow.md), remembering a wine spill gives the player a chance to change something small. The first return reveals itself through a familiar voice and the restored table. Keep it out of the title, opening and early HUD. Someone who keeps a first success can leave the chapter without seeing a return.
 
 The player begins without an explanation. The writing team needs a consistent account of the rules before scripting a polished chapter. Keep those answers private until the story earns each revelation.
 
@@ -179,15 +177,13 @@ The first chapter should leave the player curious about the life they inhabited.
 
 Choose each setting for the human problem it makes possible. A famous event gives some players advance warning. A less familiar crisis puts more weight on observation. Both must support an informed first attempt using only information available within the chapter.
 
-The [first playable](../chapters/first-playable.md#1-chapter-choice--m0) tests a fictional household during the Great Fire of London. The campaign’s chapter count and settings remain open. Before selecting a setting, assess historical sources, sensitivity, feasible interventions, production cost, and how its central decisions differ from earlier chapters.
-
 Separate documented events from fictional characters and speculative interventions. Review the social and practical limits of the era. Avoid implying that people who suffered a real tragedy could easily have prevented it with knowledge available to them at the time.
 
 ## 7. Art and Audio Direction
 
-The [Art Bible](./art-bible.md) separates the chosen title and HUD from proposed treatments across eras. [Before Midnight](../chapters/before-midnight-art.md) applies them to a single voyage.
+The [Art Bible](./art-bible.md) sets the standard for the world, title and HUD across eras.
 
-**Proposed visual direction.** Stylized historical realism with grounded proportions, atmospheric lighting, distinctive silhouettes, and restrained color. Use architecture, clothing, tools, and daily activity to convey social position and make places easy to recognize.
+**Chosen visual direction · Semi-realism.** Give characters and environments grounded proportions, atmospheric lighting, distinctive silhouettes and restrained color. Use architecture, clothing, tools, and daily activity to convey social position and make places easy to recognize.
 
 Give the player an opportunity to hear and see ordinary life before it changes. Reuse familiar sounds, routines, and gathering places in the aftermath so players can notice who is present, who is missing, and what their intervention changed. Keep depictions of suffering restrained.
 
@@ -215,38 +211,15 @@ Price, chapter count, campaign length, and release date remain open. Each new er
 
 The [project roadmap](../planning/roadmap.md) turns these design phases into a development sequence, with the current task and the evidence needed to move forward.
 
-### Phase 0 — Existing browser prototype
+### Visual foundation · The Last Letter
 
-The browser build is an earlier proof of concept. It can inform movement, pacing, interaction, and reset design. Its minimap, automatic journal, and placeholder assets predate the current direction. The next build must test whether players can make sense of the world without those aids.
+Use a [single playable postal room](../tasks/visual-foundation.md) to decide how characters, props, lighting and typography work together. Let the player send a letter or give it back on a first visit. Check the clerk’s reaction from the doorway and the counter, then repeat the choice after retry. This study establishes visual direction. A short exchange alone cannot tell us whether players want to relive an entire historical day.
 
-### Phase 1 — First playable Unity prototype
+### Production foundation and further chapters
 
-Use the first build to answer one question. **Does getting to know these people make players want to live through the same day again?**
+Before expanding, test whether learning about a person changes a player's next decision. Rehearse a historical day with first-attempt success, distinct interventions, visible consequences, retry and explicit acceptance. Validate character performances, navigation and accessibility with fresh players. Measure the cost of each intervention.
 
-| Element | Proposed scope |
-| --- | --- |
-| Setting | One era, one compact interconnected area, limited interiors |
-| Attempt length | Target 10–15 minutes of active play, allowing additional reading time |
-| Cast | 3–5 principal characters with distinct obligations, relationships, and short routines |
-| Investigation | First-person movement and interaction, physical evidence, environmental cues, and text dialogue |
-| Interventions | Two plans that rely on different decisions and resources, each possible on a fresh save |
-| Outcomes | 3–5 observable variations across unchanged, individual, and wider outcomes |
-| Presentation | Simple 3D blockout with distinctive landmarks, lighting, basic sound, and readable text |
-| Story | One personal relationship that changes meaning across attempts, with minimal overarching exposition |
-
-Build the whole attempt, including the aftermath, retry, and acceptance decision. A second era, final art, full voice acting, large crowds, and a complete campaign framework can wait.
-
-Before inviting players, verify that both plans work from a clean save, that essential routes can be found without a map, and that a reset restores the same starting conditions. Test alternate action orders, missed appointments, unsupported warnings, and slow reading. Confirm that different plans visibly affect different people.
-
-### Phase 2 — Polished vertical slice
-
-[Decision D81](../planning/phase-2-decisions.md#development-and-handoff) allows internal work on Before Midnight to proceed while Phase 1 evidence is outstanding. Use the playtests in Section 10 to assess whether players reason independently, care about the outcome and use memory to change their approach. If players struggle, revise the interactions and retest in the blockout.
-
-Polish one chapter. Establish the narrative rules, complete historical review, refine character performances and accessible onboarding, and measure the work required to produce and test each intervention. Add characters or locations only when they introduce a meaningful decision.
-
-Use [in-engine cutscenes](../planning/phase-2.md) to make a relationship memorable. Let an ordinary gesture return, change or go unanswered when the danger has passed. Keep the day still while a scene holds control. Players can pause or skip from the first viewing, act on what they know and explore the aftermath themselves. Only a confirmed, saved choice leads to the chapter epilogue.
-
-### Phase 3 — Production foundation and further chapters
+Use [in-engine cutscenes](../engineering/cutscenes.md) to make a relationship memorable. Let an ordinary gesture return, change or go unanswered when the danger has passed. Keep the day still while a scene holds control. Players can pause or skip from the first viewing, act on what they know and explore the aftermath themselves. Only a confirmed, saved choice leads to the chapter epilogue.
 
 Separate reusable Unity systems from chapter content. Use C# components for interaction, ScriptableObjects for chapter definitions, and separate runtime state for the current attempt and accepted campaign outcomes. Consider Unity AI Navigation where authored movement requires pathfinding.
 
@@ -283,6 +256,6 @@ You know what is coming. The people around you have every reason to carry on wit
 
 ### Decision status
 
-**Confirmed foundations** include the title, core premise, Unity 6 LTS with URP and C#, the absence of a minimap and automatic journal, and optional physical maps where appropriate to the setting.
+**Confirmed foundations** include the title, core premise, semi-realistic art direction, Unity 6 LTS with URP and C#, the absence of a minimap and automatic journal, and optional physical maps where appropriate to the setting.
 
-**Proposals to test** include the timing of conversations, alternatives to gathering proof again, the conditions for accepting an imperfect outcome, replay behavior, and the scope of the first Unity build. The narrative explanation, chapter settings, presentation, and commercial plan remain open.
+**Proposals to test** include the timing of conversations, alternatives to gathering proof again, the conditions for accepting an imperfect outcome, replay behavior, and the scope of the first Unity build. The narrative explanation, chapter settings, individual chapter palettes and commercial plan remain open.

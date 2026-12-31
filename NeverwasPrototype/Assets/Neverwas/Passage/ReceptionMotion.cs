@@ -27,7 +27,7 @@ namespace Neverwas.Study
             public readonly float path,height,strideScale;
             public readonly Vector3 scale;
             public int turn,members,lastPose;
-            public float beat,travel,waiting;
+            public float beat,travel;
             public bool near,far,remote,shadowOff,inFlow,dressed,skipCaster;
             public ViewBands bands,savedBands;
 
@@ -195,7 +195,6 @@ namespace Neverwas.Study
             for(int i=0;i<guestCount;i++)
             {
                 var g=guests[i];
-                if(evacuation && !g.pivot.gameObject.activeSelf) continue;
                 if(!moving)
                 {
                     if(g.inFlow) RestoreStance(g);
@@ -276,23 +275,12 @@ namespace Neverwas.Study
                     bool distant=tuned && far;
                     bool legsOnly=distant && shadowOff && !GeometryUtility.TestPlanesAABB(
                         receptionPlanes,new Bounds(p+Vector3.up,V(2.2f,2.8f,2.2f)));
-                    if(evacuation && g.waiting>0) QueueStance(g);
-                    else
-                    {
-                        FlowStride(g,legsOnly,distant);
-                        if(distant) continue;
-                    }
+                    FlowStride(g,legsOnly,distant);
+                    if(distant) continue;
                 }
                 else if(!standing) Stride(g,Repeat((time*Guest.Speed+g.path)/(1.42f*1.226f*g.strideScale),1));
                 float phase=g.id*2.716f;
                 float speaking=0, nod=0, turn=0;
-                if(evacuation && g.waiting>0)
-                {
-                    float glanceTime=time*(.82f+.17f*Sin(phase))+phase;
-                    turn=g.waiting*Sin(glanceTime)*29;
-                    nod=g.waiting*Ease(.3f,1,Sin(glanceTime*2.7f));
-                    speaking=g.waiting*Ease(.52f,.98f,Cos(glanceTime*1.57f));
-                }
                 if(standing)
                 {
                     float round=Repeat(time/(3.05f+.36f*Sin(g.beat))+g.beat,g.members);

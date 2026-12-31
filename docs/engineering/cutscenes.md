@@ -1,6 +1,6 @@
 # Cutscenes for a playable chapter
 
-Start with the current chapter and its sequence inventory. For Before Midnight use the [BM01–03 storyboard beats](../chapters/before-midnight-art.md#cutscene-inventory-and-storyboard-beats). The [archived Phase 2 sequence list](../planning/phase-2.md#sequence-list) covers Where You Left Me. The useful unit of work is a transition from a known player state, through a performance, back to an equally clear state. Give each sequence a stable ID. Share shots when a change in cast or gesture is enough to tell the story.
+Start with the current chapter and its sequence inventory. Define the player state before and after each performance. Give each sequence a stable ID. Share shots when a change in cast or gesture is enough to tell the story.
 
 ## Production stages
 
@@ -32,7 +32,7 @@ These are project choices adapted from production examples. The studio pipelines
 
 ## Unity handoff
 
-Timeline and Cinemachine are candidates for the Phase 2 trial. Neither is present in the 0.1.3 project manifest or lockfile. For implementation, the Unity integrator first checks compatible packages against the selected editor. Compare the smallest shot using the existing camera with a Timeline edit and Cinemachine cuts or blends if needed. Record versions, bindings, dependencies and measured transition cost before adopting the setup.
+Timeline and Cinemachine are candidates for a camera trial. Neither is present in the 0.1.3 project manifest or lockfile. For implementation, the Unity integrator first checks compatible packages against the selected editor. Compare the smallest shot using the existing camera with a Timeline edit and Cinemachine cuts or blends if needed. Record versions, bindings, dependencies and measured transition cost before adopting the setup.
 
 1. **Enter.** The [attempt controller](./architecture.md#trace-a-change-through-the-loop) resolves the action or event first. If the disaster occurred during an action, its consequences take priority. When it was prevented, skip shots and returns that require it. Read the current state and identify the shot variant. Record the intended return mode and viewpoint. Suppress gameplay input and hold the simulation clock while the sequence controls the view. Use presentation time for playback. Pause that too on pause or loss of focus.
 2. **Present.** Bind cameras, actors, props, sound and captions to the correct scene instance. Give one owner control of each animated transform. Keep presentation callbacks free of simulation commands, clue flags and writes to the profile. On missing bindings, report the defect and return to the correct playable state without inventing a result.
@@ -52,24 +52,3 @@ Record the build, sequence revision, start state, commands, expected observation
 | Pause, focus loss, missing binding and held skip | No lost time, stuck view, accidental selection, orphaned audio or doubled input. A missing binding still needs repair before delivery. |
 | Retry during playback where allowed and after the scene | Original day restored, no stale callbacks, camera or carryover. Compare repeated starts and measure worst handoff delay on target hardware. |
 | Cancel, failed write, acceptance, epilogue skip and replay | Cancel and failure keep the decision available without an epilogue. Relaunch shows only the successfully kept result, including after a different replay. |
-
-## Worked example · The loose cuff
-
-Paper exercise from [the London aftermath](../chapters/first-playable.md#g06--s16-outcome-and-aftermath-design). The question is whether an absent gesture is enough to make Kit miss Nell. At the workshop establish the gesture without requiring Kit to stay. At the inland gathering, hold the cart outcome fixed first. Do not tell the player what to do on the next run.
-
-| Proposed shot | Time | Framing and performance | Variant and continuity |
-| --- | --- | --- | --- |
-| IN-10 | 0–2 s | From Kit's eye height, the smoke clears. The rail runs to the right. | Same horizon and rail for all four outcomes. Leave the lower edge free for captions. |
-| IN-20 | 2–5 s | Kit lifts a loose sleeve into view. Hold for a hand to enter from the left. | Nell present, she folds it down and lets go. Absent, the cuff slips back. Keep the hand contact visible above captions. |
-| IN-30 | 5–8 s | Kit lowers the arm. Hold on the rail and leave the camera at playable eye height. | With the cart, Joan hooks her stick on the rim and Will touches the empty bed. Without it, leave the place open. Give control back facing the rail. |
-
-This is a short timing trial for the central gesture. Expand only if the performance needs it. A skip lands in the same untimed gathering with the correct people and props.
-
-| Result from chapter | IN-20 | IN-30 | Fresh profile after exploration |
-| --- | --- | --- | --- |
-| Neither | Loose | Empty place | Retry |
-| Nell alone | Folded | Empty place | Retry or continue |
-| Will and Joan | Loose | Cart | Retry or continue |
-| All three | Folded | Cart | Retry or continue |
-
-**Counterexample.** Binding the shirts without warning Nell still leaves her absent. A view back to the workshop must show the sling by the box instead of loose shirts. Likewise an unsuccessful cart plan may already have moved the freight. Use resolved prop state whenever it enters frame. On replay preserve the original record and offer the replay exit instead of acceptance.

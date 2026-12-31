@@ -1,5 +1,7 @@
 # Before Midnight · B10 production estimate
 
+> **Archive.** For current work use the [project roadmap](../planning/roadmap.md).
+
 **S19 · [Worksheet r12](./phase-2-first.md#3-route-rehearsal) · 1c93bc9**
 
 Budget **28–53 person-days** for the [first development build](../planning/phase-2-tasks.md#c--first-development-build-and-debug-menu). Across C through H09, including that build, the estimate is **384–784 person-days**. The largest single art cost is making five people recognizable across supper, crowds and daylight. Test the relationships with stand-ins before finishing any of them.
@@ -97,7 +99,7 @@ Allow for one bounded retest in these ranges. After H09 keep the [single hands-o
 
 ## Reuse decisions
 
-Static inspection covered the Unity sources under `NeverwasPrototype/Assets/Neverwas`, including the [Titanic build entry point](../../NeverwasPrototype/Assets/Neverwas/Editor/MakeTitanic.cs), and the [package manifest](../../NeverwasPrototype/Packages/manifest.json). Treat project code as an internal reference. Check source ownership and applicable package terms before carrying files forward. Keep the old scenes, builds and records intact. No credit for proven compatibility in these figures.
+Static inspection covered the Unity sources under `NeverwasPrototype/Assets/Neverwas`, including the Titanic build entry point (`223ae24:NeverwasPrototype/Assets/Neverwas/Editor/MakeTitanic.cs`), and the [package manifest](../../NeverwasPrototype/Packages/manifest.json). Treat project code as an internal reference. Check source ownership and applicable package terms before carrying files forward. Keep the old scenes, builds and records intact. No credit for proven compatibility in these figures.
 
 | Candidate | Disposition and first check |
 | --- | --- |

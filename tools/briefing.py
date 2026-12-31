@@ -37,7 +37,7 @@ def field(body, label):
     return rows[0].strip() if rows and "[fill]" not in rows[0] else ""
 
 
-def active(root):
+def active_task(root):
     index = root / "docs/project-record.md"
     if not index.is_file():
         return
@@ -48,9 +48,15 @@ def active(root):
         title, _, paragraph = first[1].partition("\n")
         task = re.search(r"\]\(\./tasks/([a-z0-9.-]+)\.md\)", paragraph)
         if task and re.search(r"(?:\bin progress|^active|[·-] active)\s*$", title, re.I):
-            key = task[1]
-            print(f"Project record | {title} | docs/tasks/{key}.md (verify live owner and revision)")
-            brief(root, key, compact=True)
+            return title, task[1]
+
+
+def active(root):
+    current = active_task(root)
+    if current:
+        title, key = current
+        print(f"Project record | {title} | docs/tasks/{key}.md (verify live owner and revision)")
+        brief(root, key, compact=True)
 
 
 def brief(root, key, *, role=None, wave=None, budget=400, compact=False):

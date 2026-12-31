@@ -2,7 +2,7 @@
 
 ## Specification
 
-**Goal** · Add cutscenes to [Phase 2](../planning/roadmap.md#phase-2--finish-one-chapter) and make the researched process usable through one repository skill and dedicated agents.
+**Goal** · Add cutscenes to [Phase 2](../planning/previous-roadmap.md#phase-2--finish-one-chapter) and make the researched process usable through one repository skill and dedicated agents.
 
 **Scope** · Cover the opening, personal moments, disaster, branching aftermath and epilogue from intent through playable review. Preserve the existing Phase 1 backlog, approval criteria, chapter and Unity files. No scene production or package installation here.
 

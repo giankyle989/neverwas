@@ -1,5 +1,7 @@
 # NEVERWAS · Main menu and first-person HUD
 
+> **Archive.** For current work use the [project roadmap](../../planning/roadmap.md).
+
 [Open the offline study](./index.html) · [Go straight to supper](./hud.html) · [Try three choices](./choices.html) · [Follow the chapter](../../chapters/before-midnight-flow.md)
 
 **Offline study for Before Midnight, r4.** Open `index.html` in a desktop browser. Try the animated title and the controls at supper. The study is silent and runs independently of Unity, saves and the simulation. Text stands in for the memory shots and describes the effects of your actions. Returning to the table restores the same still for comparison.

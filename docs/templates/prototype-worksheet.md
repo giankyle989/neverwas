@@ -1,11 +1,11 @@
 # NEVERWAS
 ## Prototype worksheet
 
-Follow the [scenario creation stages](../design/scenario-creation.md) alongside the [first playable plan](../planning/prototype-plan.md). Copy sections 1–4 into `docs/chapters/<chapter>.md`. Link evidence from the assigned task's checkpoint review. Keep section 5 in `Local/` and use section 6 for anonymous round summaries. Keep solutions and test notes out of the participant build.
+Follow the [scenario creation stages](../design/scenario-creation.md). Copy sections 1–4 into `docs/chapters/<chapter>.md`. Link evidence from the assigned task's checkpoint review. Keep section 5 in `Local/` and use section 6 for anonymous round summaries. Keep solutions and test notes out of the participant build.
 
-For later chapters follow [what can change](../design/scenario-creation.md#what-can-change). Adapt the London roles, A/B rows and timing columns to the chapter. Keep each distinct outcome, including prevention where credible. Leave unsupported claims open.
+For later chapters follow [what can change](../design/scenario-creation.md#what-can-change). Adapt the placeholder roles, A/B rows and timing columns to the chapter. Keep each distinct outcome, including prevention where credible. Leave unsupported claims open.
 
-## 1. Chapter choice · M0
+## 1. Chapter choice
 
 ### G01 · S01 Scenario ideation
 
@@ -67,9 +67,9 @@ Repeat this source table for each candidate. Record disputed claims even when th
 **Opening responsibility, who counts on it and what happens if the player walks away**  
 **Choice after each outcome and what the player risks giving up**
 
-## 2. People and clues · M0–M4
+## 2. People and clues
 
-In 0.2 start with S09–S11 using provisional roles. In 0.3 complete S06–S08 and reconcile the map and schedule. In 0.4 connect S12–S15 to the timed runs in section 3.
+Use provisional roles for the layout. Recheck routes and meetings after assigning the cast.
 
 ### G03 · S06 Narrative structure
 
@@ -179,11 +179,11 @@ Trace one row per inference from information available to a newcomer. Mark indep
 
 Can the player walk away, act before hearing an answer and recover from a scheduled move?
 
-## 3. Route rehearsal · M0, M2, M5
+## 3. Route rehearsal
 
 ### G06 · S16 Outcome and aftermath design
 
-Compare the unaided day, partial help and fullest credible intervention. Use as many rows as needed. Include an ordinary moment after successful prevention or explain the fixed event. Track who benefits and who loses a chance, even with the same number of survivors. London uses the four rows below.
+Compare the unaided day, partial help and fullest credible intervention. Use as many rows as needed. Include an ordinary moment after successful prevention or explain the fixed event. Track who benefits and who loses a chance, even with the same number of survivors.
 
 | Outcome | Expected presence and changed routines | Evidence of cause or loss | Decision offered | Observed result and build ID |
 | --- | --- | --- | --- | --- |
@@ -207,7 +207,7 @@ Which familiar detail changes, what does the rescue cost and what could the play
 
 ### G06 · S18 Timing and paper rehearsal
 
-Label each set of runs **paper prediction** or **observed in build** with the revision or build ID. Start with a fresh profile. Record elapsed simulation time at each commitment, including detours and refusals. Keep reading time separate. Slack equals the route cutoff minus completion time. Compare against the [timing assumptions](../planning/prototype-plan.md#first-timing-pass).
+Label each set of runs **paper prediction** or **observed in build** with the revision or build ID. Start with a fresh profile. Record elapsed simulation time at each commitment, including detours and refusals. Keep reading time separate. Slack equals the route cutoff minus completion time. Compare against the timing assumptions.
 
 | Run | Key actions in order | Travel | Exchange costs | Tasks and waits | B finish / slack | A finish / slack | Result and cause |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -224,11 +224,11 @@ Label each set of runs **paper prediction** or **observed in build** with the re
 
 Compare each informed run with a newcomer’s route from the opening. Include time to reach the first clue, travel, exchanges and actions. Compare the last useful time from S14 with actual arrival. Record the first impossible step, correction and repeated result. For prevention, record when the action takes effect separately from any request or reply. Check for consequences that should no longer occur.
 
-## 4. Build record · M6–M8
+## 4. Build record
 
 ### G07 · S19 Production feasibility
 
-Estimate in 0.4 before opening Unity. Include locations, people, props, animations, cues, interactions, systems and tests. Reconcile against the candidate at 7.3.
+Estimate during rehearsal before opening Unity. Include locations, people, props, animations, cues, interactions, systems and tests. Reconcile against the candidate at G07.
 
 | Decision supported | Required work and dependencies | Owner | Estimate and risk | Cheapest test or fallback | Actual effort and deferrals |
 | --- | --- | --- | --- | --- | --- |
@@ -236,7 +236,7 @@ Estimate in 0.4 before opening Unity. Include locations, people, props, animatio
 
 ### G07 · S20 Playable prototyping
 
-Record the earliest encounter tested, revision, question, result and next change. Label paper rehearsal, developer run or authorized pilot separately. Keep any raw pilot notes in `Local/` and exclude pilots from M8 counts.
+Record the earliest encounter tested, revision, question, result and next change. Label paper rehearsal, developer run or authorized pilot separately. Keep any raw pilot notes in `Local/` and exclude pilots from formal playtest counts.
 
 Link the measured runs from section 3. For each difference, identify the player action, expected response, observed response, build ID and correction or accepted design change. Recheck the affected routes and one unaffected decision.
 
@@ -251,14 +251,14 @@ Link the measured runs from section 3. For each difference, identify the player 
 **Open blocking defects and reproduction steps**  
 **Known nonblocking issues**
 
-Use [Section 6 of the plan](../planning/prototype-plan.md#6-verification) for the full test procedures. Mark each pass, failure, or untested case with the build ID.
+Record the procedure, result and build ID for each applicable case. Explain any exclusions.
 
 | ID | Check | Result | Evidence or defect |
 | --- | --- | --- | --- |
 | T01 | Definitions and baseline | | |
 | T02 | Time advancement | | |
 | T03 | Cutoff boundaries | | |
-| T04 | All reachable outcomes (four for London) | | |
+| T04 | All reachable outcomes | | |
 | T05 | Alternate orders | | |
 | T06 | Event during a commitment | | |
 | T07 | Paused reading and focus | | |
@@ -270,7 +270,7 @@ Use [Section 6 of the plan](../planning/prototype-plan.md#6-verification) for th
 | T13 | Muted audio and large text | | |
 | T14 | Clean standalone launch | | |
 
-## 5. Participant notes · M8
+## 5. Participant notes
 
 ### G08 · S21 Blind playtesting
 
@@ -307,11 +307,11 @@ Give the controls, then let the player act. Avoid reading the following prompts 
 **Alternative explanation for what happened**  
 **One change worth testing**
 
-## 6. Round decision · M8
+## 6. Round decision
 
 ### G08 · S22 Refinement and approval
 
-Apply the [playtest criteria](../planning/prototype-plan.md#decide-what-to-change) separately by build and cohort. Separate unaided choices from assisted progress and forced retries. Keep delayed returns on the original build distinct from fresh sessions on the revised build. Flag inconclusive signals and explain exclusions.
+Apply the [playtest criteria](../planning/roadmap.md#decide-after-playtesting) separately by build and cohort. Separate unaided choices from assisted progress and forced retries. Keep delayed returns on the original build distinct from fresh sessions on the revised build. Flag inconclusive signals and explain exclusions.
 
 | Signal | Observed / eligible | Build IDs and supporting observations | Exceptions or uncertainty |
 | --- | --- | --- | --- |
