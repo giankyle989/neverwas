@@ -111,6 +111,17 @@ namespace Neverwas.Tests
             }
             var office = GameObject.Find("Post office").GetComponentsInChildren<MeshRenderer>();
             Assert.IsNotEmpty(office);
+            Assert.Less(office.Length,123,"Static pigment batches were lost");
+            Assert.IsTrue(office.Any(r => r.sharedMaterial.GetFloat("_BakedPigment") == 1f));
+            foreach (var renderer in office)
+            {
+                var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+                Assert.IsNotNull(mesh,renderer.name);
+                Assert.Greater(mesh.vertexCount,0,renderer.name);
+                if (renderer.sharedMaterial.GetFloat("_BakedPigment") == 0f) continue;
+                Assert.IsTrue(mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0),renderer.name);
+                Assert.IsTrue(mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord1),renderer.name);
+            }
             foreach (var part in office)
             {
                 Assert.AreSame(atlas, part.sharedMaterial.GetTexture("_OfficeSurfaces"), part.name);

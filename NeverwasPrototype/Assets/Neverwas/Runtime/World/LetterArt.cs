@@ -7,6 +7,7 @@ namespace Neverwas
     internal static class LetterArt
     {
         const int Gold = 0xCC9146, Ivory = 0xF9E9C2;
+        const int BakedPigment = -1;
         const int Wax = 16, EnvelopePaper = 17;
         static Transform root, letter, clerk, head;
         static Texture2D clerkSurfaces, officeSurfaces;
@@ -26,6 +27,7 @@ namespace Neverwas
             var mat = new Material(Resources.Load<Shader>("LetterLight"));
             mat.SetColor("_Tint", new Color32((byte)(hex >> 16), (byte)(hex >> 8), (byte)hex, 255));
             mat.SetFloat("_Finish", finish);
+            mat.SetFloat("_BakedPigment", hex == BakedPigment ? 1 : 0);
             mat.SetFloat("_FacePart", facePart);
             if (facePart == 0 && (finish <= 9 || finish is Wax or EnvelopePaper))
             {
@@ -90,9 +92,10 @@ namespace Neverwas
             {
                 int marker=part.name.LastIndexOf("__",System.StringComparison.Ordinal);
                 if (marker < 1) throw new System.InvalidOperationException("Missing finish on " + part.name);
-                string pigment=part.name.Substring(marker+2,6);
+                string token=part.name.Substring(marker+2,6);
+                int pigment=token=="Vertex" ? BakedPigment : System.Convert.ToInt32(token,16);
                 int finish=int.Parse(part.name.Substring(marker+9),System.Globalization.CultureInfo.InvariantCulture);
-                part.sharedMaterial=Paint(System.Convert.ToInt32(pigment,16),finish);
+                part.sharedMaterial=Paint(pigment,finish);
                 part.name=part.name.Substring(0,marker);
                 if (part.name is "Shell" or "Architecture" or "Ceiling" or "Window")
                     part.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;

@@ -4,6 +4,7 @@ Shader "Neverwas/LetterLight"
         _OfficeSurfaces ("Office material atlas", 2D) = "white" {}
         _ClerkSurfaces ("Clerk material atlas", 2D) = "white" {}
         _Tint ("Pigment", Color) = (1,1,1,1)
+        _BakedPigment ("Office vertex pigment", Float) = 0
         _Finish ("Surface", Float) = 0
         _FacePart ("Facial region", Float) = 0
     }
@@ -16,6 +17,7 @@ Shader "Neverwas/LetterLight"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Tint;
                 float _Finish;
+                float _BakedPigment;
                 float _FacePart;
             CBUFFER_END
             float3 _LetterCenter;
@@ -147,7 +149,7 @@ Shader "Neverwas/LetterLight"
                 light += float3(.54,.65,.8)*rim*saturate(dot(n,w));
                 // Daylight from the window reaches the notices behind the player.
                 light += float3(.32,.29,.25)*smoothstep(2.8,3.43,-p.z)*saturate(.6+.45*n.z);
-                float3 c = _Tint.rgb;
+                float3 c = _BakedPigment > .5 ? v.rest : _Tint.rgb;
                 float2 surface = abs(n.x) > .6 ? p.zy : (abs(n.y) > .6 ? p.xz : p.xy);
                 bool wood = _Finish == 1 || _Finish == 9;
                 float spec = .012;
@@ -213,18 +215,18 @@ Shader "Neverwas/LetterLight"
                         || (abs(p.x-1.71)<.76 && abs(p.y-2.704)<.075 && p.z>1.90))
                         c += .38*pigment;
                 }
-                if (_Finish == 3) c = _Tint.rgb*(_FacePart == 3 ? .86 : 1.42);
+                if (_Finish == 3) c = pigment*(_FacePart == 3 ? .86 : 1.42);
                 if (_Finish == 4) // seeded frosted lights
                 {
                     float frost = noise2(p.zy*165);
                     float haze = noise2(p.zy*float2(3,1.8));
                     float glow = smoothstep(1.22,2.64,p.y+.14*haze);
-                    c = _Tint.rgb*(.52 + .18*haze + .38*glow + .055*frost);
+                    c = pigment*(.52 + .18*haze + .38*glow + .055*frost);
                     float rain = noise2(p.zy*float2(290,16));
                     c *= (.91+.15*rain)*(.76+.5*glow);
                     c += float3(.44,.28,.14)*glow;
                 }
-                if (_Finish == 5) c = _Tint.rgb*(.6 + .4*light);
+                if (_Finish == 5) c = pigment*(.6 + .4*light);
                 if (_Finish == 6)
                 {
                     // Smooth elliptical cross section of the opaline shade.
@@ -236,7 +238,7 @@ Shader "Neverwas/LetterLight"
                     float sheen = Bell(ray.y-.54,.064)*Bell(p.x+.73,.10)*smoothstep(-.49,.24,-ray.x);
                     float spill = Bell(p.y-1.431,.052);
                     float ripple = noise2(p.xy*float2(8,97));
-                    c = _Tint.rgb*(.10+.66*spill+.26*height*height+.08*ripple);
+                    c = pigment*(.10+.66*spill+.26*height*height+.08*ripple);
                     c += float3(.68,.88,.93)*(.13*ReflectedPane(ray,p)+.21*sheen);
                     c += float3(.13,.16,.037)*Bell(p.y-1.436,.006);
                 }

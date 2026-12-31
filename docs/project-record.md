@@ -2,6 +2,10 @@
 
 Keep this short. Add the newest milestone result, consequential decision, or interrupted handoff first. Include the affected task, why the choice matters, evidence or uncertainty, and the next action. Keep raw participant notes in ignored `Local/`. The [roadmap](./planning/roadmap.md) identifies current work.
 
+## The Last Letter · Office rendering
+
+[Office comparisons](./tasks/letter-cost.md) on task/letter-cost reduced the room to 101,624 triangles and 46 renderers. The matched Unity 6000.7 Play Mode views preserved the desk and clerk. Recheck in the pinned editor and inspect transitions in motion before release.
+
 ## Semi-realism and character budgets
 
 The creator chose [semi-realism](./design/art-bible.md#picture-and-space) for NEVERWAS. The Last Letter on `task/letter-realism` now uses the [refined automatic clerk LODs](../art/letter-clerk.md#current-semi-realistic-clerk). The [15K revision](./tasks/letter-realism.md#near-switch-results) aligns both shoulders more closely with the 35K model. The highlight still changes at the 10K switch. Commit `addf264` preserves the original full-detail K/O reference. Earlier build and capture paths are local to the study.
