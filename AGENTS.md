@@ -20,6 +20,10 @@ Before implementation or dispatch, the lead saves the specification and plan in 
 
 Read current state, relevant sections and assigned skills first. Search history only to answer an open question. Link evidence, summarize output and preserve unresolved failures. Follow [context and staffing](./docs/engineering/workflow.md#staffing) for new briefs. Trivial wording gets self-review, isolated fixes one independent reviewer, small features two specialists and broad work three. Preserve existing assignments and protected pipelines. Limit concurrency without adding jobs. Report deviations.
 
+For engineering work, use Ponytail's simplicity principle. Choose the smallest maintainable change that meets every acceptance criterion. During review, flag unnecessary abstractions, dependencies and duplicate code. Preserve creative ambition, historical detail, accessibility, tests and independent reviews.
+
+Apply Caveman's brevity to routine progress, diagnostics, specialist returns and technical handoffs. Lead with the result or blocker, link detailed evidence and state what happens next. Cut repetition before cutting detail. Keep natural prose for user conversations, narrative, dialogue, historical research and visual critique.
+
 Only the lead delegates. Give each specialist one field, goal, revision, files, risk, first check, acceptance and stop condition. One writer per file. Start independent assignments together within capacity. Integrate and verify each wave before dependent work. Repeat affected checks and an unchanged control if inputs change.
 
 ## Start each milestone with fresh context

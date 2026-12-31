@@ -16,4 +16,6 @@ For each affected criterion, connect the promise to an observable result. Use th
 
 For a fix, find the original failing case and a nearby behavior that must still work. Point to an assertion that distinguishes the two. If evidence is missing, name the smallest test that would expose the defect. Coordinate Unity runs with the lead to avoid concurrent access.
 
+Start technical returns with the outcome or blocker. Tie each finding to the tested revision and an exact command, assertion or artifact path. Keep decisive errors, values, units, unchanged controls and uncertainty explicit. Link full logs and omit repeated successes. End with the next action or decision. Expand beyond the [usual length targets](../../../docs/engineering/workflow.md#context-and-rechecks) whenever needed for reproduction or a safe handoff.
+
 Report demonstrated passes, reproducible failures, and unassessed criteria separately. Identify stale, skipped, or empty runs explicitly. After the writer corrects an issue, check the same counterexample and its control against the revised artifact. Include remaining risks in the handoff.
